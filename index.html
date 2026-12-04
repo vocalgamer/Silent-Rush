@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>サイレント・ラッシュ v2.20</title>
+<title>サイレント・ラッシュ v2.21</title>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:#111;font-family:"BIZ UDPGothic","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;color:#fff;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -148,7 +148,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#111;font-family:"BIZ 
 <div id="title" class="over"><div class="tbox">
  <div class="logo">サイレント・ラッシュ</div>
  <div class="sub">ドス一本で、殺し屋を止めろ</div>
- <div class="ver">v2.20 ／ 全5ステージ</div>
+ <div class="ver">v2.21 ／ 全5ステージ</div>
  <div class="desc">組を抜けて営業マンになった元ヤクザの男。灰狼会は彼を消すため、<b>5人の殺し屋</b>とその手下を街に放った。<br>
  殺し屋は人混みにまぎれ、<b>サイレンサー付きの銃</b>で狙ってくる。武器は懐に隠した<b>ドス</b>一本。<br>
  殺し屋は<b>射線に人や物があると撃てない</b>。陰から出て<b>わざと撃たせ、パリィで跳ね返せ</b>。<br>
@@ -189,7 +189,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#111;font-family:"BIZ 
 </script>
 <script>
 'use strict';
-const VER='v2.20';
+const VER='v2.21';
 const $=id=>document.getElementById(id);
 const clamp=(v,a,b)=>v<a?a:v>b?b:v, lerp=(a,b,t)=>a+(b-a)*t, rnd=(a,b)=>a+Math.random()*(b-a);
 
@@ -1186,15 +1186,11 @@ function updHits(dt){
 
 /* ---------- bullets ---------- */
 const BUL=[];
-const BUL_S=TOUCH?1.45:1.15;
-const BGEO_O=new THREE.BoxGeometry(1.25,.14,.2),BGEO_I=new THREE.BoxGeometry(1.18,.08,.1),
- BMAT_O=new THREE.MeshBasicMaterial({color:0x120200,transparent:true,opacity:.85,depthTest:false,toneMapped:false,fog:false}),
- BMAT_E=new THREE.MeshBasicMaterial({color:0xff3a10,transparent:true,depthTest:false,toneMapped:false,fog:false}),BMAT_R=new THREE.MeshBasicMaterial({color:0x30e8ff,transparent:true,depthTest:false,toneMapped:false,fog:false});
-// one bullet: rim + core box (seen from above: a bright line with a dark border) and a glow at the front
-function mkBul(){const g=new THREE.Group(),o=new THREE.Mesh(BGEO_O,BMAT_O),c=new THREE.Mesh(BGEO_I,BMAT_E),h=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,color:0xffa040,transparent:true,depthTest:false,blending:THREE.AdditiveBlending,toneMapped:false,fog:false}));
- o.renderOrder=5;c.renderOrder=6;c.position.y=.06;h.position.set(.58,.08,0);h.scale.set(.7,.7,1);h.renderOrder=7;g.add(o,c,h);g.userData.c=c;g.userData.h=h;g.scale.setScalar(BUL_S);return g}
-function bulRefLook(g){g.userData.c.material=BMAT_R;g.userData.h.material.color.set(0x7ae8ff)}
-function rmBul(b){scene.remove(b.m);b.m.userData.h.material.dispose();BUL.splice(BUL.indexOf(b),1)}
+// bullet: the original thin slug, 1.4x bigger and orange (reflected = light blue)
+const BGEO=new THREE.BoxGeometry(.55*1.4,.05*1.4,.05*1.4),BMAT_E=new THREE.MeshBasicMaterial({color:0xff8a1c}),BMAT_R=new THREE.MeshBasicMaterial({color:0x80e6ff});
+function mkBul(){const m=new THREE.Mesh(BGEO,BMAT_E);m.renderOrder=5;return m}
+function bulRefLook(m){m.material=BMAT_R}
+function rmBul(b){scene.remove(b.m);BUL.splice(BUL.indexOf(b),1)}
 function parry(b){const perf=P.parryAge<=.12;b.ref=true;const s=b.from;let dx=s.pos.x-P.pos.x,dz=s.pos.z-P.pos.z;const L=Math.hypot(dx,dz)||1;b.dx=dx/L;b.dz=dz/L;b.sp=32;b.trav=0;b.max=L+4;bulRefLook(b.m);b.m.rotation.y=-Math.atan2(b.dz,b.dx);
  b.perf=perf;b.pow=(perf?2:1)+(b.bait?1:0);   // reflected bullet damage: 1, PERFECT 2, +1 when the shot was baited out of cover
  G.parries++;if(perf)G.perfects++;if(b.bait)G.baits++;comboUp();
