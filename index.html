@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>サイレント・ラッシュ v2.14</title>
+<title>サイレント・ラッシュ v2.15</title>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:#111;font-family:"BIZ UDPGothic","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;color:#fff;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -147,7 +147,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#111;font-family:"BIZ 
 <div id="title" class="over"><div class="tbox">
  <div class="logo">サイレント・ラッシュ</div>
  <div class="sub">ドス一本で、殺し屋を止めろ</div>
- <div class="ver">v2.14 ／ 全5ステージ</div>
+ <div class="ver">v2.15 ／ 全5ステージ</div>
  <div class="desc">組を抜けて営業マンになった元ヤクザの男。灰狼会は彼を消すため、<b>5人の殺し屋</b>とその手下を街に放った。<br>
  殺し屋は人混みにまぎれ、<b>サイレンサー付きの銃</b>で狙ってくる。武器は懐に隠した<b>ドス</b>一本。<br>
  殺し屋は<b>射線に人や物があると撃てない</b>。陰から出て<b>わざと撃たせ、パリィで跳ね返せ</b>。<br>
@@ -188,7 +188,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#111;font-family:"BIZ 
 </script>
 <script>
 'use strict';
-const VER='v2.14';
+const VER='v2.15';
 const $=id=>document.getElementById(id);
 const clamp=(v,a,b)=>v<a?a:v>b?b:v, lerp=(a,b,t)=>a+(b-a)*t, rnd=(a,b)=>a+Math.random()*(b-a);
 
@@ -608,7 +608,7 @@ function syncActor(a,dt){
  a.spr.visible=a.sh.visible=true;
  if(a.moving)a.anim+=dt*7;
  const lie=a.state==='down'&&!!a.L.art&&!!ARTLIE[a.L.art],fr=lie?3:a.moving?(a.L.art?1+Math.floor(a.anim)%2:Math.floor(a.anim)%2):0;
- if(a.L.art&&!!a.lie!==lie){a.lie=lie;if(lie)a.spr.scale.set(2.04,1.36,1);else a.spr.scale.set(1.36,2.04,1)}
+ a.fr=fr; if(a.L.art&&!!a.lie!==lie){a.lie=lie;if(lie)a.spr.scale.set(2.04,1.36,1);else a.spr.scale.set(1.36,2.04,1)}
  const t=charTex(a.L,a.key,fr,a.dir<0,a.smoking);if(a.spr.material.map!==t){a.spr.material.map=t}
  const bob=a.moving?Math.abs(Math.sin(a.anim*Math.PI))*.05:0;
  a.spr.position.set(a.pos.x,bob,a.pos.z);a.sh.position.set(a.pos.x,.02,a.pos.z+.05);
@@ -734,6 +734,17 @@ function artTex(L,key,frame,mirror){const k=key+'A'+frame+(mirror?'m':'');if(TEX
  else{const dn=frame===3,c=document.createElement('canvas');c.width=dn?288:192;c.height=dn?192:288;t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=4;
   artWhen(()=>{artDraw(c,L,frame);t.needsUpdate=true;if(t.userData.mir)t.userData.mir.needsUpdate=true})}
  return TEXC[k]=t}
+const HANDS={"hero3":[[178,256,99,258],[185,232,70,252],[174,245,136,241]],"bs1":[[173,228,95,232],[187,222,73,226],[168,232,130,228]],"bs2":[[182,255,100,256],[186,228,68,250],[176,252,138,248]],"bs3":[[197,222,85,240],[198,205,66,238],[176,252,138,248]],"bs4":[[182,255,100,256],[186,228,68,250],[176,252,138,248]],"boss3":[[186,253,96,254],[190,226,65,248],[171,240,133,236]],"p01":[[192,252,106,253],[187,224,70,247],[177,252,128,246]],"p02":[[183,255,109,256],[180,230,74,247],[170,255,130,253]],"p03":[[185,252,107,254],[185,228,70,248],[173,253,134,250]],"p04":[[182,255,109,256],[186,231,76,255],[175,257,138,256]],"p05":[[172,255,93,257],[184,228,67,251],[167,255,130,255]],"p06":[[178,265,96,268],[176,237,70,260],[166,260,136,262]],"p07":[[187,257,87,258],[187,218,59,247],[180,252,133,250]],"p08":[[203,244,100,256],[197,220,68,250],[188,264,138,248]],"p09":[[186,279,103,280],[185,241,69,274],[179,276,121,279]],"p10":[[207,251,100,256],[186,228,68,250],[126,256,88,252]],"p11":[[197,247,95,249],[194,217,63,240],[171,233,133,229]],"p12":[[193,249,99,251],[193,204,60,225],[118,236,80,232]]};
+// world position of a drawn hand of actor a (front = weapon hand, back = the other one), following frame, facing and walk bob
+const HAND0=[[182,255,100,256],[186,228,68,250],[176,252,138,248]];
+function handW(a,back,o){const t=(HANDS[a.L.art]||HAND0)[a.fr>2?0:(a.fr||0)],px=back?t[2]:t[0],py=back?t[3]:t[1];o=o||{};
+ // characters are camera-facing sprites: sprite "up" is the camera's up vector, not world Y
+ cam.updateMatrixWorld();_cR.setFromMatrixColumn(cam.matrixWorld,0);_cU.setFromMatrixColumn(cam.matrixWorld,1);const lx=a.dir*(px-128)/256*1.36,ly=(384-py)/384*2.04,p=a.spr.position;
+ o.x=p.x+_cR.x*lx+_cU.x*ly;o.y=p.y+_cR.y*lx+_cU.y*ly;o.z=p.z+_cR.z*lx+_cU.z*ly;return o}
+const _cR=new THREE.Vector3(),_cU=new THREE.Vector3();
+const HW={},HW2={};
+// muzzle height for shots, tracer and laser (the gun is held at the hand, not at the chest)
+const GUNY=.82;
 // palettes per base sheet: h = hair (or cap), t = top, b = bottom (same:1 = suit / uniform, bottom matches top), r = randoseru
 const HDK=['#1e1a18','#2a211c','#3a2a22','#4a3324','#5a3a1a','#6b4a2e'],GRY=['#8a8a8a','#a8a8a8','#cfcfcf','#e6e6e6','#6f6f6f'],
  SUIT=['#23293a','#2b3a58','#3a3f48','#55595f','#1f1f22','#4a4036'],POP=['#e06a4a','#7aa6c9','#8a6fb0','#e0b040','#f0f0ea','#5f7d4a','#d97a9a','#38404a','#3b6e8f','#c7a77d'];
@@ -856,7 +867,7 @@ function caseDraw(x,flip){if(flip){x.translate(128,0);x.scale(-1,1)}
  x.fillStyle='#c9a23a';x.fillRect(36,56,10,8);x.fillRect(82,56,10,8);x.fillStyle='rgba(255,255,255,.12)';x.fillRect(26,34,76,8)}
 const caseTexR=ctex(128,112,x=>caseDraw(x,false)),caseTexL=ctex(128,112,x=>caseDraw(x,true));
 // repaint a prop texture from its art image: fit into the canvas, optional flip / rotation
-function artProp(tex,key,flip,rot,fit){artWhen(()=>{const im=ARTIMG[key];if(!im)return;const c=tex.image,x=c.getContext('2d'),W=c.width,H=c.height;x.clearRect(0,0,W,H);x.save();x.translate(W/2,H/2);if(flip)x.scale(-1,1);if(rot)x.rotate(rot);
+function artProp(tex,key,flip,rot,fit){artWhen(()=>{const im=ARTIMG[key];if(!im)return;const c=tex.image,x=c.getContext('2d'),W=c.width,H=c.height;x.setTransform(1,0,0,1,0,0);x.shadowBlur=0;x.shadowColor='rgba(0,0,0,0)';x.clearRect(0,0,W,H);x.save();x.translate(W/2,H/2);if(flip)x.scale(-1,1);if(rot)x.rotate(rot);
  const s=fit*Math.min(W,H)/Math.max(im.width,im.height),w=im.width*s,h=im.height*s;x.drawImage(im,-w/2,-h/2,w,h);x.restore();tex.needsUpdate=true})}
 artProp(caseTexR,'case',false,0,1.08);artProp(caseTexL,'case',true,0,1.08);
 const dosuTex=ctex(128,128,x=>{x.font='104px "Segoe UI Emoji","Apple Color Emoji",sans-serif';x.textAlign='center';x.textBaseline='middle';x.shadowColor='rgba(0,0,0,.6)';x.shadowBlur=6;x.translate(64,64);x.rotate(-Math.PI/4);x.fillText('🗡️',0,6)});artProp(dosuTex,'dosu',false,-Math.PI/2,.86);
@@ -899,8 +910,8 @@ const P=mkActor('hero','hero3',2,6);
 P.spr.renderOrder=5;Object.assign(P,{guard:false,guardT:0,guardHit:0,hp:4,maxHp:4,inv:0,dashT:0,dashCD:0,dd:[1,0],stun:0,parryT:0,pcd:0,mcd:0,item:null,swT:0,swD:0,swDone:true,swHit:null,parryAge:0,umbT:0});
 const heroRing=new THREE.Mesh(new THREE.PlaneGeometry(1.2,1.2),new THREE.MeshBasicMaterial({map:heroRingTex,transparent:true,depthWrite:false}));heroRing.rotation.x=-Math.PI/2;heroRing.renderOrder=2;scene.add(heroRing);
 const parryFx=new THREE.Mesh(new THREE.PlaneGeometry(2.4,2.4),new THREE.MeshBasicMaterial({map:swirlTex,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));parryFx.rotation.x=-Math.PI/2;parryFx.visible=false;scene.add(parryFx);
-const wpn=new THREE.Sprite(new THREE.SpriteMaterial({map:dosuTex,transparent:true,depthTest:false}));
-const caseS=new THREE.Sprite(new THREE.SpriteMaterial({map:caseTexR,transparent:true,depthTest:false}));caseS.renderOrder=6;scene.add(caseS);
+const wpn=new THREE.Sprite(new THREE.SpriteMaterial({map:dosuTex,transparent:true,depthTest:false}));wpn.center.set(.5,.22);
+const caseS=new THREE.Sprite(new THREE.SpriteMaterial({map:caseTexR,transparent:true,depthTest:false}));caseS.center.set(.5,.9);caseS.renderOrder=6;scene.add(caseS);
 const umbS=new THREE.Sprite(new THREE.SpriteMaterial({map:WTEX.umb,transparent:true,depthTest:false}));umbS.renderOrder=6;umbS.scale.set(1.5,1.5,1);umbS.visible=false;scene.add(umbS);
 // temporary cover made with items: smoke clouds and standing signs
 const SMOKE=[],WALLS=[];wpn.center.set(.5,.12);wpn.renderOrder=6;wpn.visible=false;scene.add(wpn);
@@ -1036,7 +1047,7 @@ function spawnHit(leader,minion){let e=ENTR[0],bd=-1;for(let i=0;i<6;i++){const 
  a.quiet=!leader&&!minion&&quietPick();a.knifeCD=leader?1.5:0;a.kT=0;a.kSw=0;
  Object.assign(a,{role:'hit',hp,hpMax:hp,leader,state:'lurk',lurkT:(G.wave===0?rnd(4,5.5):rnd(2.5,4.5)),rev:0,aimT:0,blkT:0,coolT:0,stT:0,burst:0,blk:false,sp:leader?1.5:1.75});
  a.goal=lurkGoal(a);a.fin=0;
- a.laser=new THREE.Mesh(laserGeo,new THREE.MeshBasicMaterial({map:laserTex,color:0xff2a1a,transparent:true,opacity:.85,depthWrite:false}));a.gun=new THREE.Sprite(new THREE.SpriteMaterial({map:gunTexR,transparent:true,depthTest:false}));a.gun.scale.set(.85,.64,1);a.gun.renderOrder=6;a.gun.visible=false;scene.add(a.gun);a.gunT=0;a.laser.visible=false;a.laser.renderOrder=4;scene.add(a.laser);
+ a.laser=new THREE.Mesh(laserGeo,new THREE.MeshBasicMaterial({map:laserTex,color:0xff2a1a,transparent:true,opacity:.85,depthWrite:false}));a.gun=new THREE.Sprite(new THREE.SpriteMaterial({map:gunTexR,transparent:true,depthTest:false}));a.gun.scale.set(.62,.47,1);a.gun.renderOrder=6;a.gun.visible=false;scene.add(a.gun);a.gunT=0;a.laser.visible=false;a.laser.renderOrder=4;scene.add(a.laser);
  a.mk=new THREE.Sprite(new THREE.SpriteMaterial({map:hmarkTex,transparent:true,depthTest:false}));a.mk.center.set(.5,0);a.mk.scale.set(.42,.42,1);a.mk.renderOrder=9;a.mk.visible=false;scene.add(a.mk);
  a.ring=new THREE.Mesh(new THREE.PlaneGeometry(1.25,1.25),new THREE.MeshBasicMaterial({map:hitRingTex,transparent:true,depthWrite:false}));a.ring.rotation.x=-Math.PI/2;a.ring.renderOrder=2;a.ring.visible=false;scene.add(a.ring);
  HITS.push(a);return a}
@@ -1047,7 +1058,7 @@ function quietPick(){if(SID===1&&G.wave===0)return false;return Math.random()<Ma
 // bosses: no gun at close range -> they draw a blade (wind-up -> slash). Parry it at the right moment = 刃返し
 const eSlash=new THREE.Sprite(new THREE.SpriteMaterial({map:slashTex,color:0xff5040,transparent:true,depthTest:false,depthWrite:false,blending:THREE.AdditiveBlending}));eSlash.renderOrder=7;eSlash.visible=false;scene.add(eSlash);let eSlashT=0;
 function startKnife(a){a.state='knife';a.kT=a.kMax=.62*(a.btype==='dual'?.85:1)*(HARD?.85:1);a.rev=Math.max(a.rev,4);a.mimT=0;a.laser.visible=false;a.blk=false;
- if(!a.kn){a.kn=new THREE.Sprite(new THREE.SpriteMaterial({map:dosuTex,transparent:true,depthTest:false}));a.kn.center.set(.5,.12);a.kn.renderOrder=6;a.kn.visible=false;scene.add(a.kn)}
+ if(!a.kn){a.kn=new THREE.Sprite(new THREE.SpriteMaterial({map:dosuTex,transparent:true,depthTest:false}));a.kn.center.set(.5,.22);a.kn.renderOrder=6;a.kn.visible=false;scene.add(a.kn)}
  S3.warn();pop('！','#ff5a4a',a.pos,125);noticeAround(a.pos.x,a.pos.z,2.5,.4);hint('knife')}
 function knifeStrike(a){const l=dist(a,P)||1;if(l>.9){a.pos.x+=(P.pos.x-a.pos.x)/l*.45;a.pos.z+=(P.pos.z-a.pos.z)/l*.45;pushOut(a.pos,.3)}
  a.kSw=.18;eSlashT=.18;eSlash.position.set(a.pos.x+a.dir*.7,1.05,a.pos.z);eSlash.scale.setScalar(1.5);eSlash.material.rotation=a.dir>0?0:Math.PI;eSlash.visible=true;S3.swish();
@@ -1059,7 +1070,7 @@ function knifeStrike(a){const l=dist(a,P)||1;if(l>.9){a.pos.x+=(P.pos.x-a.pos.x)
  if(P.inv>0)return;
  hurt('knife')}
 function knifeParry(a){const perf=P.parryAge<=.085;G.parries++;if(perf)G.perfects++;G.kParry=(G.kParry||0)+1;comboUp();
- gain(perf?560:380,(perf?'PERFECT ':'')+'刃返し!',P.pos,'#ffd84a',80);S3.parry(perf);spark((a.pos.x+P.pos.x)/2,1.15,(a.pos.z+P.pos.z)/2,30,0xffd84a,6);
+ gain(perf?560:380,(perf?'PERFECT ':'')+'刃返し!',P.pos,'#ffd84a',80);S3.parry(perf);spark((a.pos.x+P.pos.x)/2,.8,(a.pos.z+P.pos.z)/2,30,0xffd84a,6);
  G.hs=.15;slowmo(.25,.5);shake(.3);flash(.4);P.parryT=0;P.parryHit=true;startSwing(null,.12);
  pop('-'+(perf?2:1),'#ffd84a',a.pos,110);dmg(a,perf?2:1,'kparry',1.8,'刃返し!')}
 function revealed(a){return a.state!=='down'&&((a.leader&&a.btype!=='disg')||a.rev>0||a.state==='disg'||a.state==='knife'||(a.state==='aim'&&dist(a,P)<LASER_LEN+.3)||a.state==='stun'||a.state==='held'||a.state==='flown')}
@@ -1109,7 +1120,7 @@ function finishDisguise(a,p){const ox=a.pos.x,oz=a.pos.z;
 function fire(a,bait){a.rev=Math.max(a.rev,7);a.gunT=.45;const tx=P.pos.x+rnd(-.08,.08),tz=P.pos.z+rnd(-.08,.08);let dx=tx-a.pos.x,dz=tz-a.pos.z;const L=Math.hypot(dx,dz)||1;dx/=L;dz/=L;
  const m=new THREE.Mesh(new THREE.BoxGeometry(.55,.05,.05),new THREE.MeshBasicMaterial({color:0xfff2b0}));m.rotation.y=-Math.atan2(dz,dx);m.renderOrder=5;scene.add(m);
  BUL.push({x:a.pos.x+dx*.45,z:a.pos.z+dz*.45,dx,dz,sp:21,from:a,ref:false,bait:!!bait,m,trav:0,max:L+10,near:false,seen:new Set()});
- spark(a.pos.x+dx*.45,1.15,a.pos.z+dz*.45,3,0xffe0a0,2,.25);const dh=dist(a,P);S3.pft(clamp(1-dh/16,0,1));noticeAround(a.pos.x,a.pos.z,2.6,.3)}
+ spark(a.pos.x+dx*.45,GUNY,a.pos.z+dz*.45,3,0xffe0a0,2,.25);const dh=dist(a,P);S3.pft(clamp(1-dh/16,0,1));noticeAround(a.pos.x,a.pos.z,2.6,.3)}
 function updHits(dt){
  for(let i=HITS.length-1;i>=0;i--){const a=HITS[i];const dh=dist(a,P);if(a.grabCD>0)a.grabCD-=dt;if(a.hpShow>0)a.hpShow-=dt;
   if(a.knifeCD>0)a.knifeCD-=dt;
@@ -1159,13 +1170,13 @@ function updHits(dt){
   if(a.hitF>0){a.hitF-=dt;a.spr.material.color.setRGB(1,.35,.35)}else a.spr.material.color.setRGB(1,1,1);
   const rv=revealed(a);a.mk.visible=false;a.ring.visible=false;   // no ring / no marker over assassins: they would give them away
   if(rv){a.mk.position.set(a.pos.x,2.1+Math.abs(Math.sin(G.t*6))*.15,a.pos.z);a.ring.position.set(a.pos.x,.03,a.pos.z);a.ring.material.opacity=a.state==='stun'?.5:1}
-  if(a.state==='aim'){const sx=a.pos.x+a.dir*.3,sz=a.pos.z,dx=P.pos.x-sx,dz=P.pos.z-sz,L=Math.hypot(dx,dz);const rdy=a.blk&&a.aimT<=0;a.laser.visible=a.blk?(G.t*(rdy?20:12)|0)%2===0:true;const LL=Math.min(L,LASER_LEN),ox=P.pos.x-dx/L*LL/2,oz=P.pos.z-dz/L*LL/2;a.laser.scale.x=LL;a.laser.position.set(ox,1.15,oz);a.laser.rotation.y=-Math.atan2(dz,dx);a.laser.material.color.set(rdy?0xffa030:a.blk?0x999999:0xff2a1a);a.laser.material.opacity=rdy?.95:a.blk?.6:.75+.25*(1-clamp(a.aimT,0,1))}
+  if(a.state==='aim'){const sx=a.pos.x+a.dir*.3,sz=a.pos.z,dx=P.pos.x-sx,dz=P.pos.z-sz,L=Math.hypot(dx,dz);const rdy=a.blk&&a.aimT<=0;a.laser.visible=a.blk?(G.t*(rdy?20:12)|0)%2===0:true;const LL=Math.min(L,LASER_LEN),ox=P.pos.x-dx/L*LL/2,oz=P.pos.z-dz/L*LL/2;a.laser.scale.x=LL;a.laser.position.set(ox,GUNY,oz);a.laser.rotation.y=-Math.atan2(dz,dx);a.laser.material.color.set(rdy?0xffa030:a.blk?0x999999:0xff2a1a);a.laser.material.opacity=rdy?.95:a.blk?.6:.75+.25*(1-clamp(a.aimT,0,1))}
   else a.laser.visible=false;
-  if(a.gunT>0&&a.state!=='down'){a.gunT-=dt;a.gun.material.map=a.dir>0?gunTexR:gunTexL;a.gun.position.set(a.spr.position.x+a.dir*.6,1.12,a.spr.position.z+.05);a.gun.visible=true}else a.gun.visible=false
+  if(a.gunT>0&&a.state!=='down'){a.gunT-=dt;a.gun.material.map=a.dir>0?gunTexR:gunTexL;a.gun.center.set(a.dir>0?.25:.75,.38);const h=handW(a,false,HW);a.gun.position.set(h.x,h.y,h.z);a.gun.visible=true}else a.gun.visible=false
   // the blade: raised and glinting during the wind-up, swung forward on the strike
   if(a.kn){if(a.kSw>0)a.kSw-=dt;const kw=a.state==='knife';
    if((kw||a.kSw>0)&&a.state!=='down'){const dr=a.dir,k=kw?1-a.kT/a.kMax:1,e=kw?0:1-a.kSw/.18;a.kn.material.rotation=kw?dr*(.9+k*.4):dr*(1.3-e*3);
-    const s=kw?.85+(k>.7?Math.abs(Math.sin(G.t*40))*.25:0):.95;a.kn.scale.set(s,s,1);a.kn.position.set(a.spr.position.x+dr*(kw?.15:.55),kw?1+k*.45:.8,a.spr.position.z+.05);
+    const s=kw?.8+(k>.7?Math.abs(Math.sin(G.t*40))*.12:0):.85;a.kn.scale.set(s,s,1);const h=handW(a,false,HW);a.kn.position.set(h.x,h.y,h.z);
     const r=kw&&k>.7;a.kn.material.color.setRGB(1,r?.55:1,r?.55:1);a.kn.visible=true}else a.kn.visible=false}}
  if(eSlashT>0){eSlashT-=dt;eSlash.material.opacity=Math.max(0,eSlashT/.18);if(eSlashT<=0)eSlash.visible=false}}
 
@@ -1194,7 +1205,7 @@ function updBul(dt){for(let i=BUL.length-1;i>=0;i--){const b=BUL[i];let gone=fal
    for(const o of OBS)if(b.x>o.x0&&b.x<o.x1&&b.z>o.z0&&b.z<o.z1){spark(b.x,1.1,b.z,5,0xcccccc,2,.2);gone=true;break}
    if(b.trav>b.max||b.x<-24||b.x>28||b.z<-18||b.z>18)gone=true}
   if(gone){if(!b.ref&&b.near&&!b.dodged&&P.inv<=0&&G.mode==='play'&&P.hp>0&&G.endT===0){G.dodges++;gain(60,'かわした',P.pos,'#cfefff',50)}rmBul(b);continue}
-  b.m.position.set(b.x,1.15,b.z)}}
+  b.m.position.set(b.x,GUNY,b.z)}}
 
 /* ---------- items ---------- */
 const ITEMS=[],THR=[];
@@ -1312,14 +1323,15 @@ function updHero(dt){
  syncActor(P,dt);if(P.inv>0&&P.hp>0)P.spr.visible=(G.t*20|0)%2===0;
  // the hidden ドス only shows while it is used: a fast slash from raised to forward
  if(P.swT>0&&P.hp>0&&G.mode!=='title'){const dr=P.dir,k=1-P.swT/P.swD,e=k<.4?(k/.4)*.3:.3+(1-Math.pow(1-(k-.4)/.6,3))*.7;
-  wpn.material.rotation=dr*(.9-e*2.6);wpn.scale.set(.85,.85,1);wpn.position.set(P.spr.position.x+dr*(.3+e*.25),.7+Math.sin(k*Math.PI)*.08,P.spr.position.z+.05);wpn.visible=P.spr.visible}
+  const h=handW(P,false,HW);wpn.material.rotation=dr*(.9-e*2.6);wpn.scale.set(.85,.85,1);wpn.position.set(h.x+dr*e*.06,h.y,h.z);wpn.visible=P.spr.visible}
  else wpn.visible=false;
  // briefcase
  if(P.guard)P.guardT+=dt;if(P.guardHit>0)P.guardHit-=dt;
  if(G.mode!=='title'&&P.hp>0){const dr=P.dir;caseS.material.map=dr>0?caseTexR:caseTexL;
-  if(P.guard){caseS.scale.set(1.3,1.14,1);caseS.position.set(P.spr.position.x+dr*(.42+(P.guardHit>0?-.06:0)),1.12,P.spr.position.z+.08);caseS.material.rotation=0}
-  else{caseS.scale.set(.62,.55,1);caseS.position.set(P.spr.position.x-dr*.36,.5,P.spr.position.z+.04);caseS.material.rotation=0}
-  caseS.visible=P.spr.visible&&!(P.swT>0&&!P.guard)}else caseS.visible=false;
+  const h=handW(P,!P.guard,HW2);caseS.scale.set(.62,.55,1);
+  if(P.guard){caseS.position.set(h.x-dr*(P.guardHit>0?.05:0),h.y,h.z);caseS.material.rotation=P.guardHit>0?dr*.12:0}
+  else{caseS.position.set(h.x,h.y,h.z);caseS.material.rotation=P.moving?Math.sin(P.anim*Math.PI)*.08:0}
+  caseS.visible=P.spr.visible}else caseS.visible=false;
  // open umbrella held over the head
  if(P.umbT>0){P.umbT-=dt;umbS.visible=P.umbT>.6||(G.t*12|0)%2===0;umbS.position.set(P.spr.position.x+P.dir*.15,1.25,P.spr.position.z+.1)}else umbS.visible=false;
  if(slashT>0){slashT-=dt;slash.material.opacity=Math.max(0,slashT/.18);if(slashT<=0)slash.visible=false}}
