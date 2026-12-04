@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>サイレント・ラッシュ v2.18</title>
+<title>サイレント・ラッシュ v2.20</title>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:#111;font-family:"BIZ UDPGothic","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;color:#fff;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -148,7 +148,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#111;font-family:"BIZ 
 <div id="title" class="over"><div class="tbox">
  <div class="logo">サイレント・ラッシュ</div>
  <div class="sub">ドス一本で、殺し屋を止めろ</div>
- <div class="ver">v2.18 ／ 全5ステージ</div>
+ <div class="ver">v2.20 ／ 全5ステージ</div>
  <div class="desc">組を抜けて営業マンになった元ヤクザの男。灰狼会は彼を消すため、<b>5人の殺し屋</b>とその手下を街に放った。<br>
  殺し屋は人混みにまぎれ、<b>サイレンサー付きの銃</b>で狙ってくる。武器は懐に隠した<b>ドス</b>一本。<br>
  殺し屋は<b>射線に人や物があると撃てない</b>。陰から出て<b>わざと撃たせ、パリィで跳ね返せ</b>。<br>
@@ -165,7 +165,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#111;font-family:"BIZ 
   <div class="mh">ルール</div>
   <ul><li>殺し屋は人混みにまぎれて撃ってくる。<b>間に人や物があると撃てない</b></li>
   <li>撃たれる瞬間に<b>ドスでパリィ</b>→弾を跳ね返す。わざと撃たせると大ダメージ</li>
-  <li>撃ってきた殺し屋は少しの間正体が見える。近づいて<b>刺す</b></li>
+  <li>撃ってきた殺し屋は少しの間正体が見える。近づいて<b>刺す</b>。刺された殺し屋は後ろへ下がるので、もう一度踏み込む</li>
   <li><b>空振り・間にいる人・相手に密着した人は切ってしまう</b>。同じ人を2回、子どもは1回でゲームオーバー</li>
   <li>トランクは前からの弾を防ぐ（構え中は遅い）</li>
   <li>回復：🩹🧃 ❤+1　<img id="mKit" class="mic" alt="">ハート ❤+2（満タンでは拾わない）</li>
@@ -189,7 +189,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#111;font-family:"BIZ 
 </script>
 <script>
 'use strict';
-const VER='v2.18';
+const VER='v2.20';
 const $=id=>document.getElementById(id);
 const clamp=(v,a,b)=>v<a?a:v>b?b:v, lerp=(a,b,t)=>a+(b-a)*t, rnd=(a,b)=>a+Math.random()*(b-a);
 
@@ -732,7 +732,7 @@ function artDraw(c,L,fr){const im=ARTIMG[L.art];if(!im)return;const x=c.getConte
 // texture for frame 0-2 (upright) or 3 (lying); the mirrored copy shares the canvas
 function artTex(L,key,frame,mirror){const k=key+'A'+frame+(mirror?'m':'');if(TEXC[k])return TEXC[k];let t;
  if(mirror){const o=artTex(L,key,frame,false);t=o.clone();t.repeat.x=-1;t.offset.x=1;t.needsUpdate=true;o.userData.mir=t}
- else{const dn=frame===3,c=document.createElement('canvas');c.width=dn?288:192;c.height=dn?192:288;t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=4;
+ else{const dn=frame===3,c=document.createElement('canvas');c.width=dn?288:192;c.height=dn?192:288;t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.generateMipmaps=false;t.minFilter=THREE.LinearFilter;
   artWhen(()=>{artDraw(c,L,frame);t.needsUpdate=true;if(t.userData.mir)t.userData.mir.needsUpdate=true})}
  return TEXC[k]=t}
 const HANDS={"hero3":[[178,256,99,258],[185,232,70,252],[174,245,136,241]],"bs1":[[173,228,95,232],[187,222,73,226],[168,232,130,228]],"bs2":[[182,255,100,256],[186,228,68,250],[176,252,138,248]],"bs3":[[197,222,85,240],[198,205,66,238],[176,252,138,248]],"bs4":[[182,255,100,256],[186,228,68,250],[176,252,138,248]],"boss3":[[186,253,96,254],[190,226,65,248],[171,240,133,236]],"p01":[[192,252,106,253],[187,224,70,247],[177,252,128,246]],"p02":[[183,255,109,256],[180,230,74,247],[170,255,130,253]],"p03":[[185,252,107,254],[185,228,70,248],[173,253,134,250]],"p04":[[182,255,109,256],[186,231,76,255],[175,257,138,256]],"p05":[[172,255,93,257],[184,228,67,251],[167,255,130,255]],"p06":[[178,265,96,268],[176,237,70,260],[166,260,136,262]],"p07":[[187,257,87,258],[187,218,59,247],[180,252,133,250]],"p08":[[203,244,100,256],[197,220,68,250],[188,264,138,248]],"p09":[[186,279,103,280],[185,241,69,274],[179,276,121,279]],"p10":[[207,251,100,256],[186,228,68,250],[126,256,88,252]],"p11":[[197,247,95,249],[194,217,63,240],[171,233,133,229]],"p12":[[193,249,99,251],[193,204,60,225],[118,236,80,232]]};
@@ -872,7 +872,7 @@ const caseTexR=ctex(128,112,x=>caseDraw(x,false)),caseTexL=ctex(128,112,x=>caseD
 function artProp(tex,key,flip,rot,fit){artWhen(()=>{const im=ARTIMG[key];if(!im)return;const c=tex.image,x=c.getContext('2d'),W=c.width,H=c.height;x.setTransform(1,0,0,1,0,0);x.shadowBlur=0;x.shadowColor='rgba(0,0,0,0)';x.clearRect(0,0,W,H);x.save();x.translate(W/2,H/2);if(flip)x.scale(-1,1);if(rot)x.rotate(rot);
  const s=fit*Math.min(W,H)/Math.max(im.width,im.height),w=im.width*s,h=im.height*s;x.drawImage(im,-w/2,-h/2,w,h);x.restore();tex.needsUpdate=true})}
 artProp(caseTexR,'case',false,0,1.08);artProp(caseTexL,'case',true,0,1.08);
-const dosuTex=ctex(128,128,x=>{x.font='104px "Segoe UI Emoji","Apple Color Emoji",sans-serif';x.textAlign='center';x.textBaseline='middle';x.shadowColor='rgba(0,0,0,.6)';x.shadowBlur=6;x.translate(64,64);x.rotate(-Math.PI/4);x.fillText('🗡️',0,6)});artProp(dosuTex,'dosu',false,-Math.PI/2,.86);const dosuTexR=ctex(128,128,()=>{});artProp(dosuTexR,'dosu',true,-Math.PI/2,.86);
+const dosuTex=ctex(128,128,x=>{x.font='104px "Segoe UI Emoji","Apple Color Emoji",sans-serif';x.textAlign='center';x.textBaseline='middle';x.shadowColor='rgba(0,0,0,.6)';x.shadowBlur=6;x.translate(64,64);x.rotate(-Math.PI/4);x.fillText('🗡️',0,6)});artProp(dosuTex,'dosu',false,-Math.PI/2,.86);const dosuTexL=ctex(128,128,()=>{});artProp(dosuTexL,'dosu',true,-Math.PI/2,.86);   // blade up, edge on the right (facing right) / mirrored for facing left
 // swing slash: crescent on the right side (vertically symmetric, rotate by PI to mirror)
 const slashTex=ctex(128,128,x=>{x.lineCap='round';for(let i=0;i<3;i++){x.strokeStyle='rgba(255,255,255,'+(.95-i*.3)+')';x.lineWidth=12-i*3;x.beginPath();x.arc(30+i*6,64,70-i*6,-1.1,1.1);x.stroke()}});
 
@@ -1120,7 +1120,7 @@ function finishDisguise(a,p){const ox=a.pos.x,oz=a.pos.z;
  a.state='lurk';a.rev=0;a.hpShow=0;a.lurkT=rnd(3,4.5);a.dgPause=.5;a.disg=(a.disg||0)+1;G.disguises++;
  pop('ドロン！','#d0b0ff',V3(cx,0,cz),90);S3.swish();shake(.15);hint('disguise')}
 function fire(a,bait){a.rev=Math.max(a.rev,7);a.gunT=.45;const tx=P.pos.x+rnd(-.08,.08),tz=P.pos.z+rnd(-.08,.08);let dx=tx-a.pos.x,dz=tz-a.pos.z;const L=Math.hypot(dx,dz)||1;dx/=L;dz/=L;
- const m=new THREE.Mesh(new THREE.BoxGeometry(.55,.05,.05),new THREE.MeshBasicMaterial({color:0xfff2b0}));m.rotation.y=-Math.atan2(dz,dx);m.renderOrder=5;scene.add(m);
+ const m=mkBul();m.rotation.y=-Math.atan2(dz,dx);scene.add(m);
  BUL.push({x:a.pos.x+dx*.45,z:a.pos.z+dz*.45,dx,dz,sp:21,from:a,ref:false,bait:!!bait,m,trav:0,max:L+10,near:false,seen:new Set()});
  spark(a.pos.x+dx*.45,GUNY,a.pos.z+dz*.45,3,0xffe0a0,2,.25);const dh=dist(a,P);S3.pft(clamp(1-dh/16,0,1));noticeAround(a.pos.x,a.pos.z,2.6,.3)}
 function updHits(dt){
@@ -1165,6 +1165,8 @@ function updHits(dt){
     if(a.fT<=0){a.grabCD=2;stun(a,2.4)}break}
    case 'down':a.downT-=dt;a.moving=false;if(a.downT<=0){if(a.kn)scene.remove(a.kn);scene.remove(a.laser);scene.remove(a.gun);scene.remove(a.mk);scene.remove(a.ring);rmActor(a,HITS);continue}break;
   }
+  if(a.kbT>0&&a.state!=='down'){const s0=a.kbT;a.kbT=Math.max(0,a.kbT-dt);const k0=s0/.24,k1=a.kbT/.24,m=a.kbD*(k0*k0-k1*k1);   // ease-out slide
+   a.pos.x+=a.kbX*m;a.pos.z+=a.kbZ*m;pushOut(a.pos,.3)}
   // visuals
   syncActor(a,dt);
   if(a.state==='down'){if(a.lie)a.spr.material.rotation=0;else{a.spr.material.rotation=a.dir*Math.PI/2;a.spr.position.y=.05;a.spr.position.x-=a.dir*.5}a.spr.material.opacity=Math.min(1,a.downT/1.2);a.sh.visible=false}
@@ -1178,14 +1180,22 @@ function updHits(dt){
   // the blade: raised and glinting during the wind-up, swung forward on the strike
   if(a.kn){if(a.kSw>0)a.kSw-=dt;const kw=a.state==='knife';
    if((kw||a.kSw>0)&&a.state!=='down'){const dr=a.dir,k=kw?1-a.kT/a.kMax:1,e=kw?0:1-a.kSw/.18;a.kn.material.rotation=kw?dr*(.9+k*.4):dr*(1.3-e*3);
-    const s=kw?.8+(k>.7?Math.abs(Math.sin(G.t*40))*.12:0):.85;a.kn.scale.set(s,s,1);const h=handW(a,false,HW);a.kn.material.map=dr>0?dosuTexR:dosuTex;a.kn.position.set(h.x,h.y,h.z);
+    const s=kw?.8+(k>.7?Math.abs(Math.sin(G.t*40))*.12:0):.85;a.kn.scale.set(s,s,1);const h=handW(a,false,HW);a.kn.material.map=dr>0?dosuTex:dosuTexL;a.kn.position.set(h.x,h.y,h.z);
     const r=kw&&k>.7;a.kn.material.color.setRGB(1,r?.55:1,r?.55:1);a.kn.visible=true}else a.kn.visible=false}}
  if(eSlashT>0){eSlashT-=dt;eSlash.material.opacity=Math.max(0,eSlashT/.18);if(eSlashT<=0)eSlash.visible=false}}
 
 /* ---------- bullets ---------- */
 const BUL=[];
-function rmBul(b){scene.remove(b.m);b.m.geometry.dispose();BUL.splice(BUL.indexOf(b),1)}
-function parry(b){const perf=P.parryAge<=.12;b.ref=true;const s=b.from;let dx=s.pos.x-P.pos.x,dz=s.pos.z-P.pos.z;const L=Math.hypot(dx,dz)||1;b.dx=dx/L;b.dz=dz/L;b.sp=32;b.trav=0;b.max=L+4;b.m.material.color.set(0x80e6ff);b.m.rotation.y=-Math.atan2(b.dz,b.dx);
+const BUL_S=TOUCH?1.45:1.15;
+const BGEO_O=new THREE.BoxGeometry(1.25,.14,.2),BGEO_I=new THREE.BoxGeometry(1.18,.08,.1),
+ BMAT_O=new THREE.MeshBasicMaterial({color:0x120200,transparent:true,opacity:.85,depthTest:false,toneMapped:false,fog:false}),
+ BMAT_E=new THREE.MeshBasicMaterial({color:0xff3a10,transparent:true,depthTest:false,toneMapped:false,fog:false}),BMAT_R=new THREE.MeshBasicMaterial({color:0x30e8ff,transparent:true,depthTest:false,toneMapped:false,fog:false});
+// one bullet: rim + core box (seen from above: a bright line with a dark border) and a glow at the front
+function mkBul(){const g=new THREE.Group(),o=new THREE.Mesh(BGEO_O,BMAT_O),c=new THREE.Mesh(BGEO_I,BMAT_E),h=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,color:0xffa040,transparent:true,depthTest:false,blending:THREE.AdditiveBlending,toneMapped:false,fog:false}));
+ o.renderOrder=5;c.renderOrder=6;c.position.y=.06;h.position.set(.58,.08,0);h.scale.set(.7,.7,1);h.renderOrder=7;g.add(o,c,h);g.userData.c=c;g.userData.h=h;g.scale.setScalar(BUL_S);return g}
+function bulRefLook(g){g.userData.c.material=BMAT_R;g.userData.h.material.color.set(0x7ae8ff)}
+function rmBul(b){scene.remove(b.m);b.m.userData.h.material.dispose();BUL.splice(BUL.indexOf(b),1)}
+function parry(b){const perf=P.parryAge<=.12;b.ref=true;const s=b.from;let dx=s.pos.x-P.pos.x,dz=s.pos.z-P.pos.z;const L=Math.hypot(dx,dz)||1;b.dx=dx/L;b.dz=dz/L;b.sp=32;b.trav=0;b.max=L+4;bulRefLook(b.m);b.m.rotation.y=-Math.atan2(b.dz,b.dx);
  b.perf=perf;b.pow=(perf?2:1)+(b.bait?1:0);   // reflected bullet damage: 1, PERFECT 2, +1 when the shot was baited out of cover
  G.parries++;if(perf)G.perfects++;if(b.bait)G.baits++;comboUp();
  const lab=(b.bait?'誘い':'')+(perf?'PERFECT パリィ!':'パリィ!');gain((perf?320:200)+(b.bait?400:0),lab,P.pos,b.bait?'#ffd84a':perf?'#80e6ff':'#cfefff',80);
@@ -1251,8 +1261,10 @@ function landHit(t){
 function stabHit(t){
  S3.hit();spark(t.pos.x,1.2,t.pos.z,14,0xff5a4a,5);G.hs=.06;shake(.15);comboUp();gain(150,'',t.pos,'#ffd84a',40);pop('-1','#ff8a7a',t.pos,110);
  const wasHeld=t.state==='held';graze(t);
- if(!dmg(t,1,'stab',t.leader?.2:.55)&&!t.leader){if(wasHeld){G.held=t;t.state='held'}   // stabbing the shield keeps hold of him
-  else{const l=dist(t,P)||1;t.pos.x+=(t.pos.x-P.pos.x)/l*.35;t.pos.z+=(t.pos.z-P.pos.z)/l*.35;pushOut(t.pos,.3)}}}
+ if(!dmg(t,1,'stab',t.leader?.2:.55)){if(wasHeld&&!t.leader){G.held=t;t.state='held'}   // stabbing the shield keeps hold of him
+  else knock(t,1.6)}}
+// pushed back by the stab: a short slide, so mashing at point-blank range stops working (step in again to strike)
+function knock(t,d){const l=dist(t,P)||1;t.kbX=(t.pos.x-P.pos.x)/l;t.kbZ=(t.pos.z-P.pos.z)/l;t.kbT=.24;t.kbD=d}
 function melee(t){P.dir=t.pos.x>=P.pos.x?1:-1;P.mcd=DOSU.cd;startSwing(t,DOSU.sw);hint('stab')}
 function throwHeld(){const h=G.held;G.held=null;let tg=null,bd=1e9;for(const o of HITS)if(o!==h&&o.state!=='down'){const d=dist(o,P);if(d<bd){bd=d;tg=o}}
  let dx=tg?tg.pos.x-h.pos.x:P.dir,dz=tg?tg.pos.z-h.pos.z:0;const L=Math.hypot(dx,dz)||1;h.state='flown';h.fT=Math.min(.6,(tg?bd:4)/11);h.fv=[dx/L*11,dz/L*11];S3.throw();pop('投げ飛ばし!','#ffb37a',h.pos,80)}
@@ -1326,7 +1338,7 @@ function updHero(dt){
  syncActor(P,dt);if(P.inv>0&&P.hp>0)P.spr.visible=(G.t*20|0)%2===0;
  // the hidden ドス only shows while it is used: a fast slash from raised to forward
  if(P.swT>0&&P.hp>0&&G.mode!=='title'){const dr=P.dir,k=1-P.swT/P.swD,e=k<.4?(k/.4)*.3:.3+(1-Math.pow(1-(k-.4)/.6,3))*.7;
-  const h=handW(P,false,HW);wpn.material.map=dr>0?dosuTexR:dosuTex;wpn.material.rotation=dr*(.9-e*2.6);wpn.scale.set(.85,.85,1);wpn.position.set(h.x+dr*e*.06,h.y,h.z);wpn.visible=P.spr.visible}
+  const h=handW(P,false,HW);wpn.material.map=dr>0?dosuTex:dosuTexL;wpn.material.rotation=dr*(.9-e*2.6);wpn.scale.set(.85,.85,1);wpn.position.set(h.x+dr*e*.06,h.y,h.z);wpn.visible=P.spr.visible}
  else wpn.visible=false;
  // briefcase
  if(P.guard)P.guardT+=dt;if(P.guardHit>0)P.guardHit-=dt;
