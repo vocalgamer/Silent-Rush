@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>サイレント・ラッシュ v2.15</title>
+<title>サイレント・ラッシュ v2.16</title>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:#111;font-family:"BIZ UDPGothic","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;color:#fff;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -147,7 +147,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#111;font-family:"BIZ 
 <div id="title" class="over"><div class="tbox">
  <div class="logo">サイレント・ラッシュ</div>
  <div class="sub">ドス一本で、殺し屋を止めろ</div>
- <div class="ver">v2.15 ／ 全5ステージ</div>
+ <div class="ver">v2.16 ／ 全5ステージ</div>
  <div class="desc">組を抜けて営業マンになった元ヤクザの男。灰狼会は彼を消すため、<b>5人の殺し屋</b>とその手下を街に放った。<br>
  殺し屋は人混みにまぎれ、<b>サイレンサー付きの銃</b>で狙ってくる。武器は懐に隠した<b>ドス</b>一本。<br>
  殺し屋は<b>射線に人や物があると撃てない</b>。陰から出て<b>わざと撃たせ、パリィで跳ね返せ</b>。<br>
@@ -188,7 +188,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#111;font-family:"BIZ 
 </script>
 <script>
 'use strict';
-const VER='v2.15';
+const VER='v2.16';
 const $=id=>document.getElementById(id);
 const clamp=(v,a,b)=>v<a?a:v>b?b:v, lerp=(a,b,t)=>a+(b-a)*t, rnd=(a,b)=>a+Math.random()*(b-a);
 
@@ -608,7 +608,7 @@ function syncActor(a,dt){
  a.spr.visible=a.sh.visible=true;
  if(a.moving)a.anim+=dt*7;
  const lie=a.state==='down'&&!!a.L.art&&!!ARTLIE[a.L.art],fr=lie?3:a.moving?(a.L.art?1+Math.floor(a.anim)%2:Math.floor(a.anim)%2):0;
- a.fr=fr; if(a.L.art&&!!a.lie!==lie){a.lie=lie;if(lie)a.spr.scale.set(2.04,1.36,1);else a.spr.scale.set(1.36,2.04,1)}
+ a.fr=fr; if(a.L.art&&!!a.lie!==lie){a.lie=lie;if(lie){const m=a.L.child?1:1.5;a.spr.scale.set(2.04*m,1.36*m,1)}else a.spr.scale.set(1.36,2.04,1)}
  const t=charTex(a.L,a.key,fr,a.dir<0,a.smoking);if(a.spr.material.map!==t){a.spr.material.map=t}
  const bob=a.moving?Math.abs(Math.sin(a.anim*Math.PI))*.05:0;
  a.spr.position.set(a.pos.x,bob,a.pos.z);a.sh.position.set(a.pos.x,.02,a.pos.z+.05);
@@ -995,7 +995,7 @@ function hurtKid(p){const i=PEOPLE.indexOf(p);if(i>=0)PEOPLE.splice(i,1);DEADP.p
  G.cuts++;noticeAround(p.pos.x,p.pos.z,5,.9);bub(p,'うわぁぁん！');
  G.civDead=true;G.kidHurt=true;G.endT=2.4;G.clear=false;banner('ゲームオーバー','子どもにけがをさせてしまった');S3.lose();slowmo(.25,1.6);shake(.4)}
 function killPed(p){const i=PEOPLE.indexOf(p);if(i>=0)PEOPLE.splice(i,1);DEADP.push(p);p.moving=false;if(p.ex)p.ex.visible=false;
- if(p.L.art&&ARTLIE[p.L.art]){p.lie=true;p.spr.material.map=charTex(p.L,p.key,3,p.dir<0,false);p.spr.scale.set(2.04,1.36,1);p.spr.position.y=0}else{p.spr.material.rotation=p.dir*Math.PI/2;p.spr.position.y=.05;p.spr.position.x-=p.dir*.5}p.sh.visible=false;p.spr.material.color.setRGB(1,.6,.6);
+ if(p.L.art&&ARTLIE[p.L.art]){p.lie=true;p.spr.material.map=charTex(p.L,p.key,3,p.dir<0,false);p.spr.scale.set(3.06,2.04,1);p.spr.position.y=0}else{p.spr.material.rotation=p.dir*Math.PI/2;p.spr.position.y=.05;p.spr.position.x-=p.dir*.5}p.sh.visible=false;p.spr.material.color.setRGB(1,.6,.6);
  spark(p.pos.x,.6,p.pos.z,24,0xb00000,4);noticeAround(p.pos.x,p.pos.z,5,.9);
  G.civDead=true;G.endT=2.4;G.clear=false;banner('ゲームオーバー','民間人を死なせてしまった');S3.lose();slowmo(.25,1.6);shake(.4)}
 // a ドス slash that hit no assassin and parried nothing: cuts the nearest passer-by in front, if any
@@ -1069,9 +1069,9 @@ function knifeStrike(a){const l=dist(a,P)||1;if(l>.9){a.pos.x+=(P.pos.x-a.pos.x)
  if(P.dashT>0){G.dodges++;comboUp();gain(120,'回避!',P.pos,'#80e6ff',60);return}
  if(P.inv>0)return;
  hurt('knife')}
-function knifeParry(a){const perf=P.parryAge<=.085;G.parries++;if(perf)G.perfects++;G.kParry=(G.kParry||0)+1;comboUp();
+function knifeParry(a){const perf=P.parryAge<=.12;G.parries++;if(perf)G.perfects++;G.kParry=(G.kParry||0)+1;comboUp();
  gain(perf?560:380,(perf?'PERFECT ':'')+'刃返し!',P.pos,'#ffd84a',80);S3.parry(perf);spark((a.pos.x+P.pos.x)/2,.8,(a.pos.z+P.pos.z)/2,30,0xffd84a,6);
- G.hs=.15;slowmo(.25,.5);shake(.3);flash(.4);P.parryT=0;P.parryHit=true;startSwing(null,.12);
+ G.hs=.15;slowmo(.22,1);shake(.3);flash(.4);P.parryT=0;P.parryHit=true;startSwing(null,.12);
  pop('-'+(perf?2:1),'#ffd84a',a.pos,110);dmg(a,perf?2:1,'kparry',1.8,'刃返し!')}
 function revealed(a){return a.state!=='down'&&((a.leader&&a.btype!=='disg')||a.rev>0||a.state==='disg'||a.state==='knife'||(a.state==='aim'&&dist(a,P)<LASER_LEN+.3)||a.state==='stun'||a.state==='held'||a.state==='flown')}
 function startAim(a){a.state='aim';const dh=dist(a,P);a.aimT=(dh<4?.62:.95)*(a.leader?(a.btype==='dual'?.7:.9):1)*(G.wave>=2?.88:1)*STG.aim*(HARD?.82:1);a.blkT=0;a.burst=0;S3.warn();hint('aim')}
@@ -1079,7 +1079,7 @@ function stun(a,t,txt){if(a.state==='down')return;if(G.held===a)G.held=null;a.st
 function down(a,how){if(a.state==='down')return;if(G.held===a)G.held=null;a.state='down';a.downT=4.5;a.laser.visible=false;a.mk.visible=false;a.ring.visible=false;a.moving=false;G.kos++;
  noticeAround(a.pos.x,a.pos.z,3.2,.75);spark(a.pos.x,1,a.pos.z,26,0xffd84a,6);S3.ko();shake(.3);G.hs=.13;
  comboUp();const base=a.leader?2500:1000;
- if(how==='parry'){G.parryKO++;gain(base+300,a.leader?'跳弾でボス撃破!':'跳弾で撃破!',a.pos,'#80e6ff',60);slowmo(.2,.6);flash(.3)}
+ if(how==='parry'){G.parryKO++;gain(base+300,a.leader?'跳弾でボス撃破!':'跳弾で撃破!',a.pos,'#80e6ff',60);slowmo(.15,1.1);flash(.35)}
  else if(how==='shield'||how==='throw'){G.shieldKO++;gain(base,'投げ倒し!',a.pos,'#ffb37a',60)}
  else gain(base,a.leader?'ボス撃破!':'撃破!',a.pos,'#ffd84a',60)}
 // damage an assassin; returns true if knocked out
@@ -1183,11 +1183,11 @@ function updHits(dt){
 /* ---------- bullets ---------- */
 const BUL=[];
 function rmBul(b){scene.remove(b.m);b.m.geometry.dispose();BUL.splice(BUL.indexOf(b),1)}
-function parry(b){const perf=P.parryAge<=.085;b.ref=true;const s=b.from;let dx=s.pos.x-P.pos.x,dz=s.pos.z-P.pos.z;const L=Math.hypot(dx,dz)||1;b.dx=dx/L;b.dz=dz/L;b.sp=32;b.trav=0;b.max=L+4;b.m.material.color.set(0x80e6ff);b.m.rotation.y=-Math.atan2(b.dz,b.dx);
+function parry(b){const perf=P.parryAge<=.12;b.ref=true;const s=b.from;let dx=s.pos.x-P.pos.x,dz=s.pos.z-P.pos.z;const L=Math.hypot(dx,dz)||1;b.dx=dx/L;b.dz=dz/L;b.sp=32;b.trav=0;b.max=L+4;b.m.material.color.set(0x80e6ff);b.m.rotation.y=-Math.atan2(b.dz,b.dx);
  b.perf=perf;b.pow=(perf?2:1)+(b.bait?1:0);   // reflected bullet damage: 1, PERFECT 2, +1 when the shot was baited out of cover
  G.parries++;if(perf)G.perfects++;if(b.bait)G.baits++;comboUp();
  const lab=(b.bait?'誘い':'')+(perf?'PERFECT パリィ!':'パリィ!');gain((perf?320:200)+(b.bait?400:0),lab,P.pos,b.bait?'#ffd84a':perf?'#80e6ff':'#cfefff',80);
- S3.parry(perf);spark(P.pos.x,1.1,P.pos.z,perf||b.bait?32:14,b.bait?0xffd84a:0x9feaff,b.bait?7:5);G.hs=b.bait?.16:perf?.12:.07;slowmo(b.bait?.25:.3,b.bait?.5:.35);shake(b.bait?.3:.18);flash(b.bait?.45:perf?.35:.2);P.parryT=0;
+ S3.parry(perf);spark(P.pos.x,1.1,P.pos.z,perf||b.bait?32:14,b.bait?0xffd84a:0x9feaff,b.bait?7:5);G.hs=b.bait?.16:perf?.12:.09;slowmo(.22,1);shake(b.bait?.3:.18);flash(b.bait?.45:perf?.35:.2);P.parryT=0;
  P.parryHit=true;startSwing(null,.12)}
 function hurt(kind){P.hp--;P.inv=1.4;G.hitsTaken++;G.waveHits++;S3.hurt();comboBreak();shake(.5);const d=$('dmg');d.style.transition='none';d.style.opacity=1;requestAnimationFrame(()=>{d.style.transition='opacity .8s';d.style.opacity=0});pop(kind==='knife'?'斬られた！':'被弾！','#ff5a4a',P.pos,70);
  if(P.hp<=0&&!G.endT){G.endT=1.8;G.clear=false;banner('ダウン……',kind==='knife'?'殺し屋の刃に倒れた':'殺し屋の弾に倒れた');S3.lose();slowmo(.25,1.5)}}
@@ -1197,11 +1197,12 @@ function updBul(dt){for(let i=BUL.length-1;i>=0;i--){const b=BUL[i];let gone=fal
     if(G.held&&Math.hypot(G.held.pos.x-b.x,G.held.pos.z-b.z)<.48){const h=G.held;spark(b.x,1.1,b.z,10,0xff6a4a,3);dmg(h,1,'shield',1.5,'盾が崩れた');gone=true;break}
     const dP=Math.hypot(P.pos.x-b.x,P.pos.z-b.z);
     if(dP<1.1)b.near=true;
-    if(dP<.75&&P.parryT>0&&G.mode==='play'){parry(b);continue}
+    if(dP<1&&P.parryT>0&&G.mode==='play'){parry(b);continue}
     if(dP<.55&&G.mode==='play'&&P.guard&&P.guardT>.08&&(-b.dx*P.dir>-.25||Math.abs(b.dx)<.35)){G.guards++;spark(P.pos.x+P.dir*.4,1.1,P.pos.z,12,0xffe0a0,4,.25);S3.hit();shake(.12);pop('ガンッ！','#ffe0a0',P.pos,70);P.guardHit=.15;gone=true;break}
     if(dP<.4&&G.mode==='play'){if(P.dashT>0||P.inv>0){if(P.dashT>0&&!b.dodged){b.dodged=true;G.dodges++;comboUp();gain(120,'回避!',P.pos,'#80e6ff',60)}}else{hurt();gone=true;break}}
     for(const a of PEOPLE)if(!b.seen.has(a)&&Math.abs(a.pos.x-b.x)<.9&&Math.abs(a.pos.z-b.z)<.9){b.seen.add(a);if(Math.random()<.5)notice(a)}
-   }else{for(const h of HITS){if(h.state==='down'||h.state==='flown')continue;if(Math.hypot(h.pos.x-b.x,h.pos.z-b.z)<.6){spark(b.x,1.1,b.z,18,0x9feaff,5);S3.hit();comboUp();gain(150,'',h.pos,'#9feaff',40);pop('-'+b.pow,'#80e6ff',h.pos,110);dmg(h,b.pow,'parry',2.2,'跳弾!');gone=true;break}}}
+   }else{if(G.mode==='play'&&!G.endT&&(G.slowT<.15||G.slow>.3)){G.slow=Math.min(G.slow,.3);G.slowT=Math.max(G.slowT,.15)}   // keep the slow motion until the bounced shot lands
+    for(const h of HITS){if(h.state==='down'||h.state==='flown')continue;if(Math.hypot(h.pos.x-b.x,h.pos.z-b.z)<.6){spark(b.x,1.1,b.z,18,0x9feaff,5);S3.hit();comboUp();gain(150,'',h.pos,'#9feaff',40);pop('-'+b.pow,'#80e6ff',h.pos,110);dmg(h,b.pow,'parry',2.2,'跳弾!');gone=true;break}}}
    for(const o of OBS)if(b.x>o.x0&&b.x<o.x1&&b.z>o.z0&&b.z<o.z1){spark(b.x,1.1,b.z,5,0xcccccc,2,.2);gone=true;break}
    if(b.trav>b.max||b.x<-24||b.x>28||b.z<-18||b.z>18)gone=true}
   if(gone){if(!b.ref&&b.near&&!b.dodged&&P.inv<=0&&G.mode==='play'&&P.hp>0&&G.endT===0){G.dodges++;gain(60,'かわした',P.pos,'#cfefff',50)}rmBul(b);continue}
@@ -1256,7 +1257,7 @@ function throwHeld(){const h=G.held;G.held=null;let tg=null,bd=1e9;for(const o o
 function actDown(){ac();if(G.paused)return;if(G.mode!=='play'||P.stun>0||G.endT)return;if(P.guard){pop('トランクを構え中','#ccc',P.pos,70);return}
  const th=threat(),imm=th&&!th.blk&&th.t<.3;
  const t=meleeTarget();if(t&&!imm&&P.mcd<=0&&!(P.swT>0)){melee(t);return}
- if(P.pcd>0)return;P.parryT=.19;P.parryAge=0;P.pcd=.34;P.whiffT=.19;P.parryHit=false;
+ if(P.pcd>0)return;P.parryT=.30;P.parryAge=0;P.pcd=.45;P.whiffT=.30;P.parryHit=false;
  if(!(P.swT>0))startSwing(null,.12)}   // the parry is a quick flick of the ドス
 // F (hold): raise the briefcase. Blocks bullets from the front; slow, no stab/parry while raised
 function guardOn(){ac();if(G.mode!=='play'||G.paused||G.endT)return;if(!P.guard){P.guard=true;P.guardT=0;
