@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>サイレント・ラッシュ v2.09</title>
+<title>サイレント・ラッシュ v2.11</title>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:#111;font-family:"BIZ UDPGothic","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;color:#fff;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -94,6 +94,9 @@ html,body{margin:0;height:100%;overflow:hidden;background:#111;font-family:"BIZ 
 .res table{margin:8px auto;border-collapse:collapse;font-size:14px;text-align:left}
 .res td{padding:1px 10px}.res td:last-child{text-align:right;font-weight:bold}
 #pauseO .tbox{font-size:18px;padding:12px}
+#rotO{position:fixed;inset:0;z-index:80;background:#0b0808;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
+#rotO .ph{font-size:72px;animation:rotph 2.2s ease-in-out infinite}#rotO .rt{font-size:22px;font-weight:900;margin-top:18px}#rotO .rs{font-size:13px;color:#bbb;margin-top:8px}
+@keyframes rotph{0%,25%{transform:rotate(0)}55%,85%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
 #endO{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(0,0,0,.3);cursor:pointer;color:#fff;text-align:center;padding:0 6vw;user-select:none}
 #endVeil{position:absolute;inset:0;background:#000;opacity:0;transition:opacity .8s;pointer-events:none}
 #endO .lbx{position:absolute;left:0;right:0;height:9vh;background:#000}#endO .lbx.t{top:0}#endO .lbx.b{bottom:0}
@@ -140,16 +143,17 @@ html,body{margin:0;height:100%;overflow:hidden;background:#111;font-family:"BIZ 
 <div id="pad" class="hide"><div id="stick" class="hide"><div id="knob"></div></div>
  <div id="tPause" class="tb">Ⅱ</div><div id="tAct" class="tb">ドス<br><small>刺す・パリィ</small></div><div id="tDash" class="tb">ダッシュ</div><div id="tThrow" class="tb">防御</div></div>
 <div id="flash"></div>
+<div id="rotO" class="hide"><div class="ph">📱</div><div class="rt">横向きにしてください</div><div class="rs">このゲームは横画面で遊びます（いまは一時停止中）</div></div>
 <div id="title" class="over"><div class="tbox">
  <div class="logo">サイレント・ラッシュ</div>
  <div class="sub">ドス一本で、殺し屋を止めろ</div>
- <div class="ver">v2.09 ／ 全5ステージ</div>
+ <div class="ver">v2.11 ／ 全5ステージ</div>
  <div class="desc">組を抜けて営業マンになった元ヤクザの男。灰狼会は彼を消すため、<b>5人の殺し屋</b>とその手下を街に放った。<br>
  殺し屋は人混みにまぎれ、<b>サイレンサー付きの銃</b>で狙ってくる。武器は懐に隠した<b>ドス</b>一本。<br>
  殺し屋は<b>射線に人や物があると撃てない</b>。陰から出て<b>わざと撃たせ、パリィで跳ね返せ</b>。<br>
  <b>空振りや、間にいる人・相手に密着した人はドスで切ってしまう</b>（同じ人を2回でゲームオーバー）。<b>トランク</b>を構えれば前からの弾を防げる。</div>
  <div class="keys" id="keysPC"><span>移動</span><span>WASD／矢印キー</span><span>ドス（刺す・パリィ）</span><span>Space（J）</span><span>トランクで防御</span><span>F（長押し）</span><span>ダッシュ回避</span><span>Q（K）</span><span>一時停止</span><span>P／Esc　　音：M</span></div>
- <div class="keys hide" id="keysSP"><span>移動</span><span>画面左側をドラッグ</span><span>刺す・パリィ</span><span>「ドス」ボタン</span><span>防御</span><span>「防御」ボタン（長押し）</span><span>ダッシュ回避</span><span>「ダッシュ」ボタン</span></div><br>
+ <div class="keys hide" id="keysSP"><span>移動</span><span>画面左側をドラッグ</span><span>刺す・パリィ</span><span>「ドス」ボタン</span><span>防御</span><span>「防御」ボタン（長押し）</span><span>ダッシュ回避</span><span>「ダッシュ」ボタン</span></div><div id="rotNote" class="ver hide" style="color:#ffd84a;font-size:13px;margin:-6px 0 10px">📱 スマホ・タブレットは横向きで遊んでください</div><br>
  <button class="btn" id="bStart">はじめる</button>
  <div class="ver" id="bestT"></div>
 </div></div>
@@ -184,7 +188,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#111;font-family:"BIZ 
 </script>
 <script>
 'use strict';
-const VER='v2.09';
+const VER='v2.11';
 const $=id=>document.getElementById(id);
 const clamp=(v,a,b)=>v<a?a:v>b?b:v, lerp=(a,b,t)=>a+(b-a)*t, rnd=(a,b)=>a+Math.random()*(b-a);
 
@@ -680,6 +684,21 @@ const TOUCH=/[?&]touch/.test(location.search)||('ontouchstart' in window)||(wind
 let MUTE=false;
 // phones: lighter rendering (pixel ratio 1.5, smaller shadow map)
 if(TOUCH){R.setPixelRatio(Math.min(1.5,window.devicePixelRatio||1));sun.shadow.mapSize.set(1024,1024)}
+// iPhone / iPad: Web Audio starts only from a tap (touchend/click) and is muted by the silent switch.
+// Fix: unlock on the first touch, ask for the "playback" audio session (iOS 17+), and on older iOS keep a silent
+// <audio> element playing, which switches the page to playback mode so the silent switch no longer mutes the game.
+const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+let AUNL=false,SIL=null;
+function silentWavUrl(){const n=8000,b=new ArrayBuffer(44+n*2),v=new DataView(b),w=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};
+ w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,16000,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);
+ return URL.createObjectURL(new Blob([b],{type:'audio/wav'}))}
+function unlockAudio(){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+ const a=ac();if(!a)return;if(a.state!=='running')a.resume();
+ if(!AUNL){AUNL=true;try{const s=a.createBufferSource();s.buffer=a.createBuffer(1,1,22050);s.connect(a.destination);s.start(0)}catch(e){}
+  if(IOS){try{SIL=document.createElement('audio');SIL.src=silentWavUrl();SIL.loop=true;SIL.setAttribute('playsinline','');SIL.setAttribute('x-webkit-airplay','deny');const p=SIL.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}}
+ else if(SIL&&SIL.paused){const p=SIL.play();if(p&&p.catch)p.catch(()=>{})}}
+['touchend','click','keydown','pointerup'].forEach(n=>addEventListener(n,unlockAudio,{capture:true,passive:true}));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&AC&&AC.state!=='running')AC.resume()});
 function OUT(){if(!AC.__m){AC.__m=AC.createGain();AC.__m.connect(AC.destination)}AC.__m.gain.value=MUTE?0:1;return AC.__m}
 
 /* ---------- looks ---------- */
@@ -1190,7 +1209,7 @@ addEventListener('keydown',e=>{const k=e.key.toLowerCase();
 addEventListener('keyup',e=>{const k=e.key.toLowerCase();K[k]=false;if(k==='f'||k==='l')guardOff()});
 addEventListener('blur',()=>{for(const k in K)K[k]=false;guardOff();if(G.mode==='play')setPause(true)});
 function setPause(v){G.paused=v;$('pauseO').classList.toggle('hide',!v)}
-$('bResume').onclick=()=>setPause(false);
+$('bResume').onclick=()=>{if(!G.rot)setPause(false)};
 const ST={id:null,ox:0,oy:0,x:0,y:0};
 $('gl').addEventListener('pointerdown',e=>{ac();if(G.mode!=='play')return;if(e.pointerType==='mouse'){actDown();return}
  if(e.clientX<innerWidth*.62){ST.id=e.pointerId;ST.ox=e.clientX;ST.oy=e.clientY;ST.x=ST.y=0;const s=$('stick');s.style.left=ST.ox+'px';s.style.top=ST.oy+'px';s.classList.remove('hide');$('knob').style.transform=''}else actDown()});
@@ -1258,6 +1277,7 @@ function director(dt){
 /* ---------- update ---------- */
 function update(rdt){
  G.t+=rdt;bgmTick();updToast(rdt);updEnding(rdt);
+ if(TOUCH){const por=G.mode==='play'&&innerHeight>innerWidth*1.05;if(por!==!!G.rot){G.rot=por;$('rotO').classList.toggle('hide',!por);if(por&&!G.paused)setPause(true)}}
  if(G.mode==='play'&&G.paused){updHUD();return}
  if(G.hs>0){G.hs-=rdt;updCam(rdt);updHUD();return}
  if(G.slowT>0){G.slowT-=rdt;if(G.slowT<=0)G.slow=1}
@@ -1375,7 +1395,7 @@ function showResult(){if(G.mode==='result')return;
  $('result').classList.remove('hide');['hudL','hudC','hudR','pad','toast','prompt','pr','hpbs','heroHp'].forEach(i=>$(i).classList.add('hide'))}
 
 /* ---------- start ---------- */
-if(TOUCH){$('keysPC').classList.add('hide');$('keysSP').classList.remove('hide');document.querySelectorAll('.kPC').forEach(e=>e.classList.add('hide'));document.querySelectorAll('.kSP').forEach(e=>e.classList.remove('hide'))}
+if(TOUCH){$('keysPC').classList.add('hide');$('keysSP').classList.remove('hide');$('rotNote').classList.remove('hide');document.querySelectorAll('.kPC').forEach(e=>e.classList.add('hide'));document.querySelectorAll('.kSP').forEach(e=>e.classList.remove('hide'))}
 for(let i=0;i<G.crowd;i++)spawnPed(true);
 function beginPlay(){ac();['title','selO','introO'].forEach(i=>$(i).classList.add('hide'));['hudL','hudC','hudR'].forEach(i=>$(i).classList.remove('hide'));if(TOUCH)$('pad').classList.remove('hide');
  G.mode='play';G.cont=(GO&&GO.cont)||0;G.score=(GO&&GO.score)||0;P.pos.set(MAPDEF.start[0],0,MAPDEF.start[1]);for(const a of PEOPLE)if(Math.hypot(a.pos.x-P.pos.x,a.pos.z-P.pos.z)<1.2){a.pos.x+=1.5}
