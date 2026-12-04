@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>サイレント・ラッシュ v2.21</title>
+<title>サイレント・ラッシュ v2.23</title>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:#111;font-family:"BIZ UDPGothic","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;color:#fff;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -148,7 +148,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#111;font-family:"BIZ 
 <div id="title" class="over"><div class="tbox">
  <div class="logo">サイレント・ラッシュ</div>
  <div class="sub">ドス一本で、殺し屋を止めろ</div>
- <div class="ver">v2.21 ／ 全5ステージ</div>
+ <div class="ver">v2.23 ／ 全5ステージ</div>
  <div class="desc">組を抜けて営業マンになった元ヤクザの男。灰狼会は彼を消すため、<b>5人の殺し屋</b>とその手下を街に放った。<br>
  殺し屋は人混みにまぎれ、<b>サイレンサー付きの銃</b>で狙ってくる。武器は懐に隠した<b>ドス</b>一本。<br>
  殺し屋は<b>射線に人や物があると撃てない</b>。陰から出て<b>わざと撃たせ、パリィで跳ね返せ</b>。<br>
@@ -189,7 +189,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#111;font-family:"BIZ 
 </script>
 <script>
 'use strict';
-const VER='v2.21';
+const VER='v2.23';
 const $=id=>document.getElementById(id);
 const clamp=(v,a,b)=>v<a?a:v>b?b:v, lerp=(a,b,t)=>a+(b-a)*t, rnd=(a,b)=>a+Math.random()*(b-a);
 
@@ -965,14 +965,50 @@ function dist(a,b){return Math.hypot(a.pos.x-b.pos.x,a.pos.z-b.pos.z)}
 /* ---------- crowd ---------- */
 let AID=0;
 function rmActor(a,list){scene.remove(a.spr);scene.remove(a.sh);a.spr.material.dispose();if(a.ex)scene.remove(a.ex);const L=list||PEOPLE,i=L.indexOf(a);if(i>=0)L.splice(i,1)}
+// ---- path finding around EVERY obstacle of the stage (the old routeOut only knew the prototype's smoking room) ----
+// nodes = corners of each obstacle box pushed out by .5 m; shortest path over a visibility graph (built once per stage)
+function segPad(ax,az,bx,bz,o,p){let t0=0,t1=1;const x0=o.x0-p,x1=o.x1+p,z0=o.z0-p,z1=o.z1+p,dx=bx-ax,dz=bz-az;
+ if(Math.abs(dx)<1e-9){if(ax<=x0||ax>=x1)return false}else{let u=(x0-ax)/dx,v=(x1-ax)/dx;if(u>v){const w=u;u=v;v=w}t0=Math.max(t0,u);t1=Math.min(t1,v);if(t0>=t1)return false}
+ if(Math.abs(dz)<1e-9){if(az<=z0||az>=z1)return false}else{let u=(z0-az)/dz,v=(z1-az)/dz;if(u>v){const w=u;u=v;v=w}t0=Math.max(t0,u);t1=Math.min(t1,v);if(t0>=t1)return false}return true}
+function segObs(ax,az,bx,bz,p){for(const o of OBS)if(segPad(ax,az,bx,bz,o,p))return true;return false}
+let RN=null,RV=null,RNk=-1;
+function rnInit(){RN=[];RNk=OBS.length;const q=.5;
+ for(const o of OBS)for(const c of [[o.x0-q,o.z0-q],[o.x0-q,o.z1+q],[o.x1+q,o.z0-q],[o.x1+q,o.z1+q]]){const x=c[0],z=c[1];
+  if(x<BX0+.2||x>BX1-.2||z<BZ0+.2||z>BZ1-.2)continue;if(OBS.some(b=>x>b.x0-.4&&x<b.x1+.4&&z>b.z0-.4&&z<b.z1+.4))continue;RN.push(c)}
+ const n=RN.length;RV=new Uint8Array(n*n);for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)RV[i*n+j]=RV[j*n+i]=segObs(RN[i][0],RN[i][1],RN[j][0],RN[j][1],.3)?0:1}
+function clearR(x,z){let m=9;for(const o of OBS){const cx=clamp(x,o.x0,o.x1),cz=clamp(z,o.z0,o.z1);m=Math.min(m,Math.hypot(x-cx,z-cz))}return m}
+function routeOut(px,pz,tx,tz){
+ const p0=clamp(clearR(px,pz)-.04,0,.3),p1=clamp(clearR(tx,tz)-.04,0,.3);
+ if(!segObs(px,pz,tx,tz,Math.min(p0,p1)))return[tx,tz];
+ if(RNk!==OBS.length)rnInit();const n=RN.length;if(!n)return[tx,tz];
+ const D=new Float32Array(n).fill(1e9),prev=new Int16Array(n).fill(-1),done=new Uint8Array(n),toT=new Float32Array(n).fill(-1);
+ for(let i=0;i<n;i++){if(!segObs(px,pz,RN[i][0],RN[i][1],p0))D[i]=Math.hypot(RN[i][0]-px,RN[i][1]-pz);if(!segObs(RN[i][0],RN[i][1],tx,tz,p1))toT[i]=Math.hypot(RN[i][0]-tx,RN[i][1]-tz)}
+ let best=-1,bd=1e9;
+ for(let k=0;k<n;k++){let u=-1;for(let i=0;i<n;i++)if(!done[i]&&D[i]<1e9&&(u<0||D[i]<D[u]))u=i;if(u<0)break;done[u]=1;
+  if(toT[u]>=0&&D[u]+toT[u]<bd){bd=D[u]+toT[u];best=u}if(D[u]>=bd)break;
+  for(let v=0;v<n;v++){if(done[v]||!RV[u*n+v])continue;const d=D[u]+Math.hypot(RN[u][0]-RN[v][0],RN[u][1]-RN[v][1]);if(d<D[v]){D[v]=d;prev[v]=u}}}
+ if(best<0)return[tx,tz];let v=best;while(prev[v]>=0)v=prev[v];return RN[v]}
+// the smoking-room door rules apply only on the stage that has the smoking room
+function route(px,pz,tx,tz){if(!SA)return routeOut(px,pz,tx,tz);
+ const pi=inSA(px,pz),ti=inSA(tx,tz);if(pi&&ti)return[tx,tz];if(pi)return px>14.7?[14.4,-8]:[13,-8];
+ const band=Math.abs(pz+8)<.85;if(ti)return band&&px>12.6&&px<14.3?[14.6,-8]:routeOut(px,pz,12.9,-8);
+ const door=(x,z)=>Math.abs(z+8)<.85&&x>13.3&&x<14.3;if(door(px,pz))return door(tx,tz)?[tx,tz]:[12.9,-8];return routeOut(px,pz,tx,tz)}
+// cached per walker: re-plan when the target moves, the waypoint is reached, or every .4 s
+function routeC(a,tx,tz,dt){a.rtT=(a.rtT||0)-dt;
+ if(!a.rt||a.rtT<=0||Math.hypot(tx-a.rtX,tz-a.rtZ)>.5||(a.rt[0]!==tx||a.rt[1]!==tz)&&Math.hypot(a.rt[0]-a.pos.x,a.rt[1]-a.pos.z)<.2){a.rt=route(a.pos.x,a.pos.z,tx,tz);a.rtX=tx;a.rtZ=tz;a.rtT=.4}
+ return a.rt[0]===a.rtX&&a.rt[1]===a.rtZ?[tx,tz]:a.rt}
 function walker(a,tx,tz,sp,dt){
  if(a.detT>0){a.detT-=dt;a.pos.x+=a.det[0]*sp*dt;a.pos.z+=a.det[1]*sp*dt;a.moving=true;if(Math.abs(a.det[0])>.05)a.dir=a.det[0]>0?1:-1;pushOut(a.pos,.28);return false}
- const r=route(a.pos.x,a.pos.z,tx,tz),ox=a.pos.x,oz=a.pos.z;
- const arr=walkTo(a,r[0],r[1],sp,dt)&&r[0]===tx&&r[1]===tz;
+ const r=routeC(a,tx,tz,dt),ox=a.pos.x,oz=a.pos.z;let wx=r[0],wz=r[1];
+ // passers-by step around the hero instead of walking into him
+ if(a.role==='ped'&&G.mode==='play'){const hx=P.pos.x-a.pos.x,hz=P.pos.z-a.pos.z,hd=Math.hypot(hx,hz);if(hd<1.3&&hd>.01){const ux0=wx-a.pos.x,uz0=wz-a.pos.z,ul=Math.hypot(ux0,uz0)||1,ux=ux0/ul,uz=uz0/ul;
+  if(hx*ux+hz*uz>0&&Math.hypot(tx-a.pos.x,tz-a.pos.z)>hd){const s=(hx*-uz+hz*ux)>0?-1:1,k=(1.3-hd)*1.6;wx=a.pos.x+ux-uz*s*k;wz=a.pos.z+uz+ux*s*k}}}
+ const arr=walkTo(a,wx,wz,sp,dt)&&wx===tx&&wz===tz;
  pushOut(a.pos,.28);
- if(!arr){const mv=Math.hypot(a.pos.x-ox,a.pos.z-oz);a.stk=mv<sp*dt*.3?(a.stk||0)+dt:0;if(a.stk>.18){a.stk=0;const dx=r[0]-a.pos.x,dz=r[1]-a.pos.z,l=Math.hypot(dx,dz)||1,s=(a.sideS=-(a.sideS||1));a.det=[-dz/l*s,dx/l*s];a.detT=.55}}
+ if(!arr){const mv=Math.hypot(a.pos.x-ox,a.pos.z-oz);a.stk=mv<sp*dt*.3?(a.stk||0)+dt:0;if(mv>sp*dt*.6&&a.stkN)a.stkN=Math.max(0,a.stkN-dt*1.5);if(a.stk>.18){a.stk=0;a.rtT=0;a.stkN=(a.stkN||0)+1;const dx=r[0]-a.pos.x,dz=r[1]-a.pos.z,l=Math.hypot(dx,dz)||1,s=(a.sideS=-(a.sideS||1));a.det=[-dz/l*s,dx/l*s];a.detT=.55}}
  return arr}
-function spawnPed(scatter){const e=pick(ENTR);let e2=e;while(e2===e)e2=pick(ENTR);const kid=Math.random()<KID_P;
+function spawnPed(scatter){let e=pick(ENTR);for(let i=0;i<8&&!scatter&&Math.hypot(e[0]-P.pos.x,e[1]-P.pos.z)<2.5;i++)e=pick(ENTR);   // never walk in on top of the hero
+ let e2=e;while(e2===e)e2=pick(ENTR);const kid=Math.random()<KID_P;
  const a=mkActor('a'+(AID++),kid?pick(KIDK):pick(PEDK),e[0],e[1]);a.role='ped';a.exit=e2;a.goal=e2;a.sp=kid?1.5:rnd(1.3,2.0);a.st='go';a.flee=false;a.nT=0;
  if(Math.random()<.3){a.st='toSpot';const p=plazaPt();a.goal=[p.x,p.z]}
  if(scatter){const p=plazaPt();a.pos.copy(p);if(a.st==='go'&&Math.random()<.35){a.st='idle';a.wt=rnd(1,8)}}
@@ -1012,6 +1048,9 @@ function updPeople(dt){
   if(a.dgPause>0){a.dgPause-=dt;a.moving=false;syncActor(a,dt);continue}
   if(a.twinT>0)a.twinT-=dt;
   if(a.st==='idle'){a.moving=false;a.wt-=dt;if(a.wt<=0){if(a.twinT>0&&!a.flee){a.st='toSpot';const q=plazaPt();a.goal=[q.x,q.z]}else{a.st='go';a.goal=a.exit}}}
+  if(a.st==='toSpot'&&Math.hypot(P.pos.x-a.goal[0],P.pos.z-a.goal[1])<.9){const q=plazaPt();a.goal=[q.x,q.z]}   // the hero is standing on that spot: pick another
+  if(a.st==='idle'){}   // (standing still this frame)
+  else if(a.st==='go'&&Math.hypot(a.pos.x-a.goal[0],a.pos.z-a.goal[1])<1.1||a.stkN>=7){a.fout=.45;continue}   // at the exit, or hopelessly wedged: leave quietly instead of shuffling in place
   else if(walker(a,a.goal[0],a.goal[1],a.flee?3.7:a.sp,dt)){if(a.st==='toSpot'){a.st='idle';a.wt=a.twinT>0?rnd(.4,2.2):rnd(3,9)}else{a.fout=.45;continue}}
   // jostle with the hero
   const dx=a.pos.x-P.pos.x,dz=a.pos.z-P.pos.z,d=Math.hypot(dx,dz);
@@ -1373,11 +1412,13 @@ function update(rdt){
  updCam(rdt);updHUD();
 }
 const CAMLOOK=V3(2,0,-2);cam.position.set(2,15,22);
+// phones (short side < 600 CSS px) get a closer camera: characters ~1.3x bigger on screen
+function CAMZ(){return TOUCH&&Math.min(innerWidth,innerHeight)<600?.77:1}
 function updCam(dt){let tp,tl;
  if(G.mode==='title'){const a=G.t*.06;tl=V3(2,0,-1);tp=V3(2+Math.sin(a)*22,14,-1+Math.cos(a)*22)}
  else if(G.mode==='ending'){const a=Math.sin(G.t*.09)*.55,c=P.pos;tl=V3(c.x,1.4,c.z-1);tp=V3(c.x+Math.sin(a)*10,4.6,c.z+Math.cos(a)*10)}
  else{const f=cam.aspect<1?1.5:1;const c=P.pos.clone();const th=threat();if(th&&th.a&&revealed(th.a))c.lerp(th.a.pos,.25);
-  const z=1.05*f;tl=c.clone().add(V3(0,.9,0));tp=c.clone().add(V3(0,13.5*z,12.5*z))}
+  const z=1.05*f*CAMZ();tl=c.clone().add(V3(0,.9,0));tp=c.clone().add(V3(0,13.5*z,12.5*z))}
  const k=1-Math.exp(-dt*(G.mode==='title'?20:5));cam.position.lerp(tp,k);CAMLOOK.lerp(tl,k);
  if(G.shake>0){G.shake=Math.max(0,G.shake-dt*1.5);cam.position.x+=rnd(-1,1)*G.shake*.5;cam.position.y+=rnd(-1,1)*G.shake*.5}
  cam.lookAt(CAMLOOK)}
