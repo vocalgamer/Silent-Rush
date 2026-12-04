@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>サイレント・ラッシュ v2.23</title>
+<title>サイレント・ラッシュ v2.24</title>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:#111;font-family:"BIZ UDPGothic","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;color:#fff;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -25,7 +25,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#111;font-family:"BIZ 
 #hudC{position:fixed;left:50%;top:8px;transform:translateX(-50%);text-align:center;pointer-events:none;background:rgba(14,14,18,.7);border-radius:10px;padding:4px 14px}
 #act{font-size:26px;font-weight:900;text-shadow:0 2px 4px #000;line-height:1.05}
 #left{font-size:13px;color:#ff9a8a;font-weight:bold;letter-spacing:.1em;text-shadow:0 1px 3px #000}
-#hudR{position:fixed;right:10px;top:8px;pointer-events:none;width:200px;font-size:12px;font-weight:bold}
+#hudR{display:none!important}   /* v2.24: removed (life is shown over the hero's head) */
 #hearts{font-size:22px;letter-spacing:2px;line-height:1.1}
 #hearts .off{filter:grayscale(1) brightness(.4)}
 #itemS{display:flex;align-items:center;gap:8px;margin-top:4px;min-height:34px}
@@ -148,7 +148,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#111;font-family:"BIZ 
 <div id="title" class="over"><div class="tbox">
  <div class="logo">サイレント・ラッシュ</div>
  <div class="sub">ドス一本で、殺し屋を止めろ</div>
- <div class="ver">v2.23 ／ 全5ステージ</div>
+ <div class="ver">v2.24 ／ 全5ステージ</div>
  <div class="desc">組を抜けて営業マンになった元ヤクザの男。灰狼会は彼を消すため、<b>5人の殺し屋</b>とその手下を街に放った。<br>
  殺し屋は人混みにまぎれ、<b>サイレンサー付きの銃</b>で狙ってくる。武器は懐に隠した<b>ドス</b>一本。<br>
  殺し屋は<b>射線に人や物があると撃てない</b>。陰から出て<b>わざと撃たせ、パリィで跳ね返せ</b>。<br>
@@ -189,7 +189,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#111;font-family:"BIZ 
 </script>
 <script>
 'use strict';
-const VER='v2.23';
+const VER='v2.24';
 const $=id=>document.getElementById(id);
 const clamp=(v,a,b)=>v<a?a:v>b?b:v, lerp=(a,b,t)=>a+(b-a)*t, rnd=(a,b)=>a+Math.random()*(b-a);
 
