@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>サイレント・ラッシュ v2.16</title>
+<title>サイレント・ラッシュ v2.18</title>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:#111;font-family:"BIZ UDPGothic","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;color:#fff;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -55,6 +55,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#111;font-family:"BIZ 
 .hpb b{display:block;width:11px;height:7px;background:#ff3a2a;border-radius:1px}
 .hpb b.off{background:#3a1a1a}
 .hpb.boss b{background:#ffb02a;width:9px}
+.hpb.boss b.off{background:#3a2a10}
 .hpb.hero b{background:#5fe08a;width:12px;height:8px}
 .hpb.hero b.off{background:#1a3a24}
 .arw{position:fixed;width:34px;height:34px;margin:-17px 0 0 -17px;pointer-events:none}
@@ -147,7 +148,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#111;font-family:"BIZ 
 <div id="title" class="over"><div class="tbox">
  <div class="logo">サイレント・ラッシュ</div>
  <div class="sub">ドス一本で、殺し屋を止めろ</div>
- <div class="ver">v2.16 ／ 全5ステージ</div>
+ <div class="ver">v2.18 ／ 全5ステージ</div>
  <div class="desc">組を抜けて営業マンになった元ヤクザの男。灰狼会は彼を消すため、<b>5人の殺し屋</b>とその手下を街に放った。<br>
  殺し屋は人混みにまぎれ、<b>サイレンサー付きの銃</b>で狙ってくる。武器は懐に隠した<b>ドス</b>一本。<br>
  殺し屋は<b>射線に人や物があると撃てない</b>。陰から出て<b>わざと撃たせ、パリィで跳ね返せ</b>。<br>
@@ -188,7 +189,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#111;font-family:"BIZ 
 </script>
 <script>
 'use strict';
-const VER='v2.16';
+const VER='v2.18';
 const $=id=>document.getElementById(id);
 const clamp=(v,a,b)=>v<a?a:v>b?b:v, lerp=(a,b,t)=>a+(b-a)*t, rnd=(a,b)=>a+Math.random()*(b-a);
 
@@ -608,7 +609,7 @@ function syncActor(a,dt){
  a.spr.visible=a.sh.visible=true;
  if(a.moving)a.anim+=dt*7;
  const lie=a.state==='down'&&!!a.L.art&&!!ARTLIE[a.L.art],fr=lie?3:a.moving?(a.L.art?1+Math.floor(a.anim)%2:Math.floor(a.anim)%2):0;
- a.fr=fr; if(a.L.art&&!!a.lie!==lie){a.lie=lie;if(lie){const m=a.L.child?1:1.5;a.spr.scale.set(2.04*m,1.36*m,1)}else a.spr.scale.set(1.36,2.04,1)}
+ a.fr=fr; if(a.L.art&&!!a.lie!==lie){a.lie=lie;if(lie){const m=a.L.child?1:1.2;a.spr.scale.set(2.04*m,1.36*m,1)}else a.spr.scale.set(1.36,2.04,1)}
  const t=charTex(a.L,a.key,fr,a.dir<0,a.smoking);if(a.spr.material.map!==t){a.spr.material.map=t}
  const bob=a.moving?Math.abs(Math.sin(a.anim*Math.PI))*.05:0;
  a.spr.position.set(a.pos.x,bob,a.pos.z);a.sh.position.set(a.pos.x,.02,a.pos.z+.05);
@@ -737,7 +738,8 @@ function artTex(L,key,frame,mirror){const k=key+'A'+frame+(mirror?'m':'');if(TEX
 const HANDS={"hero3":[[178,256,99,258],[185,232,70,252],[174,245,136,241]],"bs1":[[173,228,95,232],[187,222,73,226],[168,232,130,228]],"bs2":[[182,255,100,256],[186,228,68,250],[176,252,138,248]],"bs3":[[197,222,85,240],[198,205,66,238],[176,252,138,248]],"bs4":[[182,255,100,256],[186,228,68,250],[176,252,138,248]],"boss3":[[186,253,96,254],[190,226,65,248],[171,240,133,236]],"p01":[[192,252,106,253],[187,224,70,247],[177,252,128,246]],"p02":[[183,255,109,256],[180,230,74,247],[170,255,130,253]],"p03":[[185,252,107,254],[185,228,70,248],[173,253,134,250]],"p04":[[182,255,109,256],[186,231,76,255],[175,257,138,256]],"p05":[[172,255,93,257],[184,228,67,251],[167,255,130,255]],"p06":[[178,265,96,268],[176,237,70,260],[166,260,136,262]],"p07":[[187,257,87,258],[187,218,59,247],[180,252,133,250]],"p08":[[203,244,100,256],[197,220,68,250],[188,264,138,248]],"p09":[[186,279,103,280],[185,241,69,274],[179,276,121,279]],"p10":[[207,251,100,256],[186,228,68,250],[126,256,88,252]],"p11":[[197,247,95,249],[194,217,63,240],[171,233,133,229]],"p12":[[193,249,99,251],[193,204,60,225],[118,236,80,232]]};
 // world position of a drawn hand of actor a (front = weapon hand, back = the other one), following frame, facing and walk bob
 const HAND0=[[182,255,100,256],[186,228,68,250],[176,252,138,248]];
-function handW(a,back,o){const t=(HANDS[a.L.art]||HAND0)[a.fr>2?0:(a.fr||0)],px=back?t[2]:t[0],py=back?t[3]:t[1];o=o||{};
+function handW(a,back,o){const t=(HANDS[a.L.art]||HAND0)[a.fr>2?0:(a.fr||0)];return cellW(a,back?t[2]:t[0],back?t[3]:t[1],o)}
+function cellW(a,px,py,o){o=o||{};
  // characters are camera-facing sprites: sprite "up" is the camera's up vector, not world Y
  cam.updateMatrixWorld();_cR.setFromMatrixColumn(cam.matrixWorld,0);_cU.setFromMatrixColumn(cam.matrixWorld,1);const lx=a.dir*(px-128)/256*1.36,ly=(384-py)/384*2.04,p=a.spr.position;
  o.x=p.x+_cR.x*lx+_cU.x*ly;o.y=p.y+_cR.y*lx+_cU.y*ly;o.z=p.z+_cR.z*lx+_cU.z*ly;return o}
@@ -870,7 +872,7 @@ const caseTexR=ctex(128,112,x=>caseDraw(x,false)),caseTexL=ctex(128,112,x=>caseD
 function artProp(tex,key,flip,rot,fit){artWhen(()=>{const im=ARTIMG[key];if(!im)return;const c=tex.image,x=c.getContext('2d'),W=c.width,H=c.height;x.setTransform(1,0,0,1,0,0);x.shadowBlur=0;x.shadowColor='rgba(0,0,0,0)';x.clearRect(0,0,W,H);x.save();x.translate(W/2,H/2);if(flip)x.scale(-1,1);if(rot)x.rotate(rot);
  const s=fit*Math.min(W,H)/Math.max(im.width,im.height),w=im.width*s,h=im.height*s;x.drawImage(im,-w/2,-h/2,w,h);x.restore();tex.needsUpdate=true})}
 artProp(caseTexR,'case',false,0,1.08);artProp(caseTexL,'case',true,0,1.08);
-const dosuTex=ctex(128,128,x=>{x.font='104px "Segoe UI Emoji","Apple Color Emoji",sans-serif';x.textAlign='center';x.textBaseline='middle';x.shadowColor='rgba(0,0,0,.6)';x.shadowBlur=6;x.translate(64,64);x.rotate(-Math.PI/4);x.fillText('🗡️',0,6)});artProp(dosuTex,'dosu',false,-Math.PI/2,.86);
+const dosuTex=ctex(128,128,x=>{x.font='104px "Segoe UI Emoji","Apple Color Emoji",sans-serif';x.textAlign='center';x.textBaseline='middle';x.shadowColor='rgba(0,0,0,.6)';x.shadowBlur=6;x.translate(64,64);x.rotate(-Math.PI/4);x.fillText('🗡️',0,6)});artProp(dosuTex,'dosu',false,-Math.PI/2,.86);const dosuTexR=ctex(128,128,()=>{});artProp(dosuTexR,'dosu',true,-Math.PI/2,.86);
 // swing slash: crescent on the right side (vertically symmetric, rotate by PI to mirror)
 const slashTex=ctex(128,128,x=>{x.lineCap='round';for(let i=0;i<3;i++){x.strokeStyle='rgba(255,255,255,'+(.95-i*.3)+')';x.lineWidth=12-i*3;x.beginPath();x.arc(30+i*6,64,70-i*6,-1.1,1.1);x.stroke()}});
 
@@ -995,7 +997,7 @@ function hurtKid(p){const i=PEOPLE.indexOf(p);if(i>=0)PEOPLE.splice(i,1);DEADP.p
  G.cuts++;noticeAround(p.pos.x,p.pos.z,5,.9);bub(p,'うわぁぁん！');
  G.civDead=true;G.kidHurt=true;G.endT=2.4;G.clear=false;banner('ゲームオーバー','子どもにけがをさせてしまった');S3.lose();slowmo(.25,1.6);shake(.4)}
 function killPed(p){const i=PEOPLE.indexOf(p);if(i>=0)PEOPLE.splice(i,1);DEADP.push(p);p.moving=false;if(p.ex)p.ex.visible=false;
- if(p.L.art&&ARTLIE[p.L.art]){p.lie=true;p.spr.material.map=charTex(p.L,p.key,3,p.dir<0,false);p.spr.scale.set(3.06,2.04,1);p.spr.position.y=0}else{p.spr.material.rotation=p.dir*Math.PI/2;p.spr.position.y=.05;p.spr.position.x-=p.dir*.5}p.sh.visible=false;p.spr.material.color.setRGB(1,.6,.6);
+ if(p.L.art&&ARTLIE[p.L.art]){p.lie=true;p.spr.material.map=charTex(p.L,p.key,3,p.dir<0,false);p.spr.scale.set(2.448,1.632,1);p.spr.position.y=0}else{p.spr.material.rotation=p.dir*Math.PI/2;p.spr.position.y=.05;p.spr.position.x-=p.dir*.5}p.sh.visible=false;p.spr.material.color.setRGB(1,.6,.6);
  spark(p.pos.x,.6,p.pos.z,24,0xb00000,4);noticeAround(p.pos.x,p.pos.z,5,.9);
  G.civDead=true;G.endT=2.4;G.clear=false;banner('ゲームオーバー','民間人を死なせてしまった');S3.lose();slowmo(.25,1.6);shake(.4)}
 // a ドス slash that hit no assassin and parried nothing: cuts the nearest passer-by in front, if any
@@ -1176,7 +1178,7 @@ function updHits(dt){
   // the blade: raised and glinting during the wind-up, swung forward on the strike
   if(a.kn){if(a.kSw>0)a.kSw-=dt;const kw=a.state==='knife';
    if((kw||a.kSw>0)&&a.state!=='down'){const dr=a.dir,k=kw?1-a.kT/a.kMax:1,e=kw?0:1-a.kSw/.18;a.kn.material.rotation=kw?dr*(.9+k*.4):dr*(1.3-e*3);
-    const s=kw?.8+(k>.7?Math.abs(Math.sin(G.t*40))*.12:0):.85;a.kn.scale.set(s,s,1);const h=handW(a,false,HW);a.kn.position.set(h.x,h.y,h.z);
+    const s=kw?.8+(k>.7?Math.abs(Math.sin(G.t*40))*.12:0):.85;a.kn.scale.set(s,s,1);const h=handW(a,false,HW);a.kn.material.map=dr>0?dosuTexR:dosuTex;a.kn.position.set(h.x,h.y,h.z);
     const r=kw&&k>.7;a.kn.material.color.setRGB(1,r?.55:1,r?.55:1);a.kn.visible=true}else a.kn.visible=false}}
  if(eSlashT>0){eSlashT-=dt;eSlash.material.opacity=Math.max(0,eSlashT/.18);if(eSlashT<=0)eSlash.visible=false}}
 
@@ -1324,14 +1326,13 @@ function updHero(dt){
  syncActor(P,dt);if(P.inv>0&&P.hp>0)P.spr.visible=(G.t*20|0)%2===0;
  // the hidden ドス only shows while it is used: a fast slash from raised to forward
  if(P.swT>0&&P.hp>0&&G.mode!=='title'){const dr=P.dir,k=1-P.swT/P.swD,e=k<.4?(k/.4)*.3:.3+(1-Math.pow(1-(k-.4)/.6,3))*.7;
-  const h=handW(P,false,HW);wpn.material.rotation=dr*(.9-e*2.6);wpn.scale.set(.85,.85,1);wpn.position.set(h.x+dr*e*.06,h.y,h.z);wpn.visible=P.spr.visible}
+  const h=handW(P,false,HW);wpn.material.map=dr>0?dosuTexR:dosuTex;wpn.material.rotation=dr*(.9-e*2.6);wpn.scale.set(.85,.85,1);wpn.position.set(h.x+dr*e*.06,h.y,h.z);wpn.visible=P.spr.visible}
  else wpn.visible=false;
  // briefcase
  if(P.guard)P.guardT+=dt;if(P.guardHit>0)P.guardHit-=dt;
  if(G.mode!=='title'&&P.hp>0){const dr=P.dir;caseS.material.map=dr>0?caseTexR:caseTexL;
-  const h=handW(P,!P.guard,HW2);caseS.scale.set(.62,.55,1);
-  if(P.guard){caseS.position.set(h.x-dr*(P.guardHit>0?.05:0),h.y,h.z);caseS.material.rotation=P.guardHit>0?dr*.12:0}
-  else{caseS.position.set(h.x,h.y,h.z);caseS.material.rotation=P.moving?Math.sin(P.anim*Math.PI)*.08:0}
+  if(P.guard){const h=cellW(P,152-(P.guardHit>0?8:0),196,HW2);caseS.center.set(.5,.5);caseS.scale.set(.74,.66,1);caseS.position.set(h.x,h.y,h.z);caseS.material.rotation=P.guardHit>0?dr*.1:0}
+  else{const h=handW(P,true,HW2);caseS.center.set(.5,.9);caseS.scale.set(.62,.55,1);caseS.position.set(h.x,h.y,h.z);caseS.material.rotation=P.moving?Math.sin(P.anim*Math.PI)*.08:0}
   caseS.visible=P.spr.visible}else caseS.visible=false;
  // open umbrella held over the head
  if(P.umbT>0){P.umbT-=dt;umbS.visible=P.umbT>.6||(G.t*12|0)%2===0;umbS.position.set(P.spr.position.x+P.dir*.15,1.25,P.spr.position.z+.1)}else umbS.visible=false;
