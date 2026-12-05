@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>サイレント・ラッシュ v3.03</title>
+<title>サイレント・ラッシュ v3.08</title>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:#111;font-family:"BIZ UDPGothic","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;color:#fff;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -164,7 +164,7 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <div id="title" class="over"><div class="tbox">
  <div class="logo">サイレント・ラッシュ</div>
  <div class="sub">ドス一本で、殺し屋を止めろ</div>
- <div class="ver">v3.03 ／ 全10ステージ</div>
+ <div class="ver">v3.08 ／ 全10ステージ</div>
  <div class="desc">組を抜けて営業マンになった元ヤクザの男。灰狼会は彼を消すため、<b>殺し屋たち</b>とその手下を街に放った。<br>
  殺し屋は人混みにまぎれ、<b>サイレンサー付きの銃</b>で狙ってくる。武器は懐に隠した<b>ドス</b>一本。<br>
  殺し屋は<b>射線に人や物があると撃てない</b>。陰から出て<b>わざと撃たせ、パリィで跳ね返せ</b>。<br>
@@ -208,7 +208,7 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 </script>
 <script>
 'use strict';
-const VER='v3.03';
+const VER='v3.08';
 const $=id=>document.getElementById(id);
 const clamp=(v,a,b)=>v<a?a:v>b?b:v, lerp=(a,b,t)=>a+(b-a)*t, rnd=(a,b)=>a+Math.random()*(b-a);
 
@@ -258,7 +258,7 @@ function rrp(x,X,Y,W,H,r){r=Math.max(0,Math.min(r,W/2,H/2));x.beginPath();x.move
 /* ================= world ================= */
 const OBS=[]; // AABB obstacles {x0,x1,z0,z1}
 function obs(x0,x1,z0,z1){OBS.push({x0,x1,z0,z1})}
-const BX0=-19,BX1=23,BZ0=-13.55,BZ1=13.3; // walkable bounds
+let BX0=-19,BX1=23,BZ0=-13.55,BZ1=13.3;   // walkable bounds (v3.05: a map may widen them)
 
 // base ground
 mesh(new THREE.PlaneGeometry(220,220),lam('#7d8a72'),0,-.02,0,false).rotation.x=-Math.PI/2;
@@ -462,35 +462,98 @@ function kPlant(x,z){mesh(new THREE.CylinderGeometry(.28,.22,.5,10),lam('#8a5a3a
 function kDesk(x,z,w,d,col){box(w,.08,d,lam(col||'#8a6a48'),x,.76,z);box(w-.1,.72,.06,lam('#5a4636'),x,.38,z-d/2+.05);[-1,1].forEach(s=>box(.06,.72,d-.1,lam('#5a4636'),x+s*(w/2-.05),.38,z));obs(x-w/2,x+w/2,z-d/2,z+d/2)}
 function kSofa(x,z,w,col){box(w,.42,.8,lam(col),x,.21,z);box(w,.5,.2,lam(col),x,.55,z-.32);obs(x-w/2,x+w/2,z-.42,z+.42)}
 
-/* ---------- commuter train: two cars, doors on both sides, the world slides past ---------- */
+/* ---------- commuter train (v3.05): 4 cars × 20 m, 4 double doors per side, the world slides past ----------
+   The train is longer than the usual footprint, so this map widens the walkable bounds (BX0/BX1) for itself. */
 function buildTrain(){kLight('train');
  for(const o of scene.children)if(o.isMesh&&o.geometry.type==='PlaneGeometry'&&Math.abs(o.rotation.x+Math.PI/2)<.01&&o.position.y<.05)o.visible=false;   // no station paving outside the train
- const bt=ctex(256,256,(x,w,h)=>{x.fillStyle='#6d665e';x.fillRect(0,0,w,h);for(let k=0;k<1400;k++){const v=Math.random()*40-20;x.fillStyle=`rgb(${110+v},${104+v},${96+v})`;x.fillRect(Math.random()*w,Math.random()*h,3,3)}x.fillStyle='#5a4030';for(let i=0;i<8;i++)x.fillRect(i*32+6,0,14,h);x.fillStyle='#9a9a9a';x.fillRect(0,96,w,6);x.fillRect(0,154,w,6)},[30,6]);
- const bal=mesh(new THREE.PlaneGeometry(130,60),new THREE.MeshLambertMaterial({map:bt}),2,-.7,0,false);bal.rotation.x=-Math.PI/2;
- const ht=ctex(512,128,(x,w,h)=>{const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#bcd8ec');g.addColorStop(1,'#e8eef0');x.fillStyle=g;x.fillRect(0,0,w,h);for(let i=0;i<26;i++){const bw=14+Math.random()*30,bh=24+Math.random()*70,bx=i*20+Math.random()*8;x.fillStyle=['#c9c2b8','#b8c0c8','#d8cdbf','#a8b0b8','#cbb8a8'][i%5];x.fillRect(bx,h-bh,bw,bh);x.fillStyle='rgba(60,80,100,.35)';for(let k=0;k<bh/12;k++)x.fillRect(bx+3,h-bh+4+k*12,bw-6,4)}},[3,1]);
- const far=mesh(new THREE.PlaneGeometry(140,16),new THREE.MeshBasicMaterial({map:ht}),2,5,-16,false);
- // car floors and bodies
- const ft=ctex(128,128,(x,w,h)=>{x.fillStyle='#8e9296';x.fillRect(0,0,w,h);for(let k=0;k<300;k++){x.fillStyle='rgba(255,255,255,.06)';x.fillRect(Math.random()*w,Math.random()*h,2,2)}x.fillStyle='#7a7e84';x.fillRect(0,0,w,3)},[22,3]);
- const fl=mesh(new THREE.PlaneGeometry(43,6.8),new THREE.MeshLambertMaterial({map:ft}),2,.004,0,false);fl.rotation.x=-Math.PI/2;
- const wt=ctex(512,64,(x,w,h)=>{x.fillStyle='#e9e4d6';x.fillRect(0,0,w,h);x.fillStyle='#2f8f5a';x.fillRect(0,40,w,5);for(let i=0;i<4;i++){const g=x.createLinearGradient(0,8,0,36);g.addColorStop(0,'#cfe6f4');g.addColorStop(1,'#8fb4cc');x.fillStyle=g;x.fillRect(i*128+10,8,108,30);x.fillStyle='#bdb8aa';x.fillRect(i*128+62,8,4,30)}},[6,1]);
- kWallN(-3.35,'#e9e4d6',2.7,wt);box(46,.55,.2,lam('#e9e4d6'),2,.27,3.35);obs(-30,34,3.2,30);
- for(const x of [-19.6,23.6])box(.3,2.7,6.8,lam('#ddd6c6'),x,1.35,0);
- // gangway between the cars
- box(.35,2.6,2.6,lam('#cfc8b8'),2,1.3,-2.05);box(.35,1.1,2.6,lam('#cfc8b8'),2,.55,2.05);obs(1.82,2.18,-3.4,-.75);obs(1.82,2.18,.75,3.4);
- const DX=[-15,-7,9.5,17.5],DOORS=[];
- for(const x of DX){const d=box(1.5,2.1,.08,lam('#c4c8cc'),x,1.05,-3.18);d.userData.keep=1;DOORS.push(d);box(1.5,.03,.6,lam('#f0c020'),x,.012,-2.85,false);box(1.5,.03,.6,lam('#f0c020'),x,.012,2.85,false)}
- // long seats along both walls between the doors + poles
- const segs=[[-19.4,-15.9],[-14.1,-7.9],[-6.1,1.7],[2.3,8.6],[10.4,16.6],[18.4,23.4]];
- for(const [a,b] of segs){const cx=(a+b)/2,w=b-a;for(const s of [-1,1]){box(w,.42,.55,lam('#3f62a0'),cx,.21,s*2.98);obs(a,b,s<0?-3.4:2.7,s<0?-2.7:3.4)}box(w,.55,.1,lam('#3f62a0'),cx,.65,-3.2)}
- for(const x of DX)for(const s of [-1,1]){mesh(new THREE.CylinderGeometry(.035,.035,2.3,6),lam('#c8ccd0'),x+s*.95,1.15,-2.45);mesh(new THREE.CylinderGeometry(.035,.035,1.1,6),lam('#c8ccd0'),x+s*.95,.55,2.45)}
- // v3.02: hand straps (つり革) on two rails over the aisle, luggage racks (網棚) above the north seats
- const rail=lam('#c8ccd0');for(const z of [-1.95,1.95])for(const [a,b] of [[-19.4,1.6],[2.4,23.4]]){const r=mesh(new THREE.CylinderGeometry(.025,.025,b-a,6),rail,(a+b)/2,2.36,z,false);r.rotation.z=Math.PI/2}
- const SX=[];for(let x=-19.1;x<23.2;x+=.62)if(Math.abs(x-2)>.55)for(const z of [-1.95,1.95])SX.push([x,z,Math.random()*6.28]);
+ const NC=4,CL=20,GW=.8,TL=NC*CL+(NC-1)*GW,X0=2-TL/2,X1=2+TL/2;   // x -39.2 … 43.2
+ BX0=X0+.3;BX1=X1-.3;
+ const carX=i=>X0+CL/2+i*(CL+GW);                                      // centre of car i
+ const GX=[];for(let i=0;i<NC-1;i++)GX.push(X0+(i+1)*CL+i*GW+GW/2);     // gangway centres
+ // outside: ballast + far houses (scrolled while running), and a platform edge seen through open doors
+ const bt=ctex(256,256,(x,w,h)=>{x.fillStyle='#6d665e';x.fillRect(0,0,w,h);for(let k=0;k<1400;k++){const v=Math.random()*40-20;x.fillStyle=`rgb(${110+v},${104+v},${96+v})`;x.fillRect(Math.random()*w,Math.random()*h,3,3)}x.fillStyle='#5a4030';for(let i=0;i<8;i++)x.fillRect(i*32+6,0,14,h);x.fillStyle='#9a9a9a';x.fillRect(0,96,w,6);x.fillRect(0,154,w,6)},[48,6]);
+ const bal=mesh(new THREE.PlaneGeometry(210,60),new THREE.MeshLambertMaterial({map:bt}),2,-.7,0,false);bal.rotation.x=-Math.PI/2;
+ const ht=ctex(512,128,(x,w,h)=>{const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#bcd8ec');g.addColorStop(1,'#e8eef0');x.fillStyle=g;x.fillRect(0,0,w,h);for(let i=0;i<26;i++){const bw=14+Math.random()*30,bh=24+Math.random()*70,bx=i*20+Math.random()*8;x.fillStyle=['#c9c2b8','#b8c0c8','#d8cdbf','#a8b0b8','#cbb8a8'][i%5];x.fillRect(bx,h-bh,bw,bh);x.fillStyle='rgba(60,80,100,.35)';for(let k=0;k<bh/12;k++)x.fillRect(bx+3,h-bh+4+k*12,bw-6,4)}},[5,1]);
+ mesh(new THREE.PlaneGeometry(230,16),new THREE.MeshBasicMaterial({map:ht}),2,5,-16,false);
+ const PG=new THREE.Group();scene.add(PG);PG.visible=false;const toPG=m=>{scene.remove(m);m.userData.keep=1;PG.add(m);return m};
+ // the station: platforms on both sides (south one in full view), yellow tactile line, white edge, benches, a station-name board
+ for(const [z0,z1] of [[-15.5,-3.62],[3.62,9.8]]){const zc=(z0+z1)/2,e=z0<0?z1:z0,sg=z0<0?-1:1;toPG(box(100,1,z1-z0,lam('#a8a59d'),2,-.5,zc,false));
+  toPG(box(100,.02,.12,lam('#f4f2ea'),2,.006,e+sg*.08,false));toPG(box(100,.025,.32,lam('#f0c020'),2,.012,e+sg*.85,false))}
+ for(let x=-42;x<=46;x+=16){toPG(box(1.8,.42,.45,lam('#5a7a9a'),x,.21,7.4,false));toPG(box(1.8,.45,.08,lam('#5a7a9a'),x,.6,7.62,false))}
+ const sgC=document.createElement('canvas');sgC.width=640;sgC.height=200;const sgT=new THREE.CanvasTexture(sgC);sgT.encoding=THREE.sRGBEncoding;
+ const sgMat=new THREE.MeshBasicMaterial({map:sgT});for(const sx of [-28,-7,14,35]){const m=new THREE.Mesh(new THREE.PlaneGeometry(3.6,1.12),sgMat);m.position.set(sx,2.5,-7);m.userData.keep=1;PG.add(m);
+  for(const s of [-1,1])toPG(box(.1,1.95,.1,lam('#6a6e72'),sx+s*1.6,.97,-7.03,false))}
+ for(let x=-40;x<=44;x+=12){toPG(box(1.8,.42,.45,lam('#5a7a9a'),x,.21,-10.5,false));toPG(box(1.8,.45,.08,lam('#5a7a9a'),x,.6,-10.72,false))}
+ function drawSign(st,prev,next){const x=sgC.getContext('2d');x.fillStyle='#fafafa';x.fillRect(0,0,640,200);x.fillStyle='#1f7a3f';x.fillRect(0,118,640,16);
+  x.fillStyle='#111';x.textAlign='center';x.font='bold 66px sans-serif';x.fillText(st[0],320,76);x.font='bold 26px sans-serif';x.fillText(st[1],320,108);
+  x.font='bold 24px sans-serif';x.textAlign='left';if(prev)x.fillText('← '+prev[0],18,170);x.textAlign='right';if(next)x.fillText(next[0]+' →',622,170);x.strokeStyle='#888';x.lineWidth=4;x.strokeRect(2,2,636,196);sgT.needsUpdate=true}   // shown only at stations
+ // floor
+ const ft=ctex(128,128,(x,w,h)=>{x.fillStyle='#8e9296';x.fillRect(0,0,w,h);for(let k=0;k<300;k++){x.fillStyle='rgba(255,255,255,.06)';x.fillRect(Math.random()*w,Math.random()*h,2,2)}x.fillStyle='#7a7e84';x.fillRect(0,0,w,3)},[42,3]);
+ const fl=mesh(new THREE.PlaneGeometry(TL,6.8),new THREE.MeshLambertMaterial({map:ft}),2,.004,0,false);fl.rotation.x=-Math.PI/2;
+ // north wall: window panels between the doors, a header strip over every doorway (the doorway itself is open)
+ const winT=ctex(128,64,(x,w,h)=>{x.fillStyle='#e9e4d6';x.fillRect(0,0,w,h);x.fillStyle='#2f8f5a';x.fillRect(0,46,w,4);const g=x.createLinearGradient(0,8,0,40);g.addColorStop(0,'#cfe6f4');g.addColorStop(1,'#8fb4cc');x.fillStyle=g;x.fillRect(8,8,112,32);x.fillStyle='#bdb8aa';x.fillRect(62,8,4,32);x.strokeStyle='#a9a496';x.lineWidth=2;x.strokeRect(8,8,112,32)});
+ const wallSeg=(a,b)=>{if(b-a<.05)return;const t=winT.clone();t.needsUpdate=true;t.wrapS=THREE.RepeatWrapping;t.repeat.set(Math.max(1,Math.round((b-a)/2.2)),1);box(b-a,2.7,.3,new THREE.MeshLambertMaterial({map:t}),(a+b)/2,1.35,-3.35)};
+ const DW=1.3,DOFF=[-7.2,-2.4,2.4,7.2];
+ // door leaf: stainless, tall window, black rubber on the meeting edge, a small caution sticker
+ const leafT=s=>ctex(64,160,(x,w,h)=>{const g=x.createLinearGradient(0,0,w,0);g.addColorStop(0,'#c9cdd1');g.addColorStop(.5,'#e3e6e9');g.addColorStop(1,'#bfc4c8');x.fillStyle=g;x.fillRect(0,0,w,h);
+   x.fillStyle='#8fa9bb';x.fillRect(10,14,44,64);x.fillStyle='rgba(255,255,255,.35)';x.fillRect(12,16,10,60);x.strokeStyle='#6d7378';x.lineWidth=3;x.strokeRect(10,14,44,64);
+   x.fillStyle='#222';x.fillRect(s>0?0:w-5,0,5,h);                       // rubber on the edge where the two leaves meet
+   x.fillStyle='#f2c230';x.beginPath();x.arc(s>0?22:42,92,7,0,6.3);x.fill();x.fillStyle='#c0392b';x.fillRect(s>0?17:37,90,10,4);   // 「指をはさまないように」 sticker
+   x.fillStyle='rgba(0,0,0,.18)';x.fillRect(0,h-6,w,6)});
+ const LT=[leafT(1),leafT(-1)];
+ const DOORS=[],DXL=[],DSL=[],ENT=[],SEATS=[];let wx=X0;
+ for(let c=0;c<NC;c++){const cx=carX(c);
+  for(const o of DOFF){const x=cx+o;wallSeg(wx,x-DW/2);wx=x+DW/2;
+   box(DW+.1,.6,.3,lam('#e9e4d6'),x,2.4,-3.35);                            // header over the doorway
+   box(DW+.16,.06,.34,lam('#7a7e84'),x,2.08,-3.35,false);for(const s of [-1,1])box(.08,2.1,.34,lam('#9aa0a6'),x+s*(DW/2+.04),1.05,-3.35,false);   // door frame
+   for(const s of [-1,1]){const d=new THREE.Mesh(new THREE.BoxGeometry(DW/2,2.06,.05),new THREE.MeshLambertMaterial({map:LT[s<0?1:0]}));d.position.set(x+s*DW/4,1.03,-3.36);d.userData.keep=1;scene.add(d);DOORS.push(d);DXL.push(x+s*DW/4);DSL.push(s)}
+   box(DW,.03,.5,lam('#f0c020'),x,.012,-2.9,false);box(DW,.03,.5,lam('#f0c020'),x,.012,2.9,false);
+   for(const s of [-1,1]){mesh(new THREE.CylinderGeometry(.035,.035,2.3,6),lam('#c8ccd0'),x+s*.95,1.15,-2.45);mesh(new THREE.CylinderGeometry(.035,.035,1.1,6),lam('#c8ccd0'),x+s*.95,.55,2.45)}
+   ENT.push([x,-2.3])}
+  // long seats between the doors (both sides), short priority seats at the car ends
+  const segs=[[-9.75,-7.95],[-6.45,-3.15],[-1.65,1.65],[3.15,6.45],[7.95,9.75]];
+  for(const [a0,b0] of segs){SEATS.push({a:cx+a0,b:cx+b0,side:-1},{a:cx+a0,b:cx+b0,side:1});const a=cx+a0,b=cx+b0,m=(a+b)/2,w=b-a,pr=a0<-9||b0>9;const sc=pr?'#8a4a8a':'#3f62a0';
+   for(const s of [-1,1]){box(w,.42,.55,lam(sc),m,.21,s*2.98);obs(a,b,s<0?-3.4:2.7,s<0?-2.7:3.4)}box(w,.55,.1,lam(sc),m,.65,-3.15);
+   box(w,.04,.42,lam('#b8bcc2'),m,2.18,-2.95,false);box(.04,.3,.42,lam('#9a9ea4'),m,2.3,-2.95,false)}   // luggage rack (網棚)
+  // car number + priority seat signs
+  kSign((c+1)+'号車','#1f5f3f','#fff',cx-4.8,2.45,-3.15,1.3,.4);kSign('優先席','#8a4a8a','#fff',cx+8.85,2.45,-3.15,1.2,.4)}
+ wallSeg(wx,X1);
+ // train ends and gangways (south half low so the people stay visible)
+ for(const x of [X0-.15,X1+.15]){box(.3,2.7,3.4,lam('#ddd6c6'),x,1.35,-1.7);box(.3,.55,3.4,lam('#ddd6c6'),x,.27,1.7)}
+ for(const g of GX){box(GW+.3,2.6,2.6,lam('#cfc8b8'),g,1.3,-2.05);box(GW+.3,1.1,2.6,lam('#cfc8b8'),g,.55,2.05);obs(g-GW/2-.15,g+GW/2+.15,-3.4,-.75);obs(g-GW/2-.15,g+GW/2+.15,.75,3.4);
+  box(GW+.3,.25,1.5,lam('#9a948a'),g,2.5,0,false)}
+ box(TL+.6,.55,.2,lam('#e9e4d6'),2,.27,3.35);obs(-60,64,3.2,30);obs(-60,64,-30,-3.2);
+ // straps: two rails per car over the aisle
+ const rail=lam('#c8ccd0'),SX=[];
+ for(let c=0;c<NC;c++){const cx=carX(c);for(const z of [-1.95,1.95]){const r=mesh(new THREE.CylinderGeometry(.025,.025,CL-.6,6),rail,cx,2.36,z,false);r.rotation.z=Math.PI/2}
+  for(let u=-9.5;u<=9.5;u+=.63)for(const z of [-1.95,1.95])SX.push([cx+u,z,Math.random()*6.28])}
  const band=new THREE.InstancedMesh(new THREE.BoxGeometry(.035,.26,.05),lam('#e8e4d6'),SX.length),ring=new THREE.InstancedMesh(new THREE.TorusGeometry(.075,.016,6,14),lam('#f2f0e8'),SX.length);
  band.frustumCulled=ring.frustumCulled=false;scene.add(band);scene.add(ring);
- for(const [a,b] of [[-19.4,1.6],[2.4,23.4]]){box(b-a,.04,.42,lam('#b8bcc2'),(a+b)/2,2.18,-2.95,false);for(let x=a+.6;x<b;x+=3.2)box(.04,.3,.42,lam('#9a9ea4'),x,2.3,-2.95,false)}
- kSign('灰ヶ浜線　快速','#1f5f3f','#fff',-11,2.45,-3.15,2.6,.4);kSign('優先席','#c0392b','#fff',20.5,2.45,-3.15,1.2,.4);
- return {entr:DX.flatMap(x=>[[x,-2.3],[x,2.3]]),px:[-18.6,22.6],pz:[-2.15,2.15],noSpot:(x,z)=>Math.abs(x-2)<.7,start:[-3,0],scroll:[bt,ht],doors:DOORS,doorX:DX,straps:{band,ring,SX}}}
+ kSign('灰ヶ浜線　快速','#1f5f3f','#fff',carX(1)+4.8,2.45,-3.15,2.6,.4);
+ return {entr:ENT,px:[X0+.6,X1-.6],pz:[-2.15,2.15],noSpot:(x,z)=>GX.some(g=>Math.abs(x-g)<.8),start:[carX(1)+1,0],scroll:[bt,ht],doors:DOORS,doorX:DXL,doorS:DSL,platG:PG,drawSign,seats:SEATS,straps:{band,ring,SX}}}
+
+/* ---------- a detailed car (body, glass cabin, roof, pillars, wheels with hubs, bumpers, plates, mirrors, head/tail lights).
+   Built from boxes, then merged into 2 meshes (lit body + unlit lights) so a car costs 2 draw calls. Faces +x. ---------- */
+function kCar(col,kind,keep){const g=new THREE.Group(),L=4.4,W=1.74,P=[],Q=[],m4=new THREE.Matrix4(),e=new THREE.Euler(),qt=new THREE.Quaternion(),one=new THREE.Vector3(1,1,1);
+ const add=(arr,geo,c,x,y,z,rx)=>{e.set(rx||0,0,0);qt.setFromEuler(e);m4.compose(new THREE.Vector3(x,y,z),qt,one);const g2=geo.toNonIndexed();g2.applyMatrix4(m4);arr.push([g2,new THREE.Color(c)])},
+  B=(w,h,d,c,x,y,z)=>add(P,new THREE.BoxGeometry(w,h,d),c,x,y,z),Lt=(w,h,d,c,x,y,z)=>add(Q,new THREE.BoxGeometry(w,h,d),c,x,y,z);
+ const glass='#26323e',dark='#18181c',trim='#3a3d42';
+ B(L,.52,W,col,0,.62,0);B(L-.2,.16,W-.06,dark,0,.3,0);                       // body, sill
+ B(.16,.24,W+.04,trim,L/2,.44,0);B(.16,.24,W+.04,trim,-L/2,.44,0);           // bumpers
+ B(1.25,.06,W-.08,col,1.45,.9,0);                                             // bonnet line
+ B(2.3,.5,W-.14,glass,-.3,1.12,0);                                            // glass cabin
+ B(1.8,.08,W-.16,col,-.38,1.41,0);                                            // roof
+ for(const x of [.82,-.25,-1.42])B(.12,.5,W-.1,col,x,1.12,0);                 // A / B / C pillars
+ for(const s of [-1,1]){B(.12,.1,.16,col,.72,1.0,s*(W/2+.07));                // mirrors
+  for(const x of [L/2-.85,-L/2+.85]){add(P,new THREE.CylinderGeometry(.34,.34,.24,14),dark,x,.34,s*(W/2-.08),Math.PI/2);add(P,new THREE.CylinderGeometry(.17,.17,.26,10),'#a8adb2',x,.34,s*(W/2-.08),Math.PI/2)}
+  Lt(.05,.14,.36,'#fff5cc',L/2+.08,.72,s*.56);Lt(.05,.13,.3,'#d42a1e',-L/2-.08,.72,s*.6)}
+ for(const s of [-1,1])B(.03,.17,.42,'#f2f2ea',s*(L/2+.09),.44,0);           // number plates
+ if(kind==='taxi'){Lt(.32,.2,.6,'#ffd84a',-.38,1.55,0);B(L+.01,.08,W+.01,'#1c3f8a',0,.78,0)}   // roof lamp + stripe
+ const mk=(arr,mat)=>{let n=0;for(const [g2] of arr)n+=g2.attributes.position.count;const pos=new Float32Array(n*3),nor=new Float32Array(n*3),cl=new Float32Array(n*3);let o=0;
+  for(const [g2,c] of arr){pos.set(g2.attributes.position.array,o*3);nor.set(g2.attributes.normal.array,o*3);for(let i=0;i<g2.attributes.position.count;i++){cl[(o+i)*3]=c.r;cl[(o+i)*3+1]=c.g;cl[(o+i)*3+2]=c.b}o+=g2.attributes.position.count;g2.dispose()}
+  const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pos,3));geo.setAttribute('normal',new THREE.BufferAttribute(nor,3));geo.setAttribute('color',new THREE.BufferAttribute(cl,3));geo.computeBoundingSphere();
+  mat.vertexColors=true;const ms=new THREE.Mesh(geo,mat);ms.userData.keep=1;g.add(ms);return ms};
+ const body=mk(P,new THREE.MeshLambertMaterial({color:0xffffff}));body.castShadow=true;g.userData.hl=mk(Q,new THREE.MeshBasicMaterial({color:0xffffff}));return g}
 
 /* ---------- scramble crossing at dusk: four corners, two roads, signals ---------- */
 function buildCross(){kLight('dusk');
@@ -501,8 +564,13 @@ function buildCross(){kLight('dusk');
  const wm=lam('#ecebe6');
  for(let x=-4.4;x<8.6;x+=1.1){box(.55,.02,2.6,wm,x,.014,-6.6,false);box(.55,.02,2.6,wm,x,.014,6.6,false)}
  for(let z=-4.4;z<4.6;z+=1.1){box(2.6,.02,.55,wm,-6.6,.014,z,false);box(2.6,.02,.55,wm,10.6,.014,z,false)}
- for(const s of [-1,1])for(let k=-5;k<=5;k++){const m=box(.5,.02,1.6,wm,2+k*.95,.015,k*.68*s,false);m.rotation.y=s*.62}
- for(const z of [-2.5,2.5])for(let x=-28;x<34;x+=4){if(x>-6&&x<10)continue;box(2,.02,.15,lam('#e8d060'),x,.013,z*0,false)}
+ // the two diagonal crossings of the scramble, corner to corner: bars lie across the walking direction, like the straight ones
+ for(const s of [-1,1]){const ax=-4.3,az=-4.3*s,bx=8.3,bz=4.3*s,dx=bx-ax,dz=bz-az,L=Math.hypot(dx,dz),ry=-Math.atan2(dz,dx);
+  for(let t=.7;t<L-.5;t+=.95){if(s<0&&Math.abs(t-L/2)<1.6)continue;const m=box(.5,.02,3,wm,ax+dx*t/L,s<0?.0145:.015,az+dz*t/L,false);m.rotation.y=ry}}
+ // stop lines in front of each crossing (left-hand traffic) and the centre lines of both roads
+ box(.3,.02,5,wm,-8.5,.014,-2.5,false);box(.3,.02,5,wm,12.5,.014,2.5,false);box(7,.02,.3,wm,5.5,.014,-8.5,false);box(7,.02,.3,wm,-1.5,.014,8.5,false);
+ const yl=lam('#e8c040');box(21.5,.02,.15,yl,-19.3,.013,0,false);box(21.5,.02,.15,yl,23.3,.013,0,false);box(.15,.02,21.5,yl,2,.013,-19.3,false);box(.15,.02,21.5,yl,2,.013,19.3,false);
+
  // buildings: north row (the sniper sits on the middle roof), west / east rows
  kBld(-15,-21,12,12,9,'#c2b8ad','#4c5f6b','s',['灰ヶ浜スクエア','#1f3f6b','#fff'],true);kBld(2,-21,12,12,11,'#b8c0c8','#47596a','s',['HAIGAHAMA 109','#7a1f5a','#ffd0f0'],true);kBld(17,-21,12,12,8,'#cdbfae','#4c5f6b','s',['ドラッグ ミナト','#fff','#2e7d32'],true);
  kSign('ビジョン','#101820','#7fd8ff',2,6.2,-14.8,5,2.6,0x7fd8ff);
@@ -510,8 +578,8 @@ function buildCross(){kLight('dusk');
  kBld(30,-10,10,10,9,'#9aa0aa','#3a4450','w',['書店 灰ヶ浜堂','#2f5d50','#fff'],true);kBld(30,10,10,10,12,'#b8a89a','#3a4450','w',['銀行 ATM','#1f5f8b','#fff'],true);
  kFarRow(true);
  // stopped cars on the north / south arms (static cover)
- function car(x,z,c,r){const g=new THREE.Group();const b=new THREE.Mesh(new THREE.BoxGeometry(1.8,.8,4),lam(c));b.position.y=.6;g.add(b);const t=new THREE.Mesh(new THREE.BoxGeometry(1.6,.6,2.2),lam('#2a2a30'));t.position.set(0,1.25,-.2);g.add(t);g.position.set(x,0,z);g.rotation.y=r||0;g.traverse(o=>{if(o.isMesh)o.castShadow=true});scene.add(g);return g}
- car(-1.5,-11.5,'#e8e8ea');car(5.5,-11,'#c03030');car(5.5,11.5,'#2a4a8a');obs(-2.5,-.5,-13.6,-9.4);obs(4.5,6.5,-13.1,-8.9);obs(4.5,6.5,9.4,13.6);
+ function car(x,z,c,r,k){const g=kCar(c,k);g.position.set(x,0,z);g.rotation.y=r;scene.add(g);obs(x-.95,x+.95,z-2.3,z+2.3);return g}
+ car(5.5,-11.3,'#c03030',-Math.PI/2);car(5.5,-16.6,'#e0b020',-Math.PI/2,'taxi');car(-1.5,11.3,'#2a4a8a',Math.PI/2);car(-1.5,16.6,'#e8e8ea',Math.PI/2);
  // pedestrian signals at the corners
  const SIG=[];for(const [x,z] of [[-5.6,-5.6],[9.6,-5.6],[-5.6,5.6],[9.6,5.6]]){mesh(new THREE.CylinderGeometry(.06,.06,3,8),lam('#39444b'),x,1.5,z);box(.36,.6,.2,lam('#222'),x,2.7,z+.12,false);const m=new THREE.MeshBasicMaterial({color:0x30ff70});const l=new THREE.Mesh(new THREE.BoxGeometry(.26,.24,.04),m);l.position.set(x,2.82,z+.23);scene.add(l);SIG.push(m);obs(x-.1,x+.1,z-.1,z+.1)}
  [[-12,-12.8],[16,-12.8],[-12,12.6],[16,12.6]].forEach(p=>kLamp(p[0],p[1],true));kTree(-17.5,-12.2);kTree(21.6,-12.2);kTree(-17.5,12.2);kTree(21.6,12.2);
@@ -855,13 +923,24 @@ let AUNL=false,SIL=null;
 function silentWavUrl(){const n=8000,b=new ArrayBuffer(44+n*2),v=new DataView(b),w=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};
  w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,16000,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);
  return URL.createObjectURL(new Blob([b],{type:'audio/wav'}))}
-function unlockAudio(){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
- const a=ac();if(!a)return;if(a.state!=='running')a.resume();
+// v3.04: iOS often hands back a dead context after the app was in the background (state 'interrupted', or 'running' with a
+// frozen clock). A context can only be rebuilt/resumed inside a tap, so: suspend on leave, mark it suspect on return,
+// and on the next tap build a fresh one (BGM clock and cached nodes reset). Every tap also checks that the clock moves.
+let AUD_BAD=false,AUD_BACK=-1e9;   // a frozen clock only counts as dead within 30 s of coming back (no rebuild loops elsewhere)
+function freshAC(){const old=AC;AC=null;try{if(old)old.close()}catch(e){}NOISE=null;if(typeof TSND!=='undefined')TSND.rum=null;if(typeof BGM!=='undefined')BGM.next=0;ac()}
+function unlockAudio(){try{if(navigator.audioSession&&navigator.audioSession.type!=='playback')navigator.audioSession.type='playback'}catch(e){}
+ if(SIL&&SIL.paused){try{const p=SIL.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}
+ if(AUD_BAD){AUD_BAD=false;freshAC();if(typeof ANN!=='undefined')ANN.unlock()}
+ const a=ac();if(!a)return;if(a.state!=='running'){try{const p=a.resume();if(p&&p.catch)p.catch(()=>{})}catch(e){}}
+ const t0=a.currentTime;setTimeout(()=>{if(AC===a&&!document.hidden&&(a.state!=='running'||(a.currentTime-t0<.05&&performance.now()-AUD_BACK<30000)))AUD_BAD=true},450);
  if(!AUNL){AUNL=true;try{const s=a.createBufferSource();s.buffer=a.createBuffer(1,1,22050);s.connect(a.destination);s.start(0)}catch(e){}
   if(IOS){try{SIL=document.createElement('audio');SIL.src=silentWavUrl();SIL.loop=true;SIL.setAttribute('playsinline','');SIL.setAttribute('x-webkit-airplay','deny');const p=SIL.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}}
  else if(SIL&&SIL.paused){const p=SIL.play();if(p&&p.catch)p.catch(()=>{})}}
 ['touchend','click','keydown','pointerup'].forEach(n=>addEventListener(n,unlockAudio,{capture:true,passive:true}));
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&AC&&AC.state!=='running')AC.resume()});
+function audioAway(){try{if(AC&&AC.state==='running')AC.suspend()}catch(e){}try{if(SIL)SIL.pause()}catch(e){}if(typeof ANN!=='undefined')ANN.stop()}
+function audioBack(){AUD_BACK=performance.now();if(IOS)AUD_BAD=true;try{if(AC){const p=AC.resume();if(p&&p.catch)p.catch(()=>{})}}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)audioAway();else audioBack()});
+addEventListener('pagehide',audioAway);addEventListener('pageshow',e=>{if(e.persisted)audioBack()});
 function OUT(){if(!AC.__m){AC.__m=AC.createGain();AC.__m.connect(AC.destination)}AC.__m.gain.value=MUTE?0:1;return AC.__m}
 
 /* ---------- looks ---------- */
@@ -1070,7 +1149,7 @@ const STAGES=[null,
   scenes:[[1,66,'通勤ラッシュ','人混みのどこかに、ひとり'],[2,64,'電車到着','改札から人波が押し寄せる。刺客は2人',{ev:'surge'}],[3,76,'乗り換えの波','刺客は3人'],[2,46,'ラッシュの引き際','人が引いて見通しがいい。手下を倒すと早撃ちの辰が来る',{lead:1}]]},
  {name:'通勤快速 灰ヶ浜線',time:'朝 8:05',rule:'train',intro:'追っ手を振り切って飛び乗った満員電車。だが、次の駅でも、その次の駅でも、刺客は乗り込んでくる。<br>逃げ場のない車内で、終点まで生き延びろ。',
   tag:'満員電車',ruleTxt:'逃げ場のない車内。停車のたびに客と刺客が入れ替わる。揺れると体が流される。最後は終点まで生き延びる',aim:.98,
-  scenes:[[2,50,'灰ヶ浜 → 汐見町','満員電車。逃げ場はない',{ev:'stop'}],[2,54,'汐見町 → 港北','停車のたびに客が入れ替わる',{ev:'stop'}],[3,56,'港北 → 臨港公園','快速運転。揺れに気をつけろ',{ev:'stop'}],[0,56,'臨港公園 → 灰ヶ浜中央','終点まであと40秒。生き延びろ',{ev:'stop',surv:40}]]},
+  scenes:[[2,60,'灰ヶ浜 → 汐見町','満員電車。逃げ場はない',{ev:'stop'}],[2,64,'汐見町 → 港北','停車のたびに客が入れ替わる',{ev:'stop'}],[3,66,'港北 → 臨港公園','快速運転。揺れに気をつけろ',{ev:'stop'}],[0,66,'臨港公園 → 灰ヶ浜中央','終点まであと40秒。生き延びろ',{ev:'stop',surv:40}]]},
  {name:'灰ヶ浜銀座商店街',time:'昼 12:10　雨',rule:'rain',intro:'外回りの途中、昼どきの商店街に雨が降り出した。<br>傘の群れの下では、誰の顔も見えない──殺し屋の顔も。',
   tag:'雨と傘',ruleTxt:'みんな傘で顔が見えない。傘は弾をさえぎる。撃つ直前、殺し屋は傘を閉じる',
   boss:{name:'煙幕の蛇目',look:'bs2',hp:10,type:'smoke',tip:'攻撃されると煙幕を張って消える',melee:'煙遁・背後斬り'},aim:.97,
@@ -1363,7 +1442,7 @@ function knifeStrike(a){
  if(P.dashT>0){G.dodges++;comboUp();gain(120,'回避!',P.pos,'#80e6ff',60);return}
  if(P.inv>0)return;
  hurt('knife')}
-function knifeParry(a){const perf=P.parryAge<=.12;G.parries++;if(perf)G.perfects++;G.kParry=(G.kParry||0)+1;comboUp();
+function knifeParry(a){const perf=P.parryAge<=.14;G.parries++;if(perf)G.perfects++;G.kParry=(G.kParry||0)+1;comboUp();
  gain(perf?560:380,(perf?'PERFECT ':'')+'刃返し!',P.pos,'#ffd84a',80);S3.parry(perf);spark((a.pos.x+P.pos.x)/2,.8,(a.pos.z+P.pos.z)/2,30,0xffd84a,6);
  G.hs=.15;slowmo(.22,1);shake(.3);flash(.4);P.parryT=0;P.parryHit=true;startSwing(null,.12);
  pop('-'+(perf?2:1),'#ffd84a',a.pos,110);dmg(a,perf?2:1,'kparry',1.8,'刃返し!')}
@@ -1499,7 +1578,7 @@ const KGEO=new THREE.BoxGeometry(.62,.05,.16),KMAT=new THREE.MeshBasicMaterial({
 function mkKnife(){const m=new THREE.Mesh(KGEO,KMAT);m.renderOrder=5;m.userData.knife=1;return m}
 function bulRefLook(m){m.material=BMAT_R}
 function rmBul(b){scene.remove(b.m);BUL.splice(BUL.indexOf(b),1)}
-function parry(b){const perf=P.parryAge<=.12;b.ref=true;const s=b.from;let dx=s.pos.x-P.pos.x,dz=s.pos.z-P.pos.z;const L=Math.hypot(dx,dz)||1;b.dx=dx/L;b.dz=dz/L;b.sp=32;b.trav=0;b.max=L+4;bulRefLook(b.m);b.m.rotation.y=-Math.atan2(b.dz,b.dx);
+function parry(b){const perf=P.parryAge<=.14;b.ref=true;const s=b.from;let dx=s.pos.x-P.pos.x,dz=s.pos.z-P.pos.z;const L=Math.hypot(dx,dz)||1;b.dx=dx/L;b.dz=dz/L;b.sp=32;b.trav=0;b.max=L+4;bulRefLook(b.m);b.m.rotation.y=-Math.atan2(b.dz,b.dx);
  b.perf=perf;b.pow=(perf?2:1)+(b.bait?1:0);   // reflected bullet damage: 1, PERFECT 2, +1 when the shot was baited out of cover
  G.parries++;if(perf)G.perfects++;if(b.bait)G.baits++;comboUp();
  const lab=(b.bait?'誘い':'')+(perf?'PERFECT パリィ!':'パリィ!');gain((perf?320:200)+(b.bait?400:0),lab,P.pos,b.bait?'#ffd84a':perf?'#80e6ff':'#cfefff',80);
@@ -1513,7 +1592,7 @@ function updBul(dt){for(let i=BUL.length-1;i>=0;i--){const b=BUL[i];let gone=fal
     if(G.held&&Math.hypot(G.held.pos.x-b.x,G.held.pos.z-b.z)<.48){const h=G.held;spark(b.x,1.1,b.z,10,0xff6a4a,3);dmg(h,1,'shield',1.5,'盾が崩れた');gone=true;break}
     const dP=Math.hypot(P.pos.x-b.x,P.pos.z-b.z);
     if(dP<1.1)b.near=true;
-    if(dP<1&&P.parryT>0&&G.mode==='play'){parry(b);continue}
+    if(dP<1.2&&P.parryT>0&&G.mode==='play'){parry(b);continue}
     if(dP<.55&&G.mode==='play'&&P.guard&&P.guardT>.08&&(-b.dx*P.dir>-.25||Math.abs(b.dx)<.35)){G.guards++;spark(P.pos.x+P.dir*.4,1.1,P.pos.z,12,0xffe0a0,4,.25);S3.hit();shake(.12);pop('ガンッ！','#ffe0a0',P.pos,70);P.guardHit=.15;gone=true;break}
     if(RULE.bulHit&&RULE.bulHit(b)){gone=true;break}
     if(dP<.4&&G.mode==='play'){if(P.dashT>0||P.inv>0){if(P.dashT>0&&!b.dodged){b.dodged=true;G.dodges++;comboUp();gain(120,'回避!',P.pos,'#80e6ff',60)}}else{hurt();gone=true;break}}
@@ -1580,7 +1659,7 @@ function throwHeld(){const h=G.held;G.held=null;let tg=null,bd=1e9;for(const o o
 function actDown(){ac();if(G.paused)return;if(G.mode!=='play'||P.stun>0||G.endT)return;if(P.guard){pop('トランクを構え中','#ccc',P.pos,70);return}
  const th=threat(),imm=th&&!th.blk&&th.t<.3;
  const t=meleeTarget();if(t&&!imm&&P.mcd<=0&&!(P.swT>0)){melee(t);return}
- if(P.pcd>0)return;P.parryT=.30;P.parryAge=0;P.pcd=.45;P.whiffT=.30;P.parryHit=false;
+ if(P.pcd>0)return;P.parryT=.36;P.parryAge=0;P.pcd=.45;P.whiffT=.36;P.parryHit=false;
  if(!(P.swT>0))startSwing(null,.12)}   // the parry is a quick flick of the ドス
 // F (hold): raise the briefcase. Blocks bullets from the front; slow, no stab/parry while raised
 function guardOn(){ac();if(G.mode!=='play'||G.paused||G.endT)return;if(!P.guard){P.guard=true;P.guardT=0;
@@ -1619,7 +1698,7 @@ $('gl').addEventListener('pointerdown',e=>{ac();if(G.mode!=='play')return;if(e.p
 // the ドス only swings (and can whiff into a passer-by) once the tap is confirmed on release.
 const RT={id:null,mode:'',h:0};
 function rtDown(e){RT.id=e.pointerId;RT.x0=e.clientX;RT.y0=e.clientY;RT.t0=performance.now();RT.mode='tap';RT.armed=false;tguideOff();
- if(G.mode==='play'&&!G.paused&&!G.endT&&P.stun<=0&&!P.guard&&P.pcd<=0&&!(P.parryT>0)){P.parryT=.30;P.parryAge=0;P.parryHit=false;RT.armed=true}
+ if(G.mode==='play'&&!G.paused&&!G.endT&&P.stun<=0&&!P.guard&&P.pcd<=0&&!(P.parryT>0)){P.parryT=.36;P.parryAge=0;P.parryHit=false;RT.armed=true}
  clearTimeout(RT.h);const id=e.pointerId;RT.h=setTimeout(()=>{if(RT.id===id&&RT.mode==='tap'){RT.mode='guard';if(RT.armed&&!P.parryHit)P.parryT=0;guardOn()}},200)}
 function rtCancelArm(){if(RT.armed&&!P.parryHit)P.parryT=0;RT.armed=false}
 addEventListener('pointermove',e=>{if(e.pointerId!==RT.id||RT.mode!=='tap')return;const dx=e.clientX-RT.x0,dy=e.clientY-RT.y0,l=Math.hypot(dx,dy);
@@ -1807,7 +1886,7 @@ let ENDMUS=null,endBar=0;
 function endMusic(on){if(ENDMUS){clearInterval(ENDMUS);ENDMUS=null}if(!on)return;const a=ac();if(!a)return;
  if(on==='fin'){const t=a.currentTime+.05;[130.8,261.6,329.6,392,523.3].forEach((f,i)=>noteAt(f,t+i*.12,3.4,'triangle',.05));return}
  const CH=[[220,261.6,329.6,110],[174.6,220,261.6,87.3],[261.6,329.6,392,130.8],[196,246.9,293.7,98]],AR=[0,1,2,1,0,1,2,1];
- const bar=()=>{const c=CH[endBar++%4],t=a.currentTime+.05;noteAt(c[3],t,2.3,'sine',.07);AR.forEach((n,i)=>noteAt(c[n]*(i>=4?2:1),t+i*.3,.9,'triangle',.035))};bar();ENDMUS=setInterval(bar,2400)}
+ const bar=()=>{const a=AC;if(!a)return;const c=CH[endBar++%4],t=a.currentTime+.05;noteAt(c[3],t,2.3,'sine',.07);AR.forEach((n,i)=>noteAt(c[n]*(i>=4?2:1),t+i*.3,.9,'triangle',.035))};bar();ENDMUS=setInterval(bar,2400)}
 function showResult(){if(G.mode==='result')return;
  if(G.clear&&SID===10&&!G.endShown&&!loadSave().end){G.endShown=true;playEnding(()=>{G.mode='play';showResult()});return}   // first full clear: the ending plays before the result
  G.mode='result';
@@ -1871,7 +1950,7 @@ function darkUpd(dt){if(!DARK.on)return;const w=Math.ceil(innerWidth/4),h=Math.c
 // ---- shared: umbrellas over people (rain) ----
 const UMBT=[];function umbTex(c){return ctex(128,96,x=>{x.fillStyle=c;x.beginPath();x.moveTo(6,58);x.quadraticCurveTo(64,-14,122,58);for(let i=0;i<6;i++){x.quadraticCurveTo(122-i*19.3-9.6,48,122-(i+1)*19.3,58)}x.fill();x.strokeStyle='rgba(0,0,0,.35)';x.lineWidth=2;x.stroke();x.fillStyle='#333';x.fillRect(62,56,4,34)})}
 ['#2b3a58','#c0392b','#2e7d32','#e0a020','#6a5a9a','#3a6ab0','#444','#d97a9a','#e8e8e8','#1f5f8b'].forEach(c=>UMBT.push(umbTex(c)));
-function umbOf(a){if(!a.um){a.um=new THREE.Sprite(new THREE.SpriteMaterial({map:pick(UMBT),transparent:true}));a.um.scale.set(1.25,.94,1);a.um.center.set(.5,-1.14);a.um.renderOrder=4;scene.add(a.um)}return a.um}
+function umbOf(a){if(!a.um){a.um=new THREE.Sprite(new THREE.SpriteMaterial({map:pick(UMBT),transparent:true,alphaTest:.1,depthWrite:false}));a.um.scale.set(1.25,.94,1);a.um.center.set(.5,-1.14);a.um.renderOrder=4;scene.add(a.um)}return a.um}
 // ---- shared: rain streaks around the camera target ----
 const RAIN=(()=>{const N=1000,pos=new Float32Array(N*6);const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setDrawRange(0,0);
  const m=new THREE.LineSegments(g,new THREE.LineBasicMaterial({color:0xcfe0f0,transparent:true,opacity:.5}));m.frustumCulled=false;m.visible=false;scene.add(m);
@@ -1909,14 +1988,30 @@ const ANN={ok:typeof speechSynthesis!=='undefined'&&typeof SpeechSynthesisUttera
   setTimeout(()=>{if(id!==this.q||MUTE||G.mode!=='play')return;try{this.pickVoice();speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang='ja-JP';if(this.voice)u.voice=this.voice;u.rate=1.02;u.pitch=.92;u.volume=.85;speechSynthesis.speak(u)}catch(e){}},delay||1000)},
  stop(){this.q++;if(this.ok)try{speechSynthesis.cancel()}catch(e){}}};
 const TSTA=[['灰ヶ浜','はいがはま'],['汐見町','しおみちょう'],['港北','こうほく'],['臨港公園','りんこうこうえん'],['灰ヶ浜中央','はいがはまちゅうおう']];
+// v3.06 seated passengers (temporary, until real sitting art): built from the standing frame of the passer-by sheets.
+// North seats face the camera: head-to-hip + shins (thighs hidden by the pose). South seats face away: head-to-hip only, face painted over with the hair colour.
+function seatRows(list){artWhen(()=>{const BASES=['p01','p01','p02','p02','p04','p05','p06','p08','p03'],PPM=100,tmp=document.createElement('canvas');tmp.width=192;tmp.height=288;
+ const tx=tmp.getContext('2d',{willReadFrequently:true}),rowHas=(d,y)=>{for(let i=y*768+3;i<y*768+768;i+=4)if(d[i]>24)return true;return false};
+ for(const s of list){const front=s.side<0,W=Math.round((s.b-s.a)*PPM)+80,H=front?172:120,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  const n=Math.max(1,Math.floor((s.b-s.a)/.5)),spc=(s.b-s.a)/n;
+  for(let k=0;k<n;k++){if(Math.random()<.1)continue;const base=pick(BASES),B=PBASE[base];if(!ARTIMG[base])continue;const t=pick(B.t),L={art:base,rc:{h:pick(B.h),t,b:B.same?t:pick(B.b)}};
+   artDraw(tmp,L,0);const d=tx.getImageData(0,0,192,288).data;let top=0,bot=287;while(top<287&&!rowHas(d,top))top++;while(bot>0&&!rowHas(d,bot))bot--;
+   const hg=bot-top,hip=top+Math.round(hg*.52),knee=top+Math.round(hg*.75),up=hip-top,lo=bot-knee,sc=PPM*1.36/192,cx=40+(k+.5)*spc*PPM+rnd(-5,5);
+   if(!front){const hh=Math.round(hg*.42),id=tx.getImageData(0,top,192,hh),p=id.data,hc=hexRGB(L.rc.h),sk=i=>p[i+3]>20&&p[i]>140&&p[i]>=p[i+1]&&p[i+1]>=p[i+2]&&p[i]-p[i+2]>28;
+    for(let y=0;y<hh;y++){let l=-1,r=-1;for(let x=0;x<192;x++)if(sk((y*192+x)*4)){if(l<0)l=x;r=x}if(l<0)continue;
+     for(let x=l;x<=r;x++){const i=(y*192+x)*4;if(p[i+3]<20)continue;const v=.55+.25*Math.sin(x*.9+y*.4)*.4+(1-y/hh)*.25;p[i]=hc[0]*v+18;p[i+1]=hc[1]*v+14;p[i+2]=hc[2]*v+12}}
+    tx.putImageData(id,0,top);x.drawImage(tmp,0,top,192,up,cx-96*sc,H-up*sc,192*sc,up*sc)}
+   else{const y0=H-(up+lo)*sc;x.drawImage(tmp,0,top,192,up,cx-96*sc,y0,192*sc,up*sc);x.drawImage(tmp,0,knee,192,lo,cx-96*sc,y0+up*sc-1,192*sc,lo*sc)}}
+  const tex=new THREE.CanvasTexture(c);tex.encoding=THREE.sRGBEncoding;tex.generateMipmaps=false;tex.minFilter=THREE.LinearFilter;
+  const r=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,alphaTest:.05}));r.center.set(.5,0);r.scale.set(W/PPM,H/PPM,1);r.position.set((s.a+s.b)/2,front?0:.4,front?-2.72:2.82);scene.add(r)}})}
 RULES.train={v:1,stopT:0,lurchT:9,warn:false,lx:0,ld:1,ph:0,shT:2,
- init(){hint('r_train');this.v=1;this.ph=0;
+ init(){hint('r_train');this.v=0;this.ph=0;this.px=0;
   // everybody already aboard stands where they are (a packed train does not wander)
   for(const a of PEOPLE){a.st='idle';a.wt=1e9;a.fin=1;a.spr.material.opacity=1}
   ANN.unlock();this.annT=0;this.annE=0},
- scene(i,W){this.stopT=5;this.ph=1;this.si=i;this.annT=0;this.annE=0;if(i>0){TSND.brake();const s=TSTA[i][1];ANN.say(s+'、'+s+'です。お出口は、左側です。',900)}
+ scene(i,W){this.stopT=5;this.ph=1;this.si=i;this.px=12*this.v;if(MAPDEF.drawSign)MAPDEF.drawSign(TSTA[i],TSTA[i-1],TSTA[i+1]);this.annT=0;this.annE=0;if(i>0){TSND.brake();const s=TSTA[i][1];ANN.say(s+'、'+s+'です。お出口は、左側です。',900)}
   for(const a of PEOPLE)if(Math.random()<.42&&!a.hold){a.goOut=1;a.st='go';let b=ENTR[0],bd=1e9;for(const e of ENTR){const d=Math.hypot(a.pos.x-e[0],a.pos.z-e[1]);if(d<bd){bd=d;b=e}}a.goal=b;a.exit=b}
-  this.board=16;this.bt=.6;if(W.surv)hint('r_surv')},
+  this.board=20;this.bt=.6;if(W.surv)hint('r_surv')},
  upd(dt){const M=MAPDEF;
   if(this.stopT>0)this.stopT-=dt;const tv=this.stopT>0?0:1;this.v+=(tv-this.v)*Math.min(1,dt*.8);
   // sound cues: doors open / close, departure
@@ -1930,9 +2025,10 @@ RULES.train={v:1,stopT:0,lurchT:9,warn:false,lx:0,ld:1,ph:0,shT:2,
   // passengers: while running, people stand and hold on; only a few shuffle a step. Nobody boards or leaves between stations
   const run=this.stopT<=0,W0=WAVES[G.wave];G.crowd=run?0:W0.crowd;
   for(const a of PEOPLE){if(a.hold)continue;
-   if(run&&a.st==='go'&&!(a.fout>0)){if(a.flee){a.st='toSpot';const x=P.pos.x>2?rnd(-18.5,-12):rnd(16,22.5);a.goal=[x,rnd(-2,2)]}else{a.st='idle';a.wt=1e9}}
+   if(a.st==='toSpot'&&!a.flee&&!a.near){a.near=1;const q=V3(clamp(a.pos.x+rnd(-3,3),MAPDEF.px[0],MAPDEF.px[1]),0,rnd(-2,2));pushOut(q,.3);a.goal=[q.x,q.z]}   // board and stand near your door
+   if(run&&a.st==='go'&&!(a.fout>0)){if(a.flee){a.st='toSpot';const x=clamp(a.pos.x+(a.pos.x>=P.pos.x?1:-1)*rnd(8,14),MAPDEF.px[0],MAPDEF.px[1]);a.goal=[x,rnd(-2,2)]}else{a.st='idle';a.wt=1e9}}
    if(a.st==='idle'&&(run||!a.goOut))a.wt=Math.max(a.wt,1)}
-  if(run&&(this.shT-=dt)<=0){this.shT=rnd(1.8,3.2);const c=PEOPLE.filter(a=>a.st==='idle'&&!a.hold&&!a.flee);if(c.length){const a=pick(c),q=V3(a.pos.x+rnd(-1.2,1.2),0,rnd(-2,2));pushOut(q,.3);a.st='toSpot';a.goal=[q.x,q.z]}}
+  if(run&&(this.shT-=dt)<=0){this.shT=rnd(1.8,3.2);const c=PEOPLE.filter(a=>a.st==='idle'&&!a.hold&&!a.flee);if(c.length){const a=pick(c),q=V3(a.pos.x+rnd(-1.2,1.2),0,rnd(-2,2));pushOut(q,.3);a.st='toSpot';a.near=1;a.goal=[q.x,q.z]}}
   // straps swing with the running and the lurches
   const S=M.straps;if(S){const o=TOBJ;const sw=this.lx>0?this.ld*.5*Math.min(1,this.lx/.15):0;let i=0;
    for(const [x,z,ph] of S.SX){const ang=Math.sin(G.t*1.6+ph)*.05*this.v-sw*(.7+.3*Math.sin(ph));const sa=Math.sin(ang),ca=Math.cos(ang);
@@ -1940,7 +2036,9 @@ RULES.train={v:1,stopT:0,lurchT:9,warn:false,lx:0,ld:1,ph:0,shT:2,
     o.position.set(x+sa*.355,2.36-ca*.355,z);o.updateMatrix();S.ring.setMatrixAt(i,o.matrix);i++}
    S.band.instanceMatrix.needsUpdate=S.ring.instanceMatrix.needsUpdate=true}
   M.scroll[0].offset.x+=this.v*dt*2.2;M.scroll[1].offset.x+=this.v*dt*.05;
-  M.doors.forEach((d,k)=>{d.matrixAutoUpdate=true;const o=this.stopT>.6&&this.stopT<4.6?1.45:0;d.position.x+=(M.doorX[k]+o-d.position.x)*Math.min(1,dt*6)});
+  const op=this.stopT>.6&&this.stopT<4.6?.62:0;M.doors.forEach((d,k)=>{d.matrixAutoUpdate=true;d.position.x+=(M.doorX[k]+op*M.doorS[k]-d.position.x)*Math.min(1,dt*5)});   // double doors slide apart into the wall
+  // the station slides in while braking (stops exactly at the doors) and slides away on departure: same speed as the ballast scroll (9.6 m/s at full speed)
+  if(M.platG){this.px-=this.v*9.6*dt;M.platG.visible=Math.abs(this.px)<80;M.platG.position.x=this.px}
   if(this.board>0&&this.stopT<4.2&&(this.bt-=dt)<=0){this.bt=.12;this.board--;spawnPed(false)}
   // lurch
   if(this.stopT<=0&&!G.endT){this.lurchT-=dt;if(this.lurchT<1.1&&!this.warn){this.warn=true;pop('揺れるぞ…','#ffe0a0',P.pos,95)}
@@ -1950,7 +2048,7 @@ RULES.train={v:1,stopT:0,lurchT:9,warn:false,lx:0,ld:1,ph:0,shT:2,
   // the last leg: assassins keep boarding until the terminus
   const W=WAVES[G.wave];if(W.surv&&!G.wclear&&G.survT>5){this.st2=(this.st2||0)-dt;if(this.st2<=0&&alive().length<2+(HARD?1:0)){this.st2=3.6;spawnHit(false)}}},
  left(){const W=WAVES[G.wave];return W.surv&&!G.wclear?'終点まで あと '+Math.max(0,Math.ceil(G.survT))+' 秒':null},
- cleared(){const W=WAVES[G.wave];if(W.surv){for(const h of HITS)if(h.state!=='down'){h.state='down';h.downT=.01;h.spr.visible=false}this.stopT=99;this.ph=1;TSND.brake();ANN.say('はいがはまちゅうおう、終点です。ご乗車、ありがとうございました。',700)}}};
+ cleared(){const W=WAVES[G.wave];if(W.surv){for(const h of HITS)if(h.state!=='down'){h.state='down';h.downT=.01;h.spr.visible=false}this.stopT=99;this.ph=1;this.px=12*this.v;if(MAPDEF.drawSign)MAPDEF.drawSign(TSTA[4],TSTA[3],null);TSND.brake();ANN.say('はいがはまちゅうおう、終点です。ご乗車、ありがとうございました。',700)}}};
 const TOBJ=new THREE.Object3D();
 
 /* ---------- ST3 雨の商店街: umbrellas hide faces and block shots; an assassin closes his umbrella to aim ---------- */
@@ -1989,19 +2087,20 @@ RULES.escort={
 const CARS=[];
 RULES.cross={green:true,t:20,
  init(){hint('r_cross');
-  for(let i=0;i<5;i++){const g=new THREE.Group();const col=pick(['#e8e8ea','#c03030','#2a4a8a','#2a2a30','#e8c030','#5a7a5a']);
-   const b=new THREE.Mesh(new THREE.BoxGeometry(4.2,.8,1.8),lam(col));b.position.y=.6;g.add(b);const t=new THREE.Mesh(new THREE.BoxGeometry(2.2,.6,1.6),lam('#2a2a30'));t.position.set(-.2,1.25,0);g.add(t);
-   const hl=new THREE.Mesh(new THREE.BoxGeometry(.06,.2,1.4),new THREE.MeshBasicMaterial({color:0xfff4c0}));hl.position.set(2.12,.7,0);g.add(hl);g.traverse(o=>{if(o.isMesh)o.castShadow=true});g.position.set(200,0,0);scene.add(g);
+  for(let i=0;i<5;i++){const tx=i===2||i===4,g=kCar(tx?'#e0b020':pick(['#e8e8ea','#c03030','#2a4a8a','#2a2a30','#5a7a5a','#9aa0a8']),tx?'taxi':'');const hl=g.userData.hl;g.position.set(200,0,0);scene.add(g);
    const o={x0:300,x1:301,z0:300,z1:301};OBS.push(o);CARS.push({g,o,on:false,x:200,z:0,v:0,dir:1,hl})}},
  setSig(g){this.green=g;this.t=g?20:14;for(const m of MAPDEF.sig)m.color.setHex(g?0x30ff70:0xff3030);pop(g?'歩行者信号：青':'歩行者信号：赤','#'+(g?'7dffa0':'ff7a6a'),P.pos,105);
-  for(const a of PEOPLE){if(g){if(a.sp0){a.sp=a.sp0;a.sp0=0}a.hold=0}}if(!g){this.ct=1.6;this.lane=0}},
+  for(const a of PEOPLE){a.clr=0;if(g){if(a.sp0){a.sp=a.sp0;a.sp0=0}a.hold=0}}if(!g){this.ct=1.6;this.lane=0}},
  spot(){const M=MAPDEF;if(this.green)return plazaPt();for(let i=0;i<20;i++){const p=plazaPt();if(!M.road(p.x,p.z))return p}return plazaPt()},
  upd(dt){const M=MAPDEF;this.t-=dt;
   if(this.green&&this.t<4&&this.t>0&&(G.t*2|0)%2===0)for(const m of M.sig)m.color.setHex(0x0a3a1a);else if(this.green)for(const m of M.sig)m.color.setHex(0x30ff70);
   if(this.t<=0)this.setSig(!this.green);
   // red: people wait at the kerb, stragglers hurry across
-  for(const a of PEOPLE){if(this.green||a.flee){a.hold=0;continue}const on=M.road(a.pos.x,a.pos.z);
-   if(on){a.hold=0;if(!a.sp0){a.sp0=a.sp;a.sp=a.sp*1.9}continue}
+  const late=this.green&&this.t<4;
+  for(const a of PEOPLE){if((this.green&&!late)||a.flee){a.hold=0;continue}const on=M.road(a.pos.x,a.pos.z);
+   if(on){a.hold=0;if(!this.green){if(!a.sp0){a.sp0=a.sp;a.sp=a.sp*1.9}const gl=a.goal;
+     if(!a.clr&&!(a.fout>0)&&(a.st==='idle'||!gl||M.road(gl[0],gl[1]))){a.clr=1;let b=null,bd=1e9;for(const sx of [-1,1])for(const sz of [-1,1]){const qx=sx<0?Math.min(a.pos.x,-5.8):Math.max(a.pos.x,9.8),qz=sz<0?Math.min(a.pos.z,-5.8):Math.max(a.pos.z,5.8),d=Math.hypot(qx-a.pos.x,qz-a.pos.z);if(d<bd){bd=d;b=[qx,qz]}}
+      const q=V3(b[0],0,b[1]);pushOut(q,.3);a.st='toSpot';a.wt=0;a.goal=[q.x,q.z]}}continue}
    const g=a.rt||a.goal;if(!g||a.st==='idle'){a.hold=0;continue}const dx=g[0]-a.pos.x,dz=g[1]-a.pos.z,l=Math.hypot(dx,dz)||1;a.hold=M.road(a.pos.x+dx/l*.7,a.pos.z+dz/l*.7)?1:0}
   // cars while the pedestrian light is red
   if(!this.green){this.ct-=dt;if(this.ct<=0){this.ct=rnd(2.2,3.2);const c=CARS.find(c=>!c.on);if(c){c.on=true;c.dir=this.lane++%2?-1:1;c.z=c.dir>0?-2.4:2.4;c.x=c.dir>0?-30:34;c.v=8.5;c.g.rotation.y=c.dir>0?0:Math.PI}}}
@@ -2089,6 +2188,7 @@ RULES.final={
  onFire(a){RULES.dark.onFire(a)},
  upd(dt){darkUpd(dt);if(WAVES[G.wave].ev==='fog'&&Math.random()<dt*6)emitSmoke(rnd(-17,21),rnd(.2,1),rnd(-12,12))}};
 
+if(MAPK==='train'&&MAPDEF.seats)seatRows(MAPDEF.seats);
 const RULE=RULES[STG.rule]||{};
 
 /* ---------- start ---------- */
