@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>サイレント・ラッシュ v3.0</title>
+<title>サイレント・ラッシュ v3.03</title>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:#111;font-family:"BIZ UDPGothic","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;color:#fff;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -79,6 +79,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#111;font-family:"BIZ 
 #tZin,#tZout{left:12px;width:42px;height:42px;background:rgba(20,20,24,.6);font-size:22px;border-width:2px}#tZin{top:132px}#tZout{top:182px}
 #zoomT{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%);background:rgba(14,14,18,.75);color:#fff;font-weight:900;font-size:20px;padding:6px 16px;border-radius:10px;pointer-events:none;z-index:30}
 /* overlays */
+html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .over{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at center,rgba(30,8,8,.55),rgba(6,4,4,.92));overflow:auto}
 .tbox{text-align:center;max-width:660px;padding:20px}
 .logo{font-size:clamp(30px,8vw,66px);white-space:nowrap;font-weight:900;letter-spacing:.04em;color:#fff;text-shadow:0 0 18px rgba(255,50,30,.9),0 4px 0 #6a0a0a,0 8px 18px #000}
@@ -163,7 +164,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#111;font-family:"BIZ 
 <div id="title" class="over"><div class="tbox">
  <div class="logo">サイレント・ラッシュ</div>
  <div class="sub">ドス一本で、殺し屋を止めろ</div>
- <div class="ver">v3.0 ／ 全10ステージ</div>
+ <div class="ver">v3.03 ／ 全10ステージ</div>
  <div class="desc">組を抜けて営業マンになった元ヤクザの男。灰狼会は彼を消すため、<b>殺し屋たち</b>とその手下を街に放った。<br>
  殺し屋は人混みにまぎれ、<b>サイレンサー付きの銃</b>で狙ってくる。武器は懐に隠した<b>ドス</b>一本。<br>
  殺し屋は<b>射線に人や物があると撃てない</b>。陰から出て<b>わざと撃たせ、パリィで跳ね返せ</b>。<br>
@@ -207,7 +208,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#111;font-family:"BIZ 
 </script>
 <script>
 'use strict';
-const VER='v3.0';
+const VER='v3.03';
 const $=id=>document.getElementById(id);
 const clamp=(v,a,b)=>v<a?a:v>b?b:v, lerp=(a,b,t)=>a+(b-a)*t, rnd=(a,b)=>a+Math.random()*(b-a);
 
@@ -477,13 +478,19 @@ function buildTrain(){kLight('train');
  // gangway between the cars
  box(.35,2.6,2.6,lam('#cfc8b8'),2,1.3,-2.05);box(.35,1.1,2.6,lam('#cfc8b8'),2,.55,2.05);obs(1.82,2.18,-3.4,-.75);obs(1.82,2.18,.75,3.4);
  const DX=[-15,-7,9.5,17.5],DOORS=[];
- for(const x of DX){const d=box(1.5,2.1,.08,lam('#c4c8cc'),x,1.05,-3.18);DOORS.push(d);box(1.5,.03,.6,lam('#f0c020'),x,.012,-2.85,false);box(1.5,.03,.6,lam('#f0c020'),x,.012,2.85,false)}
+ for(const x of DX){const d=box(1.5,2.1,.08,lam('#c4c8cc'),x,1.05,-3.18);d.userData.keep=1;DOORS.push(d);box(1.5,.03,.6,lam('#f0c020'),x,.012,-2.85,false);box(1.5,.03,.6,lam('#f0c020'),x,.012,2.85,false)}
  // long seats along both walls between the doors + poles
  const segs=[[-19.4,-15.9],[-14.1,-7.9],[-6.1,1.7],[2.3,8.6],[10.4,16.6],[18.4,23.4]];
  for(const [a,b] of segs){const cx=(a+b)/2,w=b-a;for(const s of [-1,1]){box(w,.42,.55,lam('#3f62a0'),cx,.21,s*2.98);obs(a,b,s<0?-3.4:2.7,s<0?-2.7:3.4)}box(w,.55,.1,lam('#3f62a0'),cx,.65,-3.2)}
  for(const x of DX)for(const s of [-1,1]){mesh(new THREE.CylinderGeometry(.035,.035,2.3,6),lam('#c8ccd0'),x+s*.95,1.15,-2.45);mesh(new THREE.CylinderGeometry(.035,.035,1.1,6),lam('#c8ccd0'),x+s*.95,.55,2.45)}
+ // v3.02: hand straps (つり革) on two rails over the aisle, luggage racks (網棚) above the north seats
+ const rail=lam('#c8ccd0');for(const z of [-1.95,1.95])for(const [a,b] of [[-19.4,1.6],[2.4,23.4]]){const r=mesh(new THREE.CylinderGeometry(.025,.025,b-a,6),rail,(a+b)/2,2.36,z,false);r.rotation.z=Math.PI/2}
+ const SX=[];for(let x=-19.1;x<23.2;x+=.62)if(Math.abs(x-2)>.55)for(const z of [-1.95,1.95])SX.push([x,z,Math.random()*6.28]);
+ const band=new THREE.InstancedMesh(new THREE.BoxGeometry(.035,.26,.05),lam('#e8e4d6'),SX.length),ring=new THREE.InstancedMesh(new THREE.TorusGeometry(.075,.016,6,14),lam('#f2f0e8'),SX.length);
+ band.frustumCulled=ring.frustumCulled=false;scene.add(band);scene.add(ring);
+ for(const [a,b] of [[-19.4,1.6],[2.4,23.4]]){box(b-a,.04,.42,lam('#b8bcc2'),(a+b)/2,2.18,-2.95,false);for(let x=a+.6;x<b;x+=3.2)box(.04,.3,.42,lam('#9a9ea4'),x,2.3,-2.95,false)}
  kSign('灰ヶ浜線　快速','#1f5f3f','#fff',-11,2.45,-3.15,2.6,.4);kSign('優先席','#c0392b','#fff',20.5,2.45,-3.15,1.2,.4);
- return {entr:DX.flatMap(x=>[[x,-2.3],[x,2.3]]),px:[-18.6,22.6],pz:[-2.15,2.15],noSpot:(x,z)=>Math.abs(x-2)<.7,start:[-3,0],scroll:[bt,ht],doors:DOORS,doorX:DX}}
+ return {entr:DX.flatMap(x=>[[x,-2.3],[x,2.3]]),px:[-18.6,22.6],pz:[-2.15,2.15],noSpot:(x,z)=>Math.abs(x-2)<.7,start:[-3,0],scroll:[bt,ht],doors:DOORS,doorX:DX,straps:{band,ring,SX}}}
 
 /* ---------- scramble crossing at dusk: four corners, two roads, signals ---------- */
 function buildCross(){kLight('dusk');
@@ -1045,11 +1052,16 @@ function updGhost(dt){for(const g of GHOST){if(g.life<=0)continue;g.life-=dt;if(
 
 
 // v2.29: every overlay window must fit on one screen (no hidden buttons below the fold on phones)
-function fitOv(){document.querySelectorAll('.over:not(.hide)').forEach(o=>{const c=o.firstElementChild;if(!c)return;c.style.zoom='';
- const s=Math.min(1,(innerHeight-10)/Math.max(1,c.offsetHeight),(innerWidth-10)/Math.max(1,c.offsetWidth));if(s<.995)c.style.zoom=s.toFixed(3)})}
-let fitQ=0;function fitLater(){if(!fitQ)fitQ=requestAnimationFrame(()=>{fitQ=0;fitOv()})}
+function fitOv(){const vv=window.visualViewport,de=document.documentElement;
+ const VH=Math.min(innerHeight,vv?vv.height:1e9,de.clientHeight||1e9),VW=Math.min(innerWidth,vv?vv.width:1e9,de.clientWidth||1e9);
+ document.querySelectorAll('.over:not(.hide)').forEach(o=>{const c=o.firstElementChild;if(!c)return;c.style.transform='';c.style.margin='';o.style.overflow='';
+  const s=Math.min(1,(VH-12)/Math.max(1,c.offsetHeight),(VW-12)/Math.max(1,c.offsetWidth));
+  // scale around the centre; margin 0 lets flex centre an over-tall box symmetrically, so the scaled box lands fully on screen
+  if(s<.995){c.style.margin='0';c.style.transformOrigin='50% 50%';c.style.transform='scale('+s.toFixed(3)+')';o.style.overflow='hidden'}})}
+let fitQ=0;function fitLater(){if(!fitQ)fitQ=requestAnimationFrame(()=>{fitQ=0;fitOv()});setTimeout(fitOv,180);setTimeout(fitOv,600);setTimeout(fitOv,1400)}
 {const mo=new MutationObserver(fitLater);document.querySelectorAll('.over').forEach(o=>mo.observe(o,{attributes:true,attributeFilter:['class'],childList:true,subtree:true}));
- addEventListener('resize',fitLater);addEventListener('orientationchange',()=>setTimeout(fitOv,300));if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitOv);fitLater()}
+ addEventListener('resize',fitLater);addEventListener('orientationchange',fitLater);if(window.visualViewport)visualViewport.addEventListener('resize',fitLater);
+ setInterval(()=>{if(document.querySelector('.over:not(.hide)'))fitOv()},800);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitOv);fitLater()}
 /* ---------- state ---------- */
 const STAGES=[null,
  {name:'灰ヶ浜駅前',time:'朝 7:45',rule:'rush',intro:'足を洗って三年。元・灰狼会の若頭は、いまは営業マンとして毎朝この駅を使う。<br>出勤ラッシュの人混みのどこかに、会が放った殺し屋がいる。',
@@ -1058,7 +1070,7 @@ const STAGES=[null,
   scenes:[[1,66,'通勤ラッシュ','人混みのどこかに、ひとり'],[2,64,'電車到着','改札から人波が押し寄せる。刺客は2人',{ev:'surge'}],[3,76,'乗り換えの波','刺客は3人'],[2,46,'ラッシュの引き際','人が引いて見通しがいい。手下を倒すと早撃ちの辰が来る',{lead:1}]]},
  {name:'通勤快速 灰ヶ浜線',time:'朝 8:05',rule:'train',intro:'追っ手を振り切って飛び乗った満員電車。だが、次の駅でも、その次の駅でも、刺客は乗り込んでくる。<br>逃げ場のない車内で、終点まで生き延びろ。',
   tag:'満員電車',ruleTxt:'逃げ場のない車内。停車のたびに客と刺客が入れ替わる。揺れると体が流される。最後は終点まで生き延びる',aim:.98,
-  scenes:[[2,50,'灰ヶ浜 → 汐見町','満員電車。逃げ場はない',{ev:'stop'}],[2,54,'汐見町 → 港北','停車のたびに客が入れ替わる',{ev:'stop'}],[3,56,'港北 → 灰ヶ浜中央','快速運転。揺れに気をつけろ',{ev:'stop'}],[0,56,'終点まで','終点まであと40秒。生き延びろ',{ev:'stop',surv:40}]]},
+  scenes:[[2,50,'灰ヶ浜 → 汐見町','満員電車。逃げ場はない',{ev:'stop'}],[2,54,'汐見町 → 港北','停車のたびに客が入れ替わる',{ev:'stop'}],[3,56,'港北 → 臨港公園','快速運転。揺れに気をつけろ',{ev:'stop'}],[0,56,'臨港公園 → 灰ヶ浜中央','終点まであと40秒。生き延びろ',{ev:'stop',surv:40}]]},
  {name:'灰ヶ浜銀座商店街',time:'昼 12:10　雨',rule:'rain',intro:'外回りの途中、昼どきの商店街に雨が降り出した。<br>傘の群れの下では、誰の顔も見えない──殺し屋の顔も。',
   tag:'雨と傘',ruleTxt:'みんな傘で顔が見えない。傘は弾をさえぎる。撃つ直前、殺し屋は傘を閉じる',
   boss:{name:'煙幕の蛇目',look:'bs2',hp:10,type:'smoke',tip:'攻撃されると煙幕を張って消える',melee:'煙遁・背後斬り'},aim:.97,
@@ -1873,15 +1885,62 @@ RULES.rush={scene(i,W){if(W.ev==='surge'){this.n=34;this.t=1.2;chime();G.crowd=W
  upd(dt){if(this.n>0&&(this.t-=dt)<=0){this.t=.07;this.n--;const a=spawnPed(false,ENTR[0]);a.st='go'}}};
 
 /* ---------- ST2 通勤電車: stops swap passengers, lurches shove everyone, last scene = survive to the terminus ---------- */
-RULES.train={v:1,stopT:0,lurchT:9,warn:false,lx:0,ld:1,
- init(){hint('r_train')},
- scene(i,W){this.stopT=5;chime();
-  for(const a of PEOPLE)if(Math.random()<.42&&!a.hold){a.st='go';let b=ENTR[0],bd=1e9;for(const e of ENTR){const d=Math.hypot(a.pos.x-e[0],a.pos.z-e[1]);if(d<bd){bd=d;b=e}}a.goal=b;a.exit=b}
+// v3.02 train sounds (synthesised; no announcements)
+const TSND={rum:null,rg:null,dist:0,
+ lp(dur,ft,f,q,v,t){const a=AC;if(!a)return null;t=t||a.currentTime;const s=a.createBufferSource();s.buffer=noiseBuf();s.loop=true;const fl=a.createBiquadFilter();fl.type=ft;fl.frequency.value=f;fl.Q.value=q||1;const g=a.createGain();g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.05);g.gain.setValueAtTime(v,t+dur*.45);g.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(fl).connect(g).connect(OUT());s.start(t);s.stop(t+dur+.05);return fl},
+ // がたん・ごとん: two axles of one bogie, then the next bogie
+ joint(v){const a=AC;if(!a)return;const t=a.currentTime,k=1/Math.max(.35,v),L=Math.min(1,v*1.2);
+  const hit=(tt,f,vol)=>{noteAt(f,tt,.13,'sine',.16*vol*L);noiseAt(tt,.07,'bandpass',f*9,1.4,.11*vol*L)};
+  hit(t,92,1);hit(t+.085*k,78,.9);hit(t+.34*k,86,.85);hit(t+.425*k,72,.8)},
+ rumble(v,on){const a=AC;if(!a)return;if(!this.rum){const s=a.createBufferSource();s.buffer=noiseBuf();s.loop=true;const fl=a.createBiquadFilter();fl.type='lowpass';fl.frequency.value=170;const g=a.createGain();g.gain.value=0;s.connect(fl).connect(g).connect(OUT());s.start();this.rum=s;this.rg=g;this.rf=fl}
+  this.rg.gain.setTargetAtTime(on?.06+.1*v:0,a.currentTime,.15);this.rf.frequency.setTargetAtTime(120+120*v,a.currentTime,.2)},
+ brake(){const a=AC;if(!a)return;const t=a.currentTime;const o=a.createOscillator(),g=a.createGain(),lf=a.createOscillator(),lg=a.createGain();o.type='sine';o.frequency.setValueAtTime(2950,t);o.frequency.linearRampToValueAtTime(2600,t+2.2);lf.frequency.value=7;lg.gain.value=40;lf.connect(lg).connect(o.frequency);
+  g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.022,t+.5);g.gain.setValueAtTime(.022,t+1.4);g.gain.exponentialRampToValueAtTime(.0001,t+2.3);o.connect(g).connect(OUT());o.start(t);lf.start(t);o.stop(t+2.4);lf.stop(t+2.4);
+  this.lp(1.2,'highpass',3200,.7,.09,t+2.3)},                   // air brake release: ぷしゅー
+ door(open){const a=AC;if(!a)return;const t=a.currentTime;this.lp(.75,'bandpass',4200,.6,.13,t);noteAt(open?150:120,t+(open?.55:.6),.16,'sine',.18);noiseAt(t+(open?.55:.6),.06,'lowpass',600,1,.12)},
+ depart(){const a=AC;if(!a)return;const t=a.currentTime;   // inverter motor rising (ういーん)
+  for(const [m,v] of [[1,.018],[2,.008],[3.02,.005]]){const o=a.createOscillator(),g=a.createGain();o.type='triangle';o.frequency.setValueAtTime(170*m,t);o.frequency.exponentialRampToValueAtTime(820*m,t+5);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.6);g.gain.setValueAtTime(v,t+3.6);g.gain.exponentialRampToValueAtTime(.0001,t+5.2);o.connect(g).connect(OUT());o.start(t);o.stop(t+5.3)}}};
+// v3.03 車内アナウンス (trial with speechSynthesis). Station names are passed in kana so the voice reads them right
+const ANN={ok:typeof speechSynthesis!=='undefined'&&typeof SpeechSynthesisUtterance!=='undefined',voice:null,q:0,
+ pickVoice(){if(!this.ok||this.voice)return;const vs=speechSynthesis.getVoices().filter(v=>/^ja/i.test(v.lang));this.voice=vs.find(v=>/Kyoko|Otoya|Ichiro|Nanami|Keita|Google/i.test(v.name))||vs[0]||null},
+ unlock(){if(!this.ok)return;try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}},   // iOS: the first utterance must come from a tap
+ chime(){const a=AC;if(!a)return;const t=a.currentTime;noteAt(1319,t,1.1,'sine',.06);noteAt(1047,t+.42,1.4,'sine',.06)},   // ポーン・ポーン
+ say(txt,delay){if(!this.ok||MUTE||G.mode!=='play')return;const id=++this.q;this.chime();
+  setTimeout(()=>{if(id!==this.q||MUTE||G.mode!=='play')return;try{this.pickVoice();speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang='ja-JP';if(this.voice)u.voice=this.voice;u.rate=1.02;u.pitch=.92;u.volume=.85;speechSynthesis.speak(u)}catch(e){}},delay||1000)},
+ stop(){this.q++;if(this.ok)try{speechSynthesis.cancel()}catch(e){}}};
+const TSTA=[['灰ヶ浜','はいがはま'],['汐見町','しおみちょう'],['港北','こうほく'],['臨港公園','りんこうこうえん'],['灰ヶ浜中央','はいがはまちゅうおう']];
+RULES.train={v:1,stopT:0,lurchT:9,warn:false,lx:0,ld:1,ph:0,shT:2,
+ init(){hint('r_train');this.v=1;this.ph=0;
+  // everybody already aboard stands where they are (a packed train does not wander)
+  for(const a of PEOPLE){a.st='idle';a.wt=1e9;a.fin=1;a.spr.material.opacity=1}
+  ANN.unlock();this.annT=0;this.annE=0},
+ scene(i,W){this.stopT=5;this.ph=1;this.si=i;this.annT=0;this.annE=0;if(i>0){TSND.brake();const s=TSTA[i][1];ANN.say(s+'、'+s+'です。お出口は、左側です。',900)}
+  for(const a of PEOPLE)if(Math.random()<.42&&!a.hold){a.goOut=1;a.st='go';let b=ENTR[0],bd=1e9;for(const e of ENTR){const d=Math.hypot(a.pos.x-e[0],a.pos.z-e[1]);if(d<bd){bd=d;b=e}}a.goal=b;a.exit=b}
   this.board=16;this.bt=.6;if(W.surv)hint('r_surv')},
  upd(dt){const M=MAPDEF;
   if(this.stopT>0)this.stopT-=dt;const tv=this.stopT>0?0:1;this.v+=(tv-this.v)*Math.min(1,dt*.8);
+  // sound cues: doors open / close, departure
+  const live=G.mode==='play';
+  if(live){if(this.ph===1&&this.stopT<4.6){this.ph=2;TSND.door(true)}else if(this.ph===2&&this.stopT<.6&&this.stopT>0){this.ph=3;TSND.door(false)}else if(this.ph===3&&this.stopT<=0){this.ph=0;TSND.depart();this.annT=4.5}}
+  if(live&&this.annT>0&&(this.annT-=dt)<=0){const n=TSTA[(this.si||0)+1],last=(this.si||0)+1>=TSTA.length-1;ANN.say(last?'この電車は、快速、'+n[1]+'行きです。次は、終点、'+n[1]+'です。':'次は、'+n[1]+'、'+n[1]+'です。',1000)}
+  {const W1=WAVES[G.wave];if(live&&W1.surv&&!G.wclear&&!this.annE&&G.survT>0&&G.survT<16){this.annE=1;ANN.say('まもなく、終点、はいがはまちゅうおうです。お忘れ物の無いよう、ご注意ください。',1000)}}
+  if(!live&&G.mode!=='pause'&&!G.clear)ANN.stop()
+  TSND.rumble(this.v,live&&this.v>.05);
+  if(live&&this.v>.08){TSND.dist+=this.v*dt;if(TSND.dist>1.35){TSND.dist=0;TSND.joint(this.v)}}
+  // passengers: while running, people stand and hold on; only a few shuffle a step. Nobody boards or leaves between stations
+  const run=this.stopT<=0,W0=WAVES[G.wave];G.crowd=run?0:W0.crowd;
+  for(const a of PEOPLE){if(a.hold)continue;
+   if(run&&a.st==='go'&&!(a.fout>0)){if(a.flee){a.st='toSpot';const x=P.pos.x>2?rnd(-18.5,-12):rnd(16,22.5);a.goal=[x,rnd(-2,2)]}else{a.st='idle';a.wt=1e9}}
+   if(a.st==='idle'&&(run||!a.goOut))a.wt=Math.max(a.wt,1)}
+  if(run&&(this.shT-=dt)<=0){this.shT=rnd(1.8,3.2);const c=PEOPLE.filter(a=>a.st==='idle'&&!a.hold&&!a.flee);if(c.length){const a=pick(c),q=V3(a.pos.x+rnd(-1.2,1.2),0,rnd(-2,2));pushOut(q,.3);a.st='toSpot';a.goal=[q.x,q.z]}}
+  // straps swing with the running and the lurches
+  const S=M.straps;if(S){const o=TOBJ;const sw=this.lx>0?this.ld*.5*Math.min(1,this.lx/.15):0;let i=0;
+   for(const [x,z,ph] of S.SX){const ang=Math.sin(G.t*1.6+ph)*.05*this.v-sw*(.7+.3*Math.sin(ph));const sa=Math.sin(ang),ca=Math.cos(ang);
+    o.position.set(x+sa*.15,2.36-ca*.15,z);o.rotation.set(0,0,ang);o.updateMatrix();S.band.setMatrixAt(i,o.matrix);
+    o.position.set(x+sa*.355,2.36-ca*.355,z);o.updateMatrix();S.ring.setMatrixAt(i,o.matrix);i++}
+   S.band.instanceMatrix.needsUpdate=S.ring.instanceMatrix.needsUpdate=true}
   M.scroll[0].offset.x+=this.v*dt*2.2;M.scroll[1].offset.x+=this.v*dt*.05;
-  M.doors.forEach((d,k)=>{const o=this.stopT>.6&&this.stopT<4.6?1.45:0;d.position.x+=(M.doorX[k]+o-d.position.x)*Math.min(1,dt*6)});
+  M.doors.forEach((d,k)=>{d.matrixAutoUpdate=true;const o=this.stopT>.6&&this.stopT<4.6?1.45:0;d.position.x+=(M.doorX[k]+o-d.position.x)*Math.min(1,dt*6)});
   if(this.board>0&&this.stopT<4.2&&(this.bt-=dt)<=0){this.bt=.12;this.board--;spawnPed(false)}
   // lurch
   if(this.stopT<=0&&!G.endT){this.lurchT-=dt;if(this.lurchT<1.1&&!this.warn){this.warn=true;pop('揺れるぞ…','#ffe0a0',P.pos,95)}
@@ -1891,7 +1950,8 @@ RULES.train={v:1,stopT:0,lurchT:9,warn:false,lx:0,ld:1,
   // the last leg: assassins keep boarding until the terminus
   const W=WAVES[G.wave];if(W.surv&&!G.wclear&&G.survT>5){this.st2=(this.st2||0)-dt;if(this.st2<=0&&alive().length<2+(HARD?1:0)){this.st2=3.6;spawnHit(false)}}},
  left(){const W=WAVES[G.wave];return W.surv&&!G.wclear?'終点まで あと '+Math.max(0,Math.ceil(G.survT))+' 秒':null},
- cleared(){const W=WAVES[G.wave];if(W.surv)for(const h of HITS)if(h.state!=='down'){h.state='down';h.downT=.01;h.spr.visible=false}}};
+ cleared(){const W=WAVES[G.wave];if(W.surv){for(const h of HITS)if(h.state!=='down'){h.state='down';h.downT=.01;h.spr.visible=false}this.stopT=99;this.ph=1;TSND.brake();ANN.say('はいがはまちゅうおう、終点です。ご乗車、ありがとうございました。',700)}}};
+const TOBJ=new THREE.Object3D();
 
 /* ---------- ST3 雨の商店街: umbrellas hide faces and block shots; an assassin closes his umbrella to aim ---------- */
 RULES.rain={pw:.55,open:true,
@@ -2077,7 +2137,7 @@ function rend(){SHL.length=0;let n=0;for(const o of scene.children)if(o.material
 // Left alone: textured parts, transparent parts and anything that fades (OCC: buildings that go see-through).
 function mergeStatic(){const occ=new Set();for(const o of OCC)for(const m of o.ms)occ.add(m);scene.updateMatrixWorld(true);
  const G2=new Map();
- scene.traverse(o=>{if(!o.isMesh||o.isInstancedMesh||occ.has(o))return;const m=o.material;
+ scene.traverse(o=>{if(!o.isMesh||o.isInstancedMesh||occ.has(o)||o.userData.keep)return;const m=o.material;
   if(!m||Array.isArray(m)||m.map||m.transparent||m.alphaMap||m.vertexColors||!(m.isMeshLambertMaterial||m.isMeshStandardMaterial||m.isMeshPhongMaterial))return;
   for(let p=o;p;p=p.parent)if(!p.visible)return;const g=o.geometry;if(!g||!g.attributes.position||!g.attributes.normal)return;
   const k=m.type+'|'+m.side+'|'+m.flatShading+'|'+(m.emissive?m.emissive.getHexString()+m.emissiveIntensity:'')+'|'+(m.roughness??'')+'|'+(m.metalness??'')+'|'+o.castShadow+o.receiveShadow;
