@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>サイレント・ラッシュ v2.24</title>
+<title>サイレント・ラッシュ v2.26</title>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:#111;font-family:"BIZ UDPGothic","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;color:#fff;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -25,7 +25,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#111;font-family:"BIZ 
 #hudC{position:fixed;left:50%;top:8px;transform:translateX(-50%);text-align:center;pointer-events:none;background:rgba(14,14,18,.7);border-radius:10px;padding:4px 14px}
 #act{font-size:26px;font-weight:900;text-shadow:0 2px 4px #000;line-height:1.05}
 #left{font-size:13px;color:#ff9a8a;font-weight:bold;letter-spacing:.1em;text-shadow:0 1px 3px #000}
-#hudR{display:none!important}   /* v2.24: removed (life is shown over the hero's head) */
+#hudR{display:none!important}   /* v2.26: removed (life is shown over the hero's head) */
 #hearts{font-size:22px;letter-spacing:2px;line-height:1.1}
 #hearts .off{filter:grayscale(1) brightness(.4)}
 #itemS{display:flex;align-items:center;gap:8px;margin-top:4px;min-height:34px}
@@ -69,6 +69,12 @@ html,body{margin:0;height:100%;overflow:hidden;background:#111;font-family:"BIZ 
 #tDash{right:128px;bottom:22px;width:66px;height:66px;background:rgba(90,140,255,.5);font-size:13px}
 #tThrow{right:30px;bottom:136px;width:70px;height:70px;background:rgba(255,170,30,.7);font-size:14px}
 #tPause{left:12px;top:82px;width:42px;height:42px;background:rgba(20,20,24,.6);font-size:16px;border-width:2px}
+#tAct,#tDash,#tThrow,#tZin,#tZout{display:none!important}   /* v2.26: no on-screen action buttons */
+#tguide{position:fixed;inset:0;display:flex;pointer-events:none;z-index:25}#tguide>div{flex:1;display:flex;align-items:flex-end;padding-bottom:9vh;justify-content:center;text-align:center;color:#fff;font-weight:900;font-size:17px;line-height:1.7;text-shadow:0 2px 4px #000;background:rgba(0,0,0,.28)}#tguide>div+div{border-left:2px dashed rgba(255,255,255,.55)}
+#tguide.hide{display:none}
+.zrow{margin:4px 0 12px;font-weight:bold;color:#ffd84a}.zrow input{width:200px;vertical-align:middle}
+#tZin,#tZout{left:12px;width:42px;height:42px;background:rgba(20,20,24,.6);font-size:22px;border-width:2px}#tZin{top:132px}#tZout{top:182px}
+#zoomT{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%);background:rgba(14,14,18,.75);color:#fff;font-weight:900;font-size:20px;padding:6px 16px;border-radius:10px;pointer-events:none;z-index:30}
 /* overlays */
 .over{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at center,rgba(30,8,8,.55),rgba(6,4,4,.92));overflow:auto}
 .tbox{text-align:center;max-width:660px;padding:20px}
@@ -122,7 +128,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#111;font-family:"BIZ 
  #act{font-size:20px}#left{font-size:11px}#hudC{top:70px}
  #toast{top:auto;bottom:150px;font-size:12px}
  #itemS .nm small{display:none}#itemS{min-height:26px}#itemS .ic{width:26px;height:26px;font-size:16px}#itemS .nm{font-size:11px}
- #hudC{top:66px;padding:2px 10px}#act{font-size:17px}#tPause{top:66px}
+ #hudC{top:66px;padding:2px 10px}#act{font-size:17px}#tPause{top:66px}#tZin{top:114px}#tZout{top:162px}
 }
 #selO .tbox{width:100%}
 @media (max-height:520px){.scard{min-height:0;padding:6px 10px}.slist{gap:6px;margin:8px 0;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}#selO .logo{font-size:24px!important}
@@ -140,28 +146,28 @@ html,body{margin:0;height:100%;overflow:hidden;background:#111;font-family:"BIZ 
 <div id="arws"></div><div id="hpbs"></div><div id="heroHp" class="hpb hero hide"></div>
 <div id="pops"></div>
 <div id="pr" class="hide"><div class="tg"></div><div class="rg"></div><div class="lb"></div></div>
-<div id="banner"></div>
+<div id="banner"></div><div id="tguide" class="hide"><div>左側<br>ドラッグで移動</div><div>右側<br>タップ＝刺す・パリィ<br>長押し＝防御<br>スワイプ＝その方向へダッシュ</div></div><div id="zoomT" class="hide"></div>
 <div id="pad" class="hide"><div id="stick" class="hide"><div id="knob"></div></div>
- <div id="tPause" class="tb">Ⅱ</div><div id="tAct" class="tb">ドス<br><small>刺す・パリィ</small></div><div id="tDash" class="tb">ダッシュ</div><div id="tThrow" class="tb">防御</div></div>
+ <div id="tPause" class="tb">Ⅱ</div><div id="tZin" class="tb">＋</div><div id="tZout" class="tb">－</div><div id="tAct" class="tb">ドス<br><small>刺す・パリィ</small></div><div id="tDash" class="tb">ダッシュ</div><div id="tThrow" class="tb">防御</div></div>
 <div id="flash"></div>
 <div id="rotO" class="hide"><div class="ph">📱</div><div class="rt">横向きにしてください</div><div class="rs">このゲームは横画面で遊びます（いまは一時停止中）</div></div>
 <div id="title" class="over"><div class="tbox">
  <div class="logo">サイレント・ラッシュ</div>
  <div class="sub">ドス一本で、殺し屋を止めろ</div>
- <div class="ver">v2.24 ／ 全5ステージ</div>
+ <div class="ver">v2.26 ／ 全5ステージ</div>
  <div class="desc">組を抜けて営業マンになった元ヤクザの男。灰狼会は彼を消すため、<b>5人の殺し屋</b>とその手下を街に放った。<br>
  殺し屋は人混みにまぎれ、<b>サイレンサー付きの銃</b>で狙ってくる。武器は懐に隠した<b>ドス</b>一本。<br>
  殺し屋は<b>射線に人や物があると撃てない</b>。陰から出て<b>わざと撃たせ、パリィで跳ね返せ</b>。<br>
  <b>空振りや、間にいる人・相手に密着した人はドスで切ってしまう</b>（同じ人を2回、子どもは1回でゲームオーバー）。<b>トランク</b>を構えれば前からの弾を防げる。</div>
- <div class="keys" id="keysPC"><span>移動</span><span>WASD／矢印キー</span><span>ドス（刺す・パリィ）</span><span>Space（J）</span><span>トランクで防御</span><span>F（長押し）</span><span>ダッシュ回避</span><span>Q（K）</span><span>一時停止</span><span>P／Esc　　音：M</span></div>
- <div class="keys hide" id="keysSP"><span>移動</span><span>画面左側をドラッグ</span><span>刺す・パリィ</span><span>「ドス」ボタン</span><span>防御</span><span>「防御」ボタン（長押し）</span><span>ダッシュ回避</span><span>「ダッシュ」ボタン</span></div><div id="rotNote" class="ver hide" style="color:#ffd84a;font-size:13px;margin:-6px 0 10px">📱 スマホ・タブレットは横向きで遊んでください</div><br>
+ <div class="keys" id="keysPC"><span>移動</span><span>WASD／矢印キー</span><span>ドス（刺す・パリィ）</span><span>Space（J）</span><span>トランクで防御</span><span>F（長押し）</span><span>ダッシュ回避</span><span>Q（K）</span><span>一時停止</span><span>P／Esc　　音：M</span><span>ズーム</span><span>マウスホイール</span></div>
+ <div class="keys hide" id="keysSP"><span>移動</span><span>画面左側をドラッグ</span><span>刺す・パリィ</span><span>画面右側をタップ</span><span>防御</span><span>画面右側を長押し</span><span>ダッシュ回避</span><span>画面右側をスワイプ（その方向へ）</span><span>ズーム</span><span>一時停止画面のスライダー</span></div><div id="rotNote" class="ver hide" style="color:#ffd84a;font-size:13px;margin:-6px 0 10px">📱 スマホ・タブレットは横向きで遊んでください</div><br>
  <button class="btn" id="bStart">はじめる</button>
  <div class="ver" id="bestT"></div>
 </div></div>
 <div id="pauseO" class="over hide"><div class="tbox"><div class="logo" style="font-size:40px">PAUSE</div>
  <div class="man"><div class="mh">操作</div>
-  <div class="mk kPC"><span>移動</span><span>WASD／矢印</span><span>ドス（刺す・パリィ）</span><span>Space（J）</span><span>防御（トランク）</span><span>F 長押し</span><span>ダッシュ回避</span><span>Q（K）</span><span>一時停止／音</span><span>P・Esc／M</span></div>
-  <div class="mk kSP hide"><span>移動</span><span>画面左をドラッグ</span><span>刺す・パリィ</span><span>「ドス」</span><span>防御</span><span>「防御」長押し</span><span>ダッシュ回避</span><span>「ダッシュ」</span></div>
+  <div class="mk kPC"><span>移動</span><span>WASD／矢印</span><span>ドス（刺す・パリィ）</span><span>Space（J）</span><span>防御（トランク）</span><span>F 長押し</span><span>ダッシュ回避</span><span>Q（K）</span><span>一時停止／音</span><span>P・Esc／M</span><span>ズーム</span><span>ホイール</span></div>
+  <div class="mk kSP hide"><span>移動</span><span>画面左をドラッグ</span><span>刺す・パリィ</span><span>右側タップ</span><span>防御</span><span>右側長押し</span><span>ダッシュ回避</span><span>右側スワイプ</span><span>ズーム</span><span>下のスライダー</span></div>
   <div class="mh">ルール</div>
   <ul><li>殺し屋は人混みにまぎれて撃ってくる。<b>間に人や物があると撃てない</b></li>
   <li>撃たれる瞬間に<b>ドスでパリィ</b>→弾を跳ね返す。わざと撃たせると大ダメージ</li>
@@ -171,7 +177,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:#111;font-family:"BIZ 
   <li>回復：🩹🧃 ❤+1　<img id="mKit" class="mic" alt="">ハート ❤+2（満タンでは拾わない）</li>
   <li>近くでは撃たずに通行人のふりをする殺し屋もいる</li>
   <li>手下を全員倒すとボス登場。ボスは近づくと<b>刃物</b>（輪が重なる瞬間にパリィ＝刃返し）</li></ul></div>
- <button class="btn" id="bResume">つづける</button>　<button class="btn sub2" id="bQuit">ステージ選択へ</button></div></div>
+ <div class="zrow">ズーム <input type="range" id="zoomR" min="1" max="3" step="0.05"> <span id="zoomV"></span></div>
+  <button class="btn" id="bResume">つづける</button>　<button class="btn sub2" id="bQuit">ステージ選択へ</button></div></div>
 <div id="selO" class="over hide"><div class="tbox" style="max-width:820px"><div class="logo" style="font-size:clamp(24px,6vw,44px)">ステージ選択</div>
  <div id="selList" class="slist"></div><div id="endRow" class="hide" style="margin:2px 0 8px"><button class="btn sub2" id="bEnd">エンディングを見る</button></div><div id="hardRow" class="hide" style="margin:6px 0 12px"><label style="font-size:15px;font-weight:bold;color:#ffd84a"><input type="checkbox" id="hardChk"> 本気モード（狙いが速い・刺客が多い・回復が少ない）</label></div>
  <div class="ver">進行状況は自動で保存されます</div></div></div>
@@ -189,7 +196,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#111;font-family:"BIZ 
 </script>
 <script>
 'use strict';
-const VER='v2.24';
+const VER='v2.26';
 const $=id=>document.getElementById(id);
 const clamp=(v,a,b)=>v<a?a:v>b?b:v, lerp=(a,b,t)=>a+(b-a)*t, rnd=(a,b)=>a+Math.random()*(b-a);
 
@@ -930,7 +937,7 @@ function banner(t,s,small){const b=$('banner');b.innerHTML=t+(s?'<small>'+s+'</s
 function flash(v){const f=$('flash');f.style.transition='none';f.style.opacity=v||.8;requestAnimationFrame(()=>{f.style.transition='opacity .45s';f.style.opacity=0})}
 function shake(v){G.shake=Math.max(G.shake,v)}
 function slowmo(k,t){G.slow=k;G.slowT=t}
-const KN=TOUCH?{act:'「ドス」',dash:'「ダッシュ」',thr:'「防御」',grab:'「掴む」'}:{act:'［Space］',dash:'［Q］',thr:'［F］',grab:'［E］'};
+const KN=TOUCH?{act:'右タップ',dash:'右スワイプ',thr:'右側を',grab:'「掴む」'}:{act:'［Space］',dash:'［Q］',thr:'［F］',grab:'［E］'};
 const HINT={
  aim:'赤い光＝どこかから狙われている！ 縮む輪が白い輪に重なった瞬間に'+KN.act+'でドスパリィ。撃った殺し屋は正体がばれる',
  cover:'射線に人や物があると、殺し屋は撃てずに待つ。陰から出た瞬間に撃ってくる──そこをパリィで返せ！',
@@ -1314,7 +1321,7 @@ function guardOn(){ac();if(G.mode!=='play'||G.paused||G.endT)return;if(!P.guard)
   const th=threat();let fx=null;if(th&&th.a)fx=th.a.pos.x;else{let nb=null,nd=1e9;for(const b of BUL)if(!b.ref){const d=Math.hypot(b.x-P.pos.x,b.z-P.pos.z);if(d<nd){nd=d;nb=b}}if(nb)fx=nb.x}
   if(fx!==null&&Math.abs(fx-P.pos.x)>.05)P.dir=fx>P.pos.x?1:-1;S3.swish();hint('guard')}}
 function guardOff(){P.guard=false}
-function dash(){ac();if(G.mode!=='play'||G.paused||P.stun>0||P.dashCD>0||G.endT)return;const mv=moveVec();P.dd=(mv[0]||mv[1])?mv:[P.dir,0];P.dashT=.24;P.dashCD=.7;S3.dash();hint('dash')}
+function dash(dv){ac();if(G.mode!=='play'||G.paused||P.stun>0||P.dashCD>0||G.endT)return;const mv=dv||moveVec();P.dd=(mv[0]||mv[1])?mv:[P.dir,0];if(dv&&Math.abs(dv[0])>.2)P.dir=dv[0]>0?1:-1;P.dashT=.24;P.dashCD=.7;S3.dash();hint('dash')}
 
 /* ---------- input ---------- */
 const K={};
@@ -1331,16 +1338,41 @@ addEventListener('keydown',e=>{const k=e.key.toLowerCase();
  K[k]=true});
 addEventListener('keyup',e=>{const k=e.key.toLowerCase();K[k]=false;if(k==='f'||k==='l')guardOff()});
 addEventListener('blur',()=>{for(const k in K)K[k]=false;guardOff();if(G.mode==='play')setPause(true)});
-function setPause(v){G.paused=v;$('pauseO').classList.toggle('hide',!v)}
+function setPause(v){G.paused=v;$('pauseO').classList.toggle('hide',!v);if(v){$('zoomR').value=ZOOM;$('zoomV').textContent='×'+ZOOM.toFixed(1)}}
+$('zoomR').addEventListener('input',e=>{setZoom(+e.target.value);$('zoomV').textContent='×'+ZOOM.toFixed(1)});
 $('bResume').onclick=()=>{if(!G.rot)setPause(false)};
 const ST={id:null,ox:0,oy:0,x:0,y:0};
+const PZ={on:false};   // (pinch zoom removed in v2.26: two thumbs are always on the screen)
+addEventListener('wheel',e=>{if(G.mode!=='play')return;setZoom(ZOOM*(e.deltaY<0?1.1:1/1.1),true)},{passive:true});
 $('gl').addEventListener('pointerdown',e=>{ac();if(G.mode!=='play')return;if(e.pointerType==='mouse'){actDown();return}
- if(e.clientX<innerWidth*.62){ST.id=e.pointerId;ST.ox=e.clientX;ST.oy=e.clientY;ST.x=ST.y=0;const s=$('stick');s.style.left=ST.ox+'px';s.style.top=ST.oy+'px';s.classList.remove('hide');$('knob').style.transform=''}else actDown()});
+ if(PZ.on)return;   // second finger of a pinch: neither stick nor stab
+ if(e.clientX<innerWidth*.5){ST.id=e.pointerId;ST.ox=e.clientX;ST.oy=e.clientY;ST.x=ST.y=0;const s=$('stick');s.style.left=ST.ox+'px';s.style.top=ST.oy+'px';s.classList.remove('hide');$('knob').style.transform=''}else rtDown(e)});
+// ---- right thumb (no buttons): tap = stab / parry, hold .2 s = briefcase guard, flick = dash that way ----
+// The parry window opens the moment the finger lands (so waiting for the release costs no time);
+// the ドス only swings (and can whiff into a passer-by) once the tap is confirmed on release.
+const RT={id:null,mode:'',h:0};
+function rtDown(e){RT.id=e.pointerId;RT.x0=e.clientX;RT.y0=e.clientY;RT.t0=performance.now();RT.mode='tap';RT.armed=false;tguideOff();
+ if(G.mode==='play'&&!G.paused&&!G.endT&&P.stun<=0&&!P.guard&&P.pcd<=0&&!(P.parryT>0)){P.parryT=.30;P.parryAge=0;P.parryHit=false;RT.armed=true}
+ clearTimeout(RT.h);const id=e.pointerId;RT.h=setTimeout(()=>{if(RT.id===id&&RT.mode==='tap'){RT.mode='guard';if(RT.armed&&!P.parryHit)P.parryT=0;guardOn()}},200)}
+function rtCancelArm(){if(RT.armed&&!P.parryHit)P.parryT=0;RT.armed=false}
+addEventListener('pointermove',e=>{if(e.pointerId!==RT.id||RT.mode!=='tap')return;const dx=e.clientX-RT.x0,dy=e.clientY-RT.y0,l=Math.hypot(dx,dy);
+ if(l>40&&performance.now()-RT.t0<320){RT.mode='swipe';clearTimeout(RT.h);rtCancelArm();dash([dx/l,dy/l])}});
+function rtUp(e){if(e.pointerId!==RT.id)return;clearTimeout(RT.h);const m=RT.mode;RT.id=null;RT.mode='';
+ if(m==='guard')guardOff();else if(m==='tap'&&e.type==='pointerup')tapAct();else rtCancelArm()}
+addEventListener('pointerup',rtUp);addEventListener('pointercancel',rtUp);
+function tapAct(){const armed=RT.armed;RT.armed=false;ac();if(G.mode!=='play'||G.paused||P.stun>0||G.endT){rtCancelArm();return}
+ if(armed&&P.parryHit)return;   // already parried while the finger was down
+ const th=threat(),imm=th&&!th.blk&&th.t<.3,t=meleeTarget();
+ if(t&&!imm&&P.mcd<=0&&!(P.swT>0)){if(armed)P.parryT=0;melee(t);return}
+ if(armed&&P.parryT>0){P.pcd=.45;P.whiffT=P.parryT;if(!(P.swT>0))startSwing(null,.12);return}
+ if(!armed)actDown()}
 addEventListener('pointermove',e=>{if(e.pointerId!==ST.id)return;let dx=e.clientX-ST.ox,dy=e.clientY-ST.oy;const l=Math.hypot(dx,dy);if(l>50){dx*=50/l;dy*=50/l}ST.x=dx/50;ST.y=dy/50;$('knob').style.transform='translate('+dx+'px,'+dy+'px)'});
 function stickEnd(e){if(e.pointerId===ST.id){ST.id=null;ST.x=ST.y=0;$('stick').classList.add('hide')}}
 addEventListener('pointerup',stickEnd);addEventListener('pointercancel',stickEnd);
 $('tAct').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();actDown()});
 $('tPause').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(G.mode==='play')setPause(!G.paused)});
+$('tZin').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();setZoom(ZOOM+.25,true)});
+$('tZout').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();setZoom(ZOOM-.25,true)});
 $('tDash').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();dash()});
 $('tThrow').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();guardOn()});
 ['pointerup','pointercancel','pointerleave'].forEach(n=>$('tThrow').addEventListener(n,()=>guardOff()));
@@ -1413,12 +1445,16 @@ function update(rdt){
 }
 const CAMLOOK=V3(2,0,-2);cam.position.set(2,15,22);
 // phones (short side < 600 CSS px) get a closer camera: characters ~1.3x bigger on screen
-function CAMZ(){return TOUCH&&Math.min(innerWidth,innerHeight)<600?.77:1}
+// player zoom ×1 (standard, whole plaza) .. ×3, saved; phones start at ×1.3. Pinch / ＋－ buttons / mouse wheel
+let ZOOM=+(localStorage.getItem('sr_zoom')||0)||(TOUCH&&Math.min(innerWidth,innerHeight)<600?1.3:1);
+function setZoom(z,show){ZOOM=clamp(Math.round(z*100)/100,1,3);try{localStorage.setItem('sr_zoom',ZOOM)}catch(e){}
+ if(show){const t=$('zoomT');t.textContent='ズーム ×'+ZOOM.toFixed(1);t.classList.remove('hide');clearTimeout(setZoom.h);setZoom.h=setTimeout(()=>t.classList.add('hide'),900)}}
+function CAMZ(){return 1/ZOOM}
 function updCam(dt){let tp,tl;
  if(G.mode==='title'){const a=G.t*.06;tl=V3(2,0,-1);tp=V3(2+Math.sin(a)*22,14,-1+Math.cos(a)*22)}
  else if(G.mode==='ending'){const a=Math.sin(G.t*.09)*.55,c=P.pos;tl=V3(c.x,1.4,c.z-1);tp=V3(c.x+Math.sin(a)*10,4.6,c.z+Math.cos(a)*10)}
  else{const f=cam.aspect<1?1.5:1;const c=P.pos.clone();const th=threat();if(th&&th.a&&revealed(th.a))c.lerp(th.a.pos,.25);
-  const z=1.05*f*CAMZ();tl=c.clone().add(V3(0,.9,0));tp=c.clone().add(V3(0,13.5*z,12.5*z))}
+  const z=1.05*f*CAMZ();tl=c.clone().add(V3(0,.9+(ZOOM-1)*.28,0));tp=c.clone().add(V3(0,13.5*z,12.5*z))   /* zoomed in: aim higher so the hero and his gauge stay mid-screen */}
  const k=1-Math.exp(-dt*(G.mode==='title'?20:5));cam.position.lerp(tp,k);CAMLOOK.lerp(tl,k);
  if(G.shake>0){G.shake=Math.max(0,G.shake-dt*1.5);cam.position.x+=rnd(-1,1)*G.shake*.5;cam.position.y+=rnd(-1,1)*G.shake*.5}
  cam.lookAt(CAMLOOK)}
@@ -1447,7 +1483,7 @@ function updHUD(){if(G.mode==='title')return;
   d.className='hpb'+(v.leader?' boss':'');let s='';for(let i=0;i<v.hpMax;i++)s+='<b class="'+(i<v.hp?'':'off')+'"></b>';if(d._s!==s){d.innerHTML=s;d._s=s}}
  for(;hb<HPB.length;hb++)HPB[hb].className='hpb hide';
  // hero's own gauge over his head
- const hh=$('heroHp');if(G.mode==='play'&&P.hp>0){const [sx,sy]=scr(P.pos.clone().add(V3(0,2.45,0)));hh.style.left=sx+'px';hh.style.top=sy+'px';let s='';for(let i=0;i<P.maxHp;i++)s+='<b class="'+(i<P.hp?'':'off')+'"></b>';if(hh._s!==s){hh.innerHTML=s;hh._s=s}hh.classList.remove('hide')}else hh.classList.add('hide');
+ const hh=$('heroHp');if(G.mode==='play'&&P.hp>0){const [sx,sy]=scr(P.pos.clone().add(V3(0,2.45-(ZOOM-1)*.12,0)));hh.style.left=sx+'px';hh.style.top=sy+'px';let s='';for(let i=0;i<P.maxHp;i++)s+='<b class="'+(i<P.hp?'':'off')+'"></b>';if(hh._s!==s){hh.innerHTML=s;hh._s=s}hh.classList.remove('hide')}else hh.classList.add('hide');
  // off-screen arrows for revealed assassins
  let k=0;if(G.mode==='play')for(const v of HITS){if(k>=ARW.length)break;if(!revealed(v))continue;const p=v.pos.clone().add(V3(0,1,0)).project(cam);const sx=(p.x+1)/2*innerWidth,sy=(1-p.y)/2*innerHeight;
   if(p.z<1&&sx>30&&sx<innerWidth-30&&sy>70&&sy<innerHeight-30)continue;
@@ -1523,7 +1559,8 @@ function showResult(){if(G.mode==='result')return;
 /* ---------- start ---------- */
 if(TOUCH){$('keysPC').classList.add('hide');$('keysSP').classList.remove('hide');$('rotNote').classList.remove('hide');document.querySelectorAll('.kPC').forEach(e=>e.classList.add('hide'));document.querySelectorAll('.kSP').forEach(e=>e.classList.remove('hide'))}
 for(let i=0;i<G.crowd;i++)spawnPed(true);
-function beginPlay(){ac();['title','selO','introO'].forEach(i=>$(i).classList.add('hide'));['hudL','hudC','hudR'].forEach(i=>$(i).classList.remove('hide'));if(TOUCH)$('pad').classList.remove('hide');
+function tguideOff(){const g=$('tguide');if(!g.classList.contains('hide')){g.classList.add('hide');try{localStorage.setItem('sr_tg','1')}catch(e){}}}
+function beginPlay(){ac();if(TOUCH&&!localStorage.getItem('sr_tg')){$('tguide').classList.remove('hide');setTimeout(tguideOff,6000)}['title','selO','introO'].forEach(i=>$(i).classList.add('hide'));['hudL','hudC','hudR'].forEach(i=>$(i).classList.remove('hide'));if(TOUCH)$('pad').classList.remove('hide');
  G.mode='play';G.cont=(GO&&GO.cont)||0;G.score=(GO&&GO.score)||0;P.pos.set(MAPDEF.start[0],0,MAPDEF.start[1]);for(const a of PEOPLE)if(Math.hypot(a.pos.x-P.pos.x,a.pos.z-P.pos.z)<1.2){a.pos.x+=1.5}
  startWave((GO&&GO.act)||0);spawnItem(true)}
 function openSelect(){const SV=loadSave();let h='';
