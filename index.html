@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>サイレント・ラッシュ v3.30</title>
+<title>サイレント・ラッシュ v3.31</title>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:#111;font-family:"BIZ UDPGothic","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;color:#fff;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -170,7 +170,7 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <div id="title" class="over"><div class="tbox">
  <div class="logo">サイレント・ラッシュ</div>
  <div class="sub">ドス一本で、殺し屋を止めろ</div>
- <div class="ver">v3.30 ／ 全10ステージ</div>
+ <div class="ver">v3.31 ／ 全10ステージ</div>
  <div class="desc">組を抜けて営業マンになった元ヤクザの男。灰狼会は彼を消すため、<b>殺し屋たち</b>とその手下を街に放った。<br>
  殺し屋は人混みにまぎれ、<b>サイレンサー付きの銃</b>で狙ってくる。武器は懐に隠した<b>ドス</b>一本。<br>
  殺し屋は<b>射線に人や物があると撃てない</b>。陰から出て<b>わざと撃たせ、パリィで跳ね返せ</b>。<br>
@@ -214,7 +214,7 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 </script>
 <script>
 'use strict';
-const VER='v3.30';
+const VER='v3.31';
 const $=id=>document.getElementById(id);
 const clamp=(v,a,b)=>v<a?a:v>b?b:v, lerp=(a,b,t)=>a+(b-a)*t, rnd=(a,b)=>a+Math.random()*(b-a);
 
@@ -1357,7 +1357,7 @@ const STAGES=[null,
   scenes:[[2,58,'岸壁','水揚げの終わった岸壁。ターレに気をつけろ'],[3,68,'セリ','鐘が鳴った。客がセリ場に集まる',{ev:'bell'}],[2,64,'第4倉庫前','手下を倒すと出刃の源が来る',{lead:1}]]},
  {name:'灰ヶ浜スクランブル交差点',time:'夕方 18:30',rule:'cross',intro:'帳簿を手にしたとたん、昔なじみの刑事から電話が入る。「署には来るな。会の犬が中にいる」<br>帰宅ラッシュの交差点。信号が変わるたび人の波が動き──どこか高いところから、誰かがこちらを見ている。',
   tag:'信号と狙撃',ruleTxt:'青信号で人が一斉に渡り、赤信号では人は歩道で待ち、車道を車が走る（車は動く遮蔽物）',
-  boss:{name:'屋上の鷹',look:'snp',hp:3,type:'sniper',tip:'ビルの屋上から狙撃する。刺せない──跳ね返して撃ち落とせ',melee:'なし',appear:'ビルの屋上に狙撃手！'},aim:.93,
+  boss:{name:'屋上の鷹',look:'snp',hp:3,type:'sniper',tip:'ビルの屋上から狙撃する（右上のワイプに映る）。刺せない──跳ね返して撃ち落とせ',melee:'なし',appear:'ビルの屋上に狙撃手！'},aim:.93,
   scenes:[[2,72,'青信号','人の波が交差点を渡る'],[2,68,'赤信号','車が走る。車は動く遮蔽物だ'],[3,78,'帰宅ラッシュ','刺客は3人'],[1,74,'屋上の狙撃手','手下を倒すと狙撃が始まる',{lead:1}]]},
  {name:'駅ビル ハイマール',time:'夜 19:50',rule:'dark',intro:'警察が頼れないなら、新聞だ。灰ヶ浜日報の記者・真柴と、駅ビルのカフェで落ち合う約束をした。<br>閉店間際の館内に「蛍の光」が流れはじめた、そのとき──照明がすべて落ちた。',
   tag:'停電',ruleTxt:'館内が停電。見えるのは自分のまわりだけ。非常灯がつくと少しだけ見える。赤い光（狙い）と輪は見える',
@@ -1440,7 +1440,7 @@ const HINT={
  r_bell:'セリの鐘：客がセリ場に集まる。ほかの場所は人が減って丸見えになる',
  r_goal:'片づいた。点滅する緑の矢印の方へ進め！ 扉の上の案内表示に着けば次へ',
  r_cross:'スクランブル交差点：青信号で人が一斉に渡る。赤信号では人は歩道で待ち、車道を車が走る。車は動く遮蔽物になる',
- r_sniper:'屋上の狙撃手は刺せない。撃たせてパリィで跳ね返し、撃ち落とせ',
+ r_sniper:'屋上の狙撃手は刺せない。撃たせてパリィで跳ね返し、撃ち落とせ（右上のワイプに屋上が映る。枠が赤く点滅＝狙われている）',
  r_dark:'停電：見えるのは自分のまわりだけ。赤い光（狙い）と輪は見える',
  r_emerg:'非常灯：館内がうっすら見えるようになった',
  r_dance:'盆踊りの輪：踊り手は動く遮蔽物。刺すときは踊り手を巻き込むな',
@@ -1790,7 +1790,7 @@ function updHits(dt){
   if(a.state==='aim'){const TP=(a.tgt&&a.tgt.hp>0?a.tgt:P).pos,sx=a.pos.x+a.dir*.3,sz=a.pos.z,dx=TP.x-sx,dz=TP.z-sz,L=Math.hypot(dx,dz);const rdy=a.blk&&a.aimT<=0;a.laser.visible=a.blk?(G.t*(rdy?20:12)|0)%2===0:true;const LL=Math.min(L,LASER_LEN),ox=TP.x-dx/L*LL/2,oz=TP.z-dz/L*LL/2;a.laser.scale.set(LL,1,1);a.laser.position.set(ox,GUNY,oz);a.laser.rotation.y=-Math.atan2(dz,dx);a.laser.material.color.set(rdy?0xffa030:a.blk?0x999999:0xff2a1a);a.laser.material.opacity=rdy?.95:a.blk?.6:.75+.25*(1-clamp(a.aimT,0,1))}
   else if((a.state==='knife'&&a.btype==='deba'||a.state==='iaiW')&&a.chD){const LL=3.4;a.laser.visible=(G.t*16|0)%2===0;a.laser.scale.set(LL,.4,6);a.laser.position.set(a.pos.x+a.chD[0]*LL/2,.06,a.pos.z+a.chD[1]*LL/2);a.laser.rotation.y=-Math.atan2(a.chD[1],a.chD[0]);a.laser.material.color.set(0xff2a1a);a.laser.material.opacity=.9}
   else a.laser.visible=false;
-  if(a.gunT>0&&a.state!=='down'){a.gunT-=dt;{const r=a.state==='knife'&&a.btype==='burst'&&a.kT<a.kMax*.45;a.gun.material.color.setRGB(1,r?.35:1,r?.35:1);if(r)a.gun.scale.set(.7,.53,1);else a.gun.scale.set(.62,.47,1)}a.gun.material.map=a.dir>0?gunTexR:gunTexL;a.gun.center.set(a.dir>0?.25:.75,.38);const h=handW(a,false,HW);a.gun.position.set(h.x,h.y,h.z);a.gun.visible=true}else a.gun.visible=false
+  if(a.gunT>0&&a.state!=='down'){a.gunT-=dt;{const r=a.state==='knife'&&a.btype==='burst'&&a.kT<a.kMax*.45;a.gun.material.color.setRGB(1,r?.35:1,r?.35:1);if(r)a.gun.scale.set(.7,.53,1);else a.gun.scale.set(.62,.47,1)}a.gun.material.map=a.dir>0?gunTexR:gunTexL;a.gun.center.set(a.dir>0?.25:.75,.38);const h=handW(a,false,HW);if(a.btype==='sniper')a.gun.position.set(2+h.x-a.pos.x,11.2+h.y-a.pos.y,-15.15);else a.gun.position.set(h.x,h.y,h.z);a.gun.visible=true}else a.gun.visible=false
   // the blade: raised and glinting during the wind-up, swung forward on the strike
   if(a.kn){if(a.kSw>0)a.kSw-=dt;const kw=a.state==='knife'&&a.btype!=='burst'&&a.btype!=='deba';
    if((kw||a.kSw>0)&&a.state!=='down'&&a.btype!=='burst'&&a.btype!=='deba'){const dr=a.dir,k=kw?1-a.kT/a.kMax:1,e=kw?0:1-a.kSw/.18;a.kn.material.rotation=kw?dr*(.9+k*.4):dr*(1.3-e*3);
@@ -2074,7 +2074,7 @@ function updHUD(){if(G.mode==='title')return;
  if(G.mode==='play'&&!G.endT){a=meleeTarget();if(a&&civBetween(a))txt='間に人がいる！'}   // v3.16: no 「刺す」 prompt any more; only warn when a passer-by is in the way
  if(a&&txt){const cw=1;const [sx,sy]=scr(a.pos.clone().add(V3(0,3.05,0)));pe.style.left=sx+'px';pe.style.top=sy+'px';pe.textContent=txt;pe.classList.toggle('warn',!!cw);pe.classList.remove('weak');pe.classList.remove('hide')}else pe.classList.add('hide');
  // health gauges over revealed assassins (hidden ones keep their cover)
- let hb=0;if(G.mode==='play')for(const v of HITS){if(!(v.hpShow>0)||v.state==='down'||hb>=HPB.length)continue;/* only for ~3 s after taking damage */const [sx,sy,zz]=scr(v.pos.clone().add(V3(0,2.62,0)));const d=HPB[hb++];d.style.left=sx+'px';d.style.top=sy+'px';
+ let hb=0;if(G.mode==='play')for(const v of HITS){if(!(v.hpShow>0)||v.state==='down'||v.btype==='sniper'||hb>=HPB.length)continue;/* only for ~3 s after taking damage */const [sx,sy,zz]=scr(v.pos.clone().add(V3(0,2.62,0)));const d=HPB[hb++];d.style.left=sx+'px';d.style.top=sy+'px';
   d.className='hpb'+(v.leader?' boss':'');let s='';for(let i=0;i<v.hpMax;i++)s+='<b class="'+(i<v.hp?'':'off')+'"></b>';if(d._s!==s){d.innerHTML=s;d._s=s}}
  for(;hb<HPB.length;hb++)HPB[hb].className='hpb hide';
  // hero's own gauge over his head
@@ -2422,16 +2422,28 @@ RULES.cross={green:true,t:20,
  // ---- the sniper (boss): sits on the roof, cannot be stabbed; only his own bullet, parried back, reaches him ----
  spawned(a){if(a.btype!=='sniper')return;a.pos.set(2,0,-14.94);a.state='snipe';a.snT=2.5;a.snA=0;a.rev=999;a.sh.visible=false;hint('r_sniper');
   const g=new THREE.BufferGeometry().setFromPoints([V3(0,0,0),V3(1,0,0)]);this.line=new THREE.Line(g,new THREE.LineBasicMaterial({color:0xff2a1a,transparent:true,opacity:.8}));this.line.frustumCulled=false;scene.add(this.line);this.sn=a},
- snUpd(dt){const a=this.sn;if(!a)return;const top=V3(2,10.3,-15.2);
+ snUpd(dt){const a=this.sn;if(!a)return;const top=V3(2,12.1,-15.2);   // muzzle: the roof is 11 m, he stands on it (sprite feet 11.2)
   if(a.state==='down'){a.spr.visible=false;this.line.visible=false;return}
-  a.spr.position.set(top.x,top.y+.9,top.z);a.spr.material.rotation=0;a.sh.visible=false;a.dir=P.pos.x>=2?1:-1;if(a.state!=='snipe'){a.state='snipe';a.snT=Math.max(a.snT||0,1.6)}
+  a.spr.position.set(top.x,11.2,top.z);a.spr.material.rotation=0;a.sh.visible=false;a.dir=P.pos.x>=2?1:-1;if(a.state!=='snipe'){a.state='snipe';a.snT=Math.max(a.snT||0,1.6)}
   if(a.snT>0){a.snT-=dt;this.line.visible=false;return}
   const b=blocker(a.pos.x,a.pos.z,P.pos.x,P.pos.z,a);a.blk=!!b;if(!b)a.snA+=dt;else a.snA=Math.max(0,a.snA-dt*.5);
   const pts=this.line.geometry.attributes.position;pts.setXYZ(0,top.x,top.y,top.z);pts.setXYZ(1,P.pos.x,1.1,P.pos.z);pts.needsUpdate=true;this.line.visible=b?(G.t*10|0)%2===0:true;this.line.material.color.setHex(b?0x999999:0xff2a1a);
   if(a.snA>=1.5*(HARD?.8:1)&&!G.endT&&G.mode==='play'){a.snA=0;a.snT=rnd(1.4,2.2);fire(a,false);spark(top.x,top.y,top.z,10,0xffe0a0,3);const nb=BUL[BUL.length-1];if(nb&&nb.from===a){nb.hy=top.y;nb.hL=Math.max(1,dist(a,P));bulTilt(nb,0);nb.m.position.y=top.y}}},
  // v3.30: the bounced shot climbs back to the roof -- the hit, numbers and sparks happen up there, not at the 1F wall
- refHit(h,b){if(h.btype!=='sniper')return false;const T=V3(2,10.3+.9,-15.2);spark(T.x,T.y,T.z,24,0x9feaff,6);S3.hit();comboUp();gain(150);shake(.25);snPop('屋上に命中！ -'+b.pow,'#80e6ff',0);dmg(h,b.pow,'parry',2.2,'跳弾!');return true},
+ refHit(h,b){if(h.btype!=='sniper')return false;const T=V3(2,12.1,-15.2);spark(T.x,T.y,T.z,24,0x9feaff,6);S3.hit();comboUp();gain(150);shake(.25);snPop('屋上に命中！ -'+b.pow,'#80e6ff',0);dmg(h,b.pow,'parry',2.2,'跳弾!');return true},
  threat(){const a=this.sn;if(!a||a.state!=='snipe'||a.snT>0||a.blk)return null;return {t:Math.max(0,1.5-a.snA)+dist(a,P)/21,blk:false,a}},
+ // v3.31: top-right wipe showing the roof (the roof itself is above the screen). Frame: red while he is aiming with a clear line, white flash when hit, grey otherwise
+ pip(){const a=this.sn;let L=this.pl;const on=a&&(a.state!=='down'||a.downT>3.2)&&G.mode==='play'&&!G.endT;
+  if(!on){if(L)L.style.display='none';return}
+  if(!this.pc){this.pc=new THREE.PerspectiveCamera(30,4/3,.5,90);L=this.pl=document.createElement('div');L.style.cssText='position:fixed;z-index:5;pointer-events:none;font-size:12px;font-weight:bold;color:#fff;background:rgba(0,0,0,.55);padding:1px 6px;border-radius:3px;white-space:nowrap';L.textContent='屋上の狙撃手';document.body.appendChild(L)}
+  const v=R.getSize(new THREE.Vector2()),W=v.x,H=v.y,pw=Math.round(Math.min(300,Math.max(150,W*.24))),ph=Math.round(pw*.66),bd=3,x=W-pw-12,y=H-ph-12;
+  const pc=this.pc;pc.aspect=pw/ph;pc.updateProjectionMatrix();pc.position.set(4.2,13.1,-10.2);pc.lookAt(2,12.0,-15.2);
+  const aim=this.line&&this.line.visible&&!a.blk&&a.snT<=0,hit=a.hitF>0,col=hit?0xffffff:aim?((G.t*6|0)%2?0xff2a1a:0x801010):0x9a9aa0;
+  const cc=R.getClearColor(new THREE.Color()),ca=R.getClearAlpha();
+  R.setScissorTest(true);R.setViewport(x-bd,y-bd,pw+bd*2,ph+bd*2);R.setScissor(x-bd,y-bd,pw+bd*2,ph+bd*2);R.setClearColor(col,1);R.clear(true,true,false);
+  R.setViewport(x,y,pw,ph);R.setScissor(x,y,pw,ph);R.render(scene,pc);
+  R.setScissorTest(false);R.setViewport(0,0,W,H);R.setClearColor(cc,ca);
+  L.style.display='';L.style.left=(x+4)+'px';L.style.top=(12+ph-22)+'px'},
  left(){return (this.green?'信号：青 ':'信号：赤 ')+Math.max(0,Math.ceil(this.t))}};
 
 /* ---------- ST6 駅ビル (v3.11): blackout inside a shopping mall. Only the hero's surroundings are visible (no spotlight on shooters) ---------- */
@@ -2705,7 +2717,7 @@ let last=0,LOOP_ERR=0;
 const SHI=new THREE.InstancedMesh(new THREE.PlaneGeometry(1.15,.7),shadowMat,320);SHI.frustumCulled=false;SHI.count=0;scene.add(SHI);
 const SHL=[];
 function rend(){SHL.length=0;let n=0;for(const o of scene.children)if(o.material===shadowMat&&o!==SHI&&o.visible&&n<320){o.updateMatrix();SHI.setMatrixAt(n++,o.matrix);o.visible=false;SHL.push(o)}
- SHI.count=n;SHI.instanceMatrix.needsUpdate=true;R.render(scene,cam);for(const o of SHL)o.visible=true}
+ SHI.count=n;SHI.instanceMatrix.needsUpdate=true;R.render(scene,cam);if(RULE.pip)RULE.pip();for(const o of SHL)o.visible=true}
 // v2.28: the stage scenery is hundreds of small plain-colour boxes/cylinders that never move.
 // Merge them (per material kind) into a few big meshes with per-vertex colours: hundreds of draw calls -> a handful.
 // Left alone: textured parts, transparent parts and anything that fades (OCC: buildings that go see-through).
