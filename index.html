@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>サイレント・ラッシュ v3.57</title>
+<title>サイレント・ラッシュ v3.59</title>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:#111;font-family:"BIZ UDPGothic","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;color:#fff;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -186,8 +186,8 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <div id="title" class="over"><div class="tbox">
  <div class="logo">サイレント・ラッシュ</div>
  <div class="sub">ドス一本で、殺し屋を止めろ</div>
- <div class="ver">v3.57 ／ 全10ステージ</div>
- <div class="desc">組を抜けて営業マンになった元ヤクザの男。灰狼会は彼を消すため、<b>殺し屋たち</b>とその手下を街に放った。<br>
+ <div class="ver">v3.59 ／ 全10ステージ</div>
+ <div class="desc">組を抜けて営業マンになった元ヤクザの男。白狼会は彼を消すため、<b>殺し屋たち</b>とその手下を街に放った。<br>
  殺し屋は人混みにまぎれ、<b>サイレンサー付きの銃</b>で狙ってくる。武器は懐に隠した<b>ドス</b>一本。<br>
  殺し屋は<b>射線に人や物があると撃てない</b>。陰から出て<b>わざと撃たせ、パリィで跳ね返せ</b>。<br>
  <b>空振りや、間にいる人・相手に密着した人はドスで切ってしまう</b>（同じ人を2回、子どもは1回でゲームオーバー）。<b>トランク</b>を構えれば、足元に出る黄色い盾の向きからの弾と刃を防げる（構え中に移動キーで上下左右・斜めの8方向に向きを変える）。</div>
@@ -236,7 +236,7 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 </script>
 <script>
 'use strict';
-const VER='v3.57';
+const VER='v3.59';
 const $=id=>document.getElementById(id);
 const clamp=(v,a,b)=>v<a?a:v>b?b:v, lerp=(a,b,t)=>a+(b-a)*t, rnd=(a,b)=>a+Math.random()*(b-a);
 
@@ -802,7 +802,7 @@ function buildHosp(){kLight('hosp');
  [[-12,0],[2,0],[16,0]].forEach(([x,z])=>box(1.6,.06,.5,basic('#f4fbff'),x,2.95,z-6,false));
  return stdMap({entr:[[-17,-8.6],[-13,-8.6],[-9,-8.6],[1.5,-8.6],[6,-8.6],[13,-8.6],[22.6,2.4],[22.6,-2.4],[-18.6,0]],px:[-18,22.4],pz:[-8.3,8.3],start:[-16.5,3.6]})}
 
-/* ---------- the 灰狼会 front office at night: reception -> office floor -> the boss's room ---------- */
+/* ---------- the 白狼会 front office at night: reception -> office floor -> the boss's room ---------- */
 function buildOffice(){kLight('office');
  kFloor('#4a3a30','#45362c',64,[16,10]);
  const wt=ctex(256,64,(x,w,h)=>{x.fillStyle='#d8cbb0';x.fillRect(0,0,w,h);x.fillStyle='#6a4a30';x.fillRect(0,52,w,12)},[8,1]);
@@ -815,7 +815,7 @@ function buildOffice(){kLight('office');
  for(let i=0;i<4;i++){box(1,1.8,.55,lam('#7a7f86'),-3.5+i*1.1,.9,-8.8);}obs(-4.1,.4,-9.1,-8.5);
  kSign('組員心得','#fff','#111',6.5,2,-9.1,1.6,.9);
  // the boss's room: desk, gold screen, crest, sofa set
- kDesk(18,-5.6,3.4,1.5,'#3a2216');box(4.4,2,.12,lam('#c9a040'),18,1.2,-8.95);kSign('灰狼','#111','#c0392b',18,2.6,-9.05,1.6,.7);
+ kDesk(18,-5.6,3.4,1.5,'#3a2216');box(4.4,2,.12,lam('#c9a040'),18,1.2,-8.95);kSign('白狼','#111','#c0392b',18,2.6,-9.05,1.6,.7);
  kSofa(14,1.5,2.6,'#5a1a14');box(1.8,.4,.9,lam('#2a1a14'),14,.2,3.2);obs(13.1,14.9,2.75,3.65);const sb=kSofa(14,5,2.6,'#5a1a14');
  kLantern(11.5,2.3,-8.8,'#e8402a',true);kLantern(21.5,2.3,-8.8,'#e8402a',true);kPlant(22.4,7.8);kPlant(10.2,-8);
  [[-12,0],[2,0],[16,0]].forEach(([x,z])=>{box(1.4,.06,.4,basic('#ffe8c0'),x,2.95,z-6,false);kGlow(x,2.6,-5.6,4,0xffd8a0,.35)});
@@ -826,7 +826,7 @@ function buildOffice(){kLight('office');
  return stdMap({entr:[[-18.6,0],[-18.6,6],[22.6,4],[22.6,-4]],px:[-18,22.4],pz:[-8.3,8.3],start:[-17.5,6.5],zones:[[-18.4,-5.7],[-4.3,8.3],[9.7,22.4]],
   phones:[[-12.6,-3.75],[-.6,-.15]],safe:[21.3,-7.6],backdoor:[22.3,-3.6],stairs:[-18.3,2]})}
 
-/* ---------- the 灰狼会 head house at dawn: gate, gravel garden, pond, veranda ---------- */
+/* ---------- the 白狼会 head house at dawn: gate, gravel garden, pond, veranda ---------- */
 function buildMansion(){kLight('dawn');
  kGround((x,w,h)=>{x.fillStyle='#d8d2c4';x.fillRect(0,0,w,h);for(let k=0;k<2200;k++){const v=Math.random()*30-15;x.fillStyle=`rgb(${205+v},${198+v},${184+v})`;x.fillRect(Math.random()*w,Math.random()*h,2,2)}x.strokeStyle='rgba(120,110,95,.25)';for(let i=0;i<16;i++){x.beginPath();x.moveTo(0,i*16+4);x.lineTo(w,i*16+4);x.stroke()}},[12,8]);
  // main house
@@ -835,7 +835,7 @@ function buildMansion(){kLight('dawn');
  box(38,.45,1.4,lam('#7a5a3a'),2,.22,-15.3);obs(-30,34,-30,-14.6);kGlow(-8,1.8,-15.8,5,0xffd8a0,.35);kGlow(12,1.8,-15.8,5,0xffd8a0,.35);
  // earthen walls with the gate on the west, hedge on the south
  for(const [z0,z1] of [[-15,-2.2],[2.2,15]]){box(.6,2.4,z1-z0,lam('#e6ddc8'),-20.3,1.2,(z0+z1)/2);box(.9,.25,z1-z0,lam('#33333a'),-20.3,2.5,(z0+z1)/2)}obs(-26,-19.95,-30,-2.2);obs(-26,-19.95,2.2,30);
- for(const z of [-2.4,2.4])box(.5,3.2,.5,lam('#4a3a2a'),-20.3,1.6,z);box(1.4,.5,6,lam('#33333a'),-20.3,3.3,0);kSign('灰狼會','#2a1a10','#e8e0c8',-20,2.7,0,.1,.1);
+ for(const z of [-2.4,2.4])box(.5,3.2,.5,lam('#4a3a2a'),-20.3,1.6,z);box(1.4,.5,6,lam('#33333a'),-20.3,3.3,0);kSign('白狼會','#2a1a10','#e8e0c8',-20,2.7,0,.1,.1);
  box(.6,2.4,30,lam('#e6ddc8'),24.3,1.2,0);obs(23.95,30,-30,30);
  for(let x=-19;x<24;x+=1.4)mesh(new THREE.IcosahedronGeometry(.55,0),new THREE.MeshLambertMaterial({color:'#3f6a3a',flatShading:true}),x,.35,14.1);obs(-30,34,13.7,30);
  // pond, stepping stones, rocks, lanterns, pines
@@ -1010,11 +1010,11 @@ const floorSA=mesh(new THREE.PlaneGeometry(6,5.2),lam('#8f8a80'),17,.012,-8,fals
 const panel=new THREE.MeshLambertMaterial({color:'#c9d3d6',transparent:true,opacity:.88});
 function wall(x0,x1,z0,z1){const w=Math.max(.15,x1-x0),d=Math.max(.15,z1-z0);box(w,1.9,d,panel,(x0+x1)/2,.95,(z0+z1)/2);obs(x0-.05,x1+.05,z0-.05,z1+.05)}
 wall(14,20,-10.6,-10.45);wall(14,20,-5.55,-5.4);wall(19.85,20,-10.6,-5.4);wall(14,14.15,-10.6,-8.9);wall(14,14.15,-7.1,-5.4);
-box(2.4,.08,.55,lam('#9a6b43'),17.2,.46,-9.95);box(2.4,.5,.07,lam('#9a6b43'),17.2,.76,-10.24);[16.2,18.2].forEach(x=>box(.08,.42,.5,lam('#444'),x,.21,-9.95));obs(15.95,18.45,-10.45,-9.65);
-const saSign=new THREE.Mesh(new THREE.PlaneGeometry(1.9,.8),new THREE.MeshLambertMaterial({map:signTex('バス待合室','#2f6f8f','#fff',300,128,'bold 50px sans-serif','BUS WAITING ROOM')}));
+box(2.6,.95,.6,lam('#e8e4dc'),17.2,.48,-9.9);box(2.7,.05,.7,lam('#9a6b43'),17.2,.97,-9.9);box(.5,1.5,.3,lam('#c84b3a'),19.3,.75,-10.2);box(.46,.05,.26,lam('#f4f0e6'),19.3,1.1,-10.12);box(.46,.05,.26,lam('#f4f0e6'),19.3,.7,-10.12);obs(15.85,19.6,-10.45,-9.55);
+const saSign=new THREE.Mesh(new THREE.PlaneGeometry(1.9,.8),new THREE.MeshLambertMaterial({map:signTex('観光案内所','#2f6f8f','#fff',300,128,'bold 50px sans-serif','TOURIST INFORMATION')}));
 saSign.position.set(17,2.45,-5.3);scene.add(saSign);[16.2,17.8].forEach(x=>mesh(new THREE.CylinderGeometry(.035,.035,.6,6),lam('#39444b'),x,2.1,-5.45));
 // bus-stop signs (were 路上喫煙禁止 signs in the old game)
-function noSmokeTex(){return ctex(256,256,(x,w,h)=>{x.fillStyle='#fff';rrp(x,0,0,w,h,16);x.fill();x.fillStyle='#1f5fa8';x.beginPath();x.arc(128,98,72,0,7);x.fill();x.fillStyle='#fff';x.font='bold 54px sans-serif';x.textAlign='center';x.fillText('バス',128,118);x.fillStyle='#1f5fa8';x.font='bold 30px sans-serif';x.fillText('灰ヶ浜駅前',128,204);x.fillStyle='#333';x.font='bold 20px sans-serif';x.fillText('市営バス のりば',128,236)})}
+function noSmokeTex(){return ctex(256,256,(x,w,h)=>{x.fillStyle='#fff';rrp(x,0,0,w,h,16);x.fill();x.fillStyle='#2e6b4a';x.fillRect(0,0,w,44);x.fillStyle='#fff';x.font='bold 24px sans-serif';x.textAlign='center';x.fillText('周辺案内図',128,31);x.fillStyle='#eef1e6';x.fillRect(12,52,232,192);x.fillStyle='#cfd6c4';x.fillRect(12,140,232,22);x.fillRect(118,52,22,192);x.fillStyle='#9fb0c8';x.fillRect(150,170,94,74);x.fillStyle='#c9b48a';[[24,62,80,64],[150,62,82,64],[24,172,80,62]].forEach(r=>x.fillRect(r[0],r[1],r[2],r[3]));x.fillStyle='#d32f2f';x.beginPath();x.arc(128,150,9,0,7);x.fill();x.fillStyle='#333';x.font='bold 15px sans-serif';x.fillText('現在地',128,135);x.fillText('灰ヶ浜駅',64,100);x.fillText('商店街',190,100);x.fillText('港',196,212)})}
 function oldNoSmokeTex(){return ctex(256,256,(x,w,h)=>{x.fillStyle='#fff';rrp(x,0,0,w,h,16);x.fill();x.strokeStyle='#d32f2f';x.lineWidth=14;x.beginPath();x.arc(128,98,64,0,7);x.stroke();x.fillStyle='#222';x.fillRect(74,92,92,14);x.fillStyle='#d98b3a';x.fillRect(74,92,22,14);x.fillStyle='#999';x.fillRect(166,92,8,14);x.strokeStyle='#d32f2f';x.lineWidth=14;x.beginPath();x.moveTo(83,53);x.lineTo(173,143);x.stroke();x.fillStyle='#d32f2f';x.font='bold 30px sans-serif';x.textAlign='center';x.fillText('路上喫煙禁止地区',128,200);x.fillStyle='#333';x.font='bold 20px sans-serif';x.fillText('灰ヶ浜市',128,234)})}
 const nsT=noSmokeTex();
 function nsSign(x,z,ry){mesh(new THREE.CylinderGeometry(.05,.05,2.2,6),lam('#888'),x,1.1,z);const p=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshLambertMaterial({map:nsT}));p.position.set(x,2.2,z+.04);p.rotation.y=ry||0;scene.add(p)}
@@ -1195,7 +1195,7 @@ function route(px,pz,tx,tz){ // smoking area is entered/left only through its we
  return routeOut(px,pz,tx,tz);
 }
 function walkTo(a,tx,tz,sp,dt){const dx=tx-a.pos.x,dz=tz-a.pos.z,d=Math.hypot(dx,dz);if(d<.08){a.moving=false;return true}const s=Math.min(d,sp*dt);a.pos.x+=dx/d*s;a.pos.z+=dz/d*s;a.moving=true;if(Math.abs(dx)>.02)a.dir=dx>0?1:-1;a.mvx=dx/d;a.mvz=dz/d;return false}
-﻿
+
 /* =====================================================================
    v0.3  SILENT RUSH ― 人混みにまぎれた殺し屋を、素手＋拾い物で止める
    ・殺し屋の銃はサイレンサー付き：気づくのは近くにいた通行人だけ
@@ -1457,7 +1457,7 @@ let fitQ=0;function fitLater(){if(!fitQ)fitQ=requestAnimationFrame(()=>{fitQ=0;f
  setInterval(()=>{if(document.querySelector('.over:not(.hide)'))fitOv()},800);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitOv);fitLater()}
 /* ---------- state ---------- */
 const STAGES=[null,
- {name:'灰ヶ浜駅前',time:'朝 7:45',rule:'rush',intro:'足を洗って三年。元・灰狼会の若頭は、いまは営業マンとして毎朝この駅を使う。<br>今朝、知らない番号からメールが一通──「お前の首に値がついた。期限は明日の夜」。改札の人混みのどこかに、もう殺し屋がいる。',
+ {name:'灰ヶ浜駅前',time:'朝 7:45',rule:'rush',intro:'足を洗って三年。元・白狼会の若頭は、いまは営業マンとして毎朝この駅を使う。<br>今朝、知らない番号からメールが一通──「お前の首に値がついた。期限は明日の夜」。改札の人混みのどこかに、もう殺し屋がいる。',
   tag:'基本',ruleTxt:'電車が着くたびに改札から人波が押し寄せる',
   boss:{name:'早撃ちの辰',look:'bs1',hp:8,type:'burst',tip:'3連射の早撃ち',melee:'蹴り離し→抜き撃ち'},aim:1,
   scenes:[[1,66,'通勤ラッシュ','人混みのどこかに、ひとり'],[2,64,'電車到着','改札から人波が押し寄せる。刺客は2人',{ev:'surge'}],[3,76,'乗り換えの波','刺客は3人'],[2,46,'ラッシュの引き際','人が引いて見通しがいい。手下を倒すと早撃ちの辰が来る',{lead:1}]]},
@@ -1493,7 +1493,7 @@ const STAGES=[null,
   scenes:[[3,46,'営業部','エレベーターを降りた。社員にまぎれた刺客を探せ',{goal:[24,6.4],glab:'コールセンター →'}],[4,44,'コールセンター','電話の呼び出し音で銃声が聞こえにくい',{ev:'call',goal:[16,-11.8],glab:'物流管理部 →'}],[4,46,'物流管理部','昼休みのチャイム。社員が一斉にエレベーターへ向かう',{ev:'lunch',goal:[-13.5,-11.8],glab:'社長室 →'}],[2,42,'社長室','手下を倒すと社長・灰原が出てくる',{lead:1}]]},
  {name:'ホテル灰ヶ浜 鳳凰の間',time:'夜 19:00',rule:'party',intro:'金庫の帳簿には、今夜の段取りまで書いてあった。会長・狼谷の喜寿祝賀会で、市長と「灰ヶ浜港再開発」を発表する。<br>帳簿は記者席の真柴に託した。招待客は数百人──その中に、会の殺し屋と、最後の刀がいる。',
   tag:'祝賀会',ruleTxt:'立食の祝賀会。招待客にまぎれた刺客を探せ。「乾杯！」の間はみんな立ち止まる──動いている者が刺客。余興の舞台に上がれば宴は台無し、会長と一騎打ち',
-  boss:{name:'灰狼会 会長 狼谷',look:'chf',type:'chief',tip:'日本刀の達人。3方向に散る弾。跳ね返した弾を斬り払う（当たるのは攻撃の直後）。斬られるとすぐ飛びのく。体力が半分を切ると本気（パリィごと斬り捨てる。攻撃の後の隙に刺せ）',melee:'居合の二段斬り・円月斬り・真空斬り・弧月斬り・抜刀突進（三段斬り）',hp:26,appear:'会長・狼谷が舞台から降りてきた！'},aim:.86,
+  boss:{name:'白狼会 会長 狼谷',look:'chf',type:'chief',tip:'日本刀の達人。3方向に散る弾。跳ね返した弾を斬り払う（当たるのは攻撃の直後）。斬られるとすぐ飛びのく。体力が半分を切ると本気（パリィごと斬り捨てる。攻撃の後の隙に刺せ）',melee:'居合の二段斬り・円月斬り・真空斬り・弧月斬り・抜刀突進（三段斬り）',hp:26,appear:'会長・狼谷が舞台から降りてきた！'},aim:.86,
   scenes:[[2,62,'開宴','招待客にまぎれた刺客を探せ'],[3,64,'乾杯','「乾杯！」の間はみんな立ち止まる。動いている者を探せ',{ev:'toast'}],[3,66,'余興','会長が日本刀の腕前を披露する。刺客を片づけて舞台へ',{ev:'show',goal:[2,-9.6],glab:'舞台へ →'}],[0,0,'一騎打ち','祝いの席は台無しだ。会長・狼谷と一騎打ち',{ev:'duel',lead:1}]]}];
 const STG=STAGES[SID],HARD=!!(GO&&GO.hard);
 // scenes (場面): [assassins, crowd, name, subtitle, options{ev,lead,goal,surv,guards,zone,win}]
