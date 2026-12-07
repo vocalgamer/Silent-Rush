@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>サイレント・ラッシュ v3.45</title>
+<title>サイレント・ラッシュ v3.46</title>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:#111;font-family:"BIZ UDPGothic","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;color:#fff;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -177,7 +177,7 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <div id="title" class="over"><div class="tbox">
  <div class="logo">サイレント・ラッシュ</div>
  <div class="sub">ドス一本で、殺し屋を止めろ</div>
- <div class="ver">v3.45 ／ 全10ステージ</div>
+ <div class="ver">v3.46 ／ 全10ステージ</div>
  <div class="desc">組を抜けて営業マンになった元ヤクザの男。灰狼会は彼を消すため、<b>殺し屋たち</b>とその手下を街に放った。<br>
  殺し屋は人混みにまぎれ、<b>サイレンサー付きの銃</b>で狙ってくる。武器は懐に隠した<b>ドス</b>一本。<br>
  殺し屋は<b>射線に人や物があると撃てない</b>。陰から出て<b>わざと撃たせ、パリィで跳ね返せ</b>。<br>
@@ -226,7 +226,7 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 </script>
 <script>
 'use strict';
-const VER='v3.45';
+const VER='v3.46';
 const $=id=>document.getElementById(id);
 const clamp=(v,a,b)=>v<a?a:v>b?b:v, lerp=(a,b,t)=>a+(b-a)*t, rnd=(a,b)=>a+Math.random()*(b-a);
 
@@ -896,7 +896,8 @@ function buildHall(){kLight('hall');
  // standing tables (立食), buffet counters, a drink bar
  // v3.20 big round tables (r 1.05) loaded with a feast: platters of sushi, roast, prawns, fruit, salad, a centrepiece of flowers
  const TB=[[-13,-6.5],[-6,-7.5],[10,-7.5],[17,-6.5],[-14,0],[-7,.5],[11,.5],[18,0],[-10,7],[2.5,5.5],[14,7]];
- for(const [x,z] of TB){mesh(new THREE.CylinderGeometry(1.05,1.12,.76,24),lam('#f4f2ec'),x,.38,z);mesh(new THREE.CylinderGeometry(1.08,1.08,.03,24),lam('#ffffff'),x,.775,z);
+ const TBM=[],TBMAT=new THREE.MeshLambertMaterial({vertexColors:true});
+ for(const [x,z] of TB){const n0=scene.children.length;mesh(new THREE.CylinderGeometry(1.05,1.12,.76,24),lam('#f4f2ec'),x,.38,z);mesh(new THREE.CylinderGeometry(1.08,1.08,.03,24),lam('#ffffff'),x,.775,z);
   for(let k=0;k<5;k++)mesh(new THREE.IcosahedronGeometry(.13,0),lam(mPick(['#e8402a','#f4efe0','#f0c040','#e8a0c0'])),x+mRnd(-.15,.15),1.02+mRnd(0,.12),z+mRnd(-.12,.12));mesh(new THREE.CylinderGeometry(.08,.1,.18,8),lam('#c9a24a'),x,.88,z);
   for(let k=0;k<6;k++){const an=k/6*Math.PI*2+.3,px=x+Math.cos(an)*.62,pz=z+Math.sin(an)*.62,ty=k%5;mesh(new THREE.CylinderGeometry(.24,.2,.03,16),lam(k%2?'#ffffff':'#c8ccd0'),px,.8,pz,false);
    if(ty===0)for(let q=0;q<6;q++){box(.07,.04,.11,lam('#f4f2ec'),px-.12+(q%3)*.12,.835,pz-.06+Math.floor(q/3)*.13,false);box(.075,.02,.1,lam(q%2?'#e05a40':'#f08a50'),px-.12+(q%3)*.12,.865,pz-.06+Math.floor(q/3)*.13,false)}
@@ -904,12 +905,20 @@ function buildHall(){kLight('hall');
    else if(ty===2)for(let q=0;q<5;q++)mesh(new THREE.TorusGeometry(.04,.02,5,8,Math.PI*1.4),lam('#f07040'),px+mRnd(-.1,.1),.84,pz+mRnd(-.1,.1),false).rotation.x=Math.PI/2;
    else if(ty===3)for(let q=0;q<5;q++)mesh(new THREE.SphereGeometry(.05,8,6),lam(mPick(['#d02030','#f0a020','#80b040','#8030a0'])),px+mRnd(-.1,.1),.86,pz+mRnd(-.1,.1),false);
    else{mesh(new THREE.ConeGeometry(.15,.12,10),lam('#5a9a40'),px,.87,pz,false);mesh(new THREE.SphereGeometry(.04,6,4),lam('#e03030'),px+.05,.93,pz,false)}}
-  for(let k=0;k<5;k++)mesh(new THREE.CylinderGeometry(.035,.025,.17,8),lam(mPick(['#f0d890','#e8e8e0','#a02030'])),x+Math.cos(k*1.3)*.85,.87,z+Math.sin(k*1.3)*.85,false);obs(x-1.1,x+1.1,z-1.1,z+1.1)}
+  for(let k=0;k<5;k++)mesh(new THREE.CylinderGeometry(.035,.025,.17,8),lam(mPick(['#f0d890','#e8e8e0','#a02030'])),x+Math.cos(k*1.3)*.85,.87,z+Math.sin(k*1.3)*.85,false);
+  // v3.46: each table (with its feast) becomes ONE vertex-coloured mesh of its own, so 弧月斬り can cut it in two (RULES.party.tblCut)
+  const ms=scene.children.slice(n0).filter(o=>o.isMesh);scene.updateMatrixWorld(true);let nv=0;const parts=[];
+  for(const o of ms){const g=(o.geometry.index?o.geometry.toNonIndexed():o.geometry.clone());g.applyMatrix4(o.matrixWorld);g.translate(-x,0,-z);parts.push([g,o.material.color]);nv+=g.attributes.position.count;scene.remove(o)}
+  const pos=new Float32Array(nv*3),nor=new Float32Array(nv*3),col=new Float32Array(nv*3);let off=0;
+  for(const [g,c] of parts){pos.set(g.attributes.position.array,off*3);nor.set(g.attributes.normal.array,off*3);for(let i=0;i<g.attributes.position.count;i++){col[(off+i)*3]=c.r;col[(off+i)*3+1]=c.g;col[(off+i)*3+2]=c.b}off+=g.attributes.position.count;g.dispose()}
+  const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pos,3));geo.setAttribute('normal',new THREE.BufferAttribute(nor,3));geo.setAttribute('color',new THREE.BufferAttribute(col,3));geo.computeBoundingSphere();
+  const tm=new THREE.Mesh(geo,TBMAT);tm.position.set(x,0,z);tm.castShadow=tm.receiveShadow=true;tm.userData.keep=1;scene.add(tm);
+  const t={x,z,m:tm,cut:0};TBM.push(t);obs(x-1.1,x+1.1,z-1.1,z+1.1);OBS[OBS.length-1].tb=t}
  // v3.28: the side buffet counters no longer stand in front of the doors (z -3 / 5): guests coming in were squeezed between counter and wall and looked half inside it
  for(const [x,z] of [[-18.5,1],[-18.5,9.6],[22.5,1],[22.5,9.6]]){box(1,.8,5,lam('#f4f2ec'),x,.4,z);for(let k=0;k<4;k++){box(.5,.16,.4,lam('#c8ccd0'),x,.88,z-1.8+k*1.2,false);box(.42,.04,.32,lam(mPick(['#e0a040','#c04030','#80a050','#f0e0c0'])),x,.97,z-1.8+k*1.2,false)}obs(x-.55,x+.55,z-2.55,z+2.55)}
  box(4,1.05,.8,lam('#3a2418'),2,.52,11.8);obs(-.05,4.05,11.35,12.25);for(let k=0;k<12;k++)mesh(new THREE.CylinderGeometry(.04,.03,.18,8),lam(mPick(['#f0d890','#a02030','#e8e8e0'])),.3+k*.32,1.14,11.7,false);kSign('ドリンク','#3a2418','#f6e6b8',2,1.5,12.25,1.4,.34);
  for(const [x,z] of [[-12,-4],[-2,-6],[8,-4],[16,-2],[-8,4],[2,2],[12,6]])kGlow(x,3.6,z,4.2,0xffe0a0,.3);
- return stdMap({entr:[[-19.4,-3],[-19.4,5],[23.4,-3],[23.4,5],[-12,13.6],[16,13.6]],px:[-18,22],pz:[-10,13],start:[-17,1],stg:[2,-9.6],mk:MK,tables:TB,groups:[[2,-2.5],[-1,10.2],[7,10],[-16,9.5],[20,9.5]]})}
+ return stdMap({entr:[[-19.4,-3],[-19.4,5],[23.4,-3],[23.4,5],[-12,13.6],[16,13.6]],px:[-18,22],pz:[-10,13],start:[-17,1],stg:[2,-9.6],mk:MK,tables:TB,tblm:TBM,groups:[[2,-2.5],[-1,10.2],[7,10],[-16,9.5],[20,9.5]]})}
 
 /* ---------- build the selected stage ---------- */
 function buildS1(){
@@ -1098,7 +1107,7 @@ function syncActor(a,dt){
  a.spr.visible=a.sh.visible=true;
  if(a.moving)a.anim+=dt*7;
  const lie=a.state==='down'&&!!a.L.art&&!!ARTLIE[a.L.art],fr=lie?3:a.moving?(a.L.art?1+Math.floor(a.anim)%2:Math.floor(a.anim)%2):0;
- a.fr=fr; if(a.L.art&&!!a.lie!==lie){a.lie=lie;if(lie){const m=(a.L.child?1:1.2)*(a.sc||1);a.spr.scale.set(2.04*m,1.36*m,1);a.lieDx=lieFit(a)}else{const m=a.sc||1;a.spr.scale.set(1.36*m,2.04*m,1);a.lieDx=0}}
+ a.fr=fr; if(a.L.art&&!!a.lie!==lie){a.lie=lie;if(lie){const m=a.L.child?1:1.2;a.spr.scale.set(2.04*m,1.36*m,1);a.lieDx=lieFit(a)}else{const m=a.sc||1;a.spr.scale.set(1.36*m,2.04*m,1);a.lieDx=0}}
  const t=charTex(a.L,a.key,fr,sdir(a)<0,a.smoking);if(a.spr.material.map!==t){a.spr.material.map=t}
  const bob=a.moving?Math.abs(Math.sin(a.anim*Math.PI))*.05:0;
  a.spr.position.set(a.pos.x+(a.lie?a.lieDx||0:0),bob,a.pos.z);a.sh.position.set(a.pos.x,.032,a.pos.z+.05);
@@ -1532,7 +1541,7 @@ const HINT={
  r_ph2:'会長が本気になった。パリィはもう効かない──刃返しや跳弾でよろけさせ、その隙にドスで刺せ。離れていても赤い線の上を一気に斬り込んでくる（抜刀突進）',
  b_chief:'会長・狼谷：日本刀の達人。3方向に散る弾を撃ち、跳ね返した弾は刀で斬り払う。居合は二段斬り。斬られると必ず飛びのいて間合いを取る。体力が半分を切るとパリィが効かなくなる',
  k_en:'円月斬り！ 足元の赤い輪の中はすべて斬られる。輪の外へダッシュで逃げるか、斬る瞬間にパリィ',
- r_arc:'弧月斬り！ 回転する橙色の斬撃が大きく半円を描いて回り込み、追いかけてくる。引きつけてダッシュで振り切れ。来る向きへのガード・パリィも効く（本気になると左右から2枚）',
+ r_arc:'弧月斬り！ 回転する橙色の斬撃が会長の前を横切り、大きく半円を描いて追いかけてくる（テーブルも真っ二つ）。引きつけてダッシュで振り切れ。来る向きへのガード・パリィも効く（本気になると左右から2枚）',
  r_wave:'真空斬り！ 離れていても青白い三日月の斬撃が床を飛んでくる。パリィで跳ね返せ（本気になると3方向）',
  k_chief:'居合！ 会長は離れた所から一気に踏み込んで斬る。輪が重なる瞬間にパリィ',
  k_disg:'フェイント斬り！ 千面は1度目の振りかぶりがフェイント。あわてて空振りせず、本命の2太刀目にパリィ',
@@ -1745,7 +1754,7 @@ function knifeParry(a){const perf=P.parryAge<=.14;G.parries++;if(perf)G.perfects
  G.hs=.15;slowmo(.22,1);shake(.3);flash(.4);P.parryT=0;P.parryHit=true;startSwing(null,.12);
  if(!noPar(a))pop('-'+(perf?2:1),'#ffd84a',a.pos,110);dmg(a,perf?2:1,'kparry',1.8,'刃返し!')}
 function revealed(a){return a.state!=='down'&&((a.leader&&a.btype!=='disg')||a.rev>0||a.state==='disg'||a.state==='knife'||(a.state==='aim'&&dist(a,P)<LASER_LEN+.3)||a.state==='stun'||a.state==='held'||a.state==='flown')}
-function startAim(a){a.state='aim';a.tgt=RULE.tgt?RULE.tgt(a):P;if(a.btype==='deba')hint('b_deba');const dh=dist(a,P);a.aimT=(dh<4?.62:.95)*(a.leader?(a.btype==='dual'?.7:.9):1)*(G.wave>=2?.88:1)*STG.aim*(HARD?.82:1);a.blkT=0;a.burst=0;if(RULE.aim)RULE.aim(a);if(!RULE.mute)S3.warn();hint('aim')}
+function startAim(a){if(RULE.arcAim&&RULE.arcAim(a))return;a.state='aim';a.tgt=RULE.tgt?RULE.tgt(a):P;if(a.btype==='deba')hint('b_deba');const dh=dist(a,P);a.aimT=(dh<4?.62:.95)*(a.leader?(a.btype==='dual'?.7:.9):1)*(G.wave>=2?.88:1)*STG.aim*(HARD?.82:1);a.blkT=0;a.burst=0;if(RULE.aim)RULE.aim(a);if(!RULE.mute)S3.warn();hint('aim')}
 function stun(a,t,txt){if(a.state==='down')return;if(G.held===a)G.held=null;a.state='stun';a.stT=t;a.rev=Math.max(a.rev,6);a.laser.visible=false;if(txt)pop(txt,'#ffd84a',a.pos,90)}
 function down(a,how){if(a.state==='down')return;if(G.held===a)G.held=null;a.state='down';a.downT=4.5;a.laser.visible=false;a.mk.visible=false;a.ring.visible=false;a.moving=false;G.kos++;
  // v3.20: the boss is ALWAYS the stage's last enemy -- when he falls, any henchman still around runs off and nobody else comes
@@ -1841,8 +1850,8 @@ function updHits(dt){
    case 'charge':{a.chT-=dt;a.moving=true;a.anim=(a.anim||0)+dt*14;const s=7.5*dt;const bx0=a.pos.x+a.chD[0]*s,bz0=a.pos.z+a.chD[1]*s;stepMove(a.pos,a.chD[0]*s,a.chD[1]*s,.3);const bx=bx0,bz=bz0;
     if(Math.abs(a.chD[0])>.1)a.dir=a.chD[0]>0?1:-1;noticeAround(a.pos.x,a.pos.z,1.6,.5);
     if(!a.chHit&&G.mode==='play'&&!G.endT&&dist(a,P)<.8){chargeHit(a);break}
-    if(Math.hypot(a.pos.x-bx,a.pos.z-bz)>s*.6&&a.chT>0){a.chT=0;stun(a,1.2,'ゴンッ！');shake(.2);S3.hit();break}   // ran into a wall / stall
-    if(a.chT<=0){a.chD=null;if(!a.chHit){a.state='stun';a.stT=1.4;a.rev=Math.max(a.rev,6);pop('よろけた！','#ffd84a',a.pos,90)}else if(a.state==='charge'){a.state='cool';a.coolT=.9}}break}
+    if(Math.hypot(a.pos.x-bx,a.pos.z-bz)>s*.6&&a.chT>0){if(a.btype==='chief'){a.chT=0;a.chD=null;a.state='cool';a.coolT=.35;break}a.chT=0;stun(a,1.2,'ゴンッ！');shake(.2);S3.hit();break}   // ran into a wall / stall
+    if(a.chT<=0){a.chD=null;if(!a.chHit&&a.btype==='chief'){a.state='cool';a.coolT=.35}else if(!a.chHit){a.state='stun';a.stT=1.4;a.rev=Math.max(a.rev,6);pop('よろけた！','#ffd84a',a.pos,90)}else if(a.state==='charge'){a.state='cool';a.coolT=.9}}break}
    case 'cool':a.moving=false;a.coolT-=dt;if(a.coolT<=0&&a.smk){a.smk=0;smokeOut(a);break}if(a.coolT<=0){a.state='lurk';a.lurkT=rnd(1.6,3)*(G.wave>=2?.85:1);a.goal=lurkGoal(a)}break;
    case 'stun':a.moving=false;a.stT-=dt;if(a.stT<=0){a.state='lurk';a.lurkT=rnd(.6,1.2);a.goal=lurkGoal(a)}break;
    case 'held':a.heldT-=dt;if(a.heldT<=0){G.held=null;stun(a,.6,'振りほどかれた！');a.state='lurk';a.lurkT=.4;a.goal=lurkGoal(a)}break;
@@ -1905,7 +1914,7 @@ function updBul(dt){for(let i=BUL.length-1;i>=0;i--){const b=BUL[i];let gone=fal
     for(const a of PEOPLE)if(!b.seen.has(a)&&Math.abs(a.pos.x-b.x)<.9&&Math.abs(a.pos.z-b.z)<.9){b.seen.add(a);if(Math.random()<.5)notice(a)}
    }else{if(G.mode==='play'&&!G.endT&&(G.slowT<.15||G.slow>.3)){G.slow=Math.min(G.slow,.3);G.slowT=Math.max(G.slowT,.15)}   // keep the slow motion until the bounced shot lands
     for(const h of HITS){if(h.state==='down'||h.state==='flown')continue;if(Math.hypot(h.pos.x-b.x,h.pos.z-b.z)<.6){if(RULE.refHit&&RULE.refHit(h,b)){gone=true;break}spark(b.x,1.1,b.z,18,0x9feaff,5);S3.hit();comboUp();gain(150,'',h.pos,'#9feaff',40);if(!noPar(h))pop('-'+b.pow,'#80e6ff',h.pos,110);dmg(h,b.pow,'parry',2.2,'跳弾!');gone=true;break}}}
-   for(const o of OBS)if(b.x>o.x0&&b.x<o.x1&&b.z>o.z0&&b.z<o.z1){spark(b.x,1.1,b.z,5,0xcccccc,2,.2);gone=true;break}
+   for(const o of OBS)if(b.x>o.x0&&b.x<o.x1&&b.z>o.z0&&b.z<o.z1){if(b.arc&&!b.ref&&o.tb){if(RULE.tblCut)RULE.tblCut(o.tb,b);continue}spark(b.x,1.1,b.z,5,0xcccccc,2,.2);gone=true;break}
    if(b.trav>b.max||b.x<BX0-5||b.x>BX1+5||b.z<BZ0-5||b.z>BZ1+5)gone=true}
   if(gone){if(!b.ref&&b.near&&!b.dodged&&P.inv<=0&&G.mode==='play'&&P.hp>0&&G.endT===0){G.dodges++;gain(60,'かわした',P.pos,'#cfefff',50)}rmBul(b);continue}
   if(b.kn){b.m.rotation.y+=dt*22;b.m.position.set(b.x,GUNY+(b.ref?0:.9*Math.sin(Math.PI*clamp(b.trav/(b.L0||1),0,1))),b.z)}else b.m.position.set(b.x,b.hy?bulHY(b):GUNY,b.z)}}
@@ -2783,9 +2792,34 @@ RULES.party={
  arc(a){const l=dist(a,P)||1,dx=(P.pos.x-a.pos.x)/l,dz=(P.pos.z-a.pos.z)/l;S3.swish();a.kSw=.18;flash(.08);shake(.15);
   {const A=AC;if(A){const t0=A.currentTime;noteAt(700,t0,.1,'sawtooth',.03);noteAt(1100,t0+.05,.14,'triangle',.035)}}
   const sd=a.ph2?[-1,1]:[Math.random()<.5?-1:1];
-  for(const s of sd){const ang=s*1.35,c=Math.cos(ang),sn=Math.sin(ang),ux=dx*c-dz*sn,uz=dx*sn+dz*c;const m=new THREE.Mesh(WVGEO,WVMAT);m.rotation.y=-Math.atan2(uz,ux);m.renderOrder=5;scene.add(m);
-   spark(a.pos.x+ux*.6,1,a.pos.z+uz*.6,16,0xffc070,5,.3);
-   BUL.push({x:a.pos.x+ux*.6,z:a.pos.z+uz*.6,dx:ux,dz:uz,sp:8,kn:false,L0:l,from:a,ref:false,bait:false,m,trav:0,max:30,near:false,seen:new Set(),wave:1,arc:1,at:0,tr:a.ph2?5:4.2})}},
+  // v3.46: born at his side (s) and thrown ACROSS his front to the other side, then it swings round to the hero
+  // (a blade thrown straight out sideways kept hitting the table next to him). It also passes over furniture for its first 0.6 s (updBul)
+  for(const s of sd){const ang=-s*1.25,c=Math.cos(ang),sn=Math.sin(ang),ux=dx*c-dz*sn,uz=dx*sn+dz*c;const m=new THREE.Mesh(WVGEO,WVMAT);m.rotation.y=-Math.atan2(uz,ux);m.renderOrder=5;scene.add(m);
+   const x0=a.pos.x-dz*s*.9+dx*.5,z0=a.pos.z+dx*s*.9+dz*.5;
+   spark(x0,1,z0,16,0xffc070,5,.3);
+   BUL.push({x:x0,z:z0,dx:ux,dz:uz,sp:8,kn:false,L0:l,from:a,ref:false,bait:false,m,trav:0,max:30,near:false,seen:new Set(),wave:1,arc:1,at:0,tr:a.ph2?5:4.2})}},
+ // v3.46 弧月斬り cuts a feast table clean in two: the blade flies on, the two halves slide apart and fall outwards (food and all)
+ tblCut(t,b){if(t.cut)return;const nx=-b.dz,nz=b.dx,o=(b.x-t.x)*nx+(b.z-t.z)*nz;if(Math.abs(o)>.85)return;t.cut=1;
+  const P0=t.m.geometry.attributes.position.array,N0=t.m.geometry.attributes.normal.array,C0=t.m.geometry.attributes.color.array,L=[[],[]];
+  for(let i=0;i<P0.length;i+=9){const s=((P0[i]+P0[i+3]+P0[i+6])/3*nx+(P0[i+2]+P0[i+5]+P0[i+8])/3*nz)>o?0:1;L[s].push(i)}
+  const ch=2*Math.sqrt(Math.max(.05,1.12*1.12-o*o)),ang=-Math.atan2(b.dz,b.dx);t.h=[];
+  for(let s=0;s<2;s++){const ix=L[s],n=ix.length*3,p=new Float32Array(n*3),q=new Float32Array(n*3),c=new Float32Array(n*3);let k=0;
+   for(const i of ix){p.set(P0.subarray(i,i+9),k);q.set(N0.subarray(i,i+9),k);c.set(C0.subarray(i,i+9),k);k+=9}
+   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));g.setAttribute('normal',new THREE.BufferAttribute(q,3));g.setAttribute('color',new THREE.BufferAttribute(c,3));g.computeBoundingSphere();
+   const G0=new THREE.Group();G0.position.set(t.x,0,t.z);const m=new THREE.Mesh(g,t.m.material);m.castShadow=m.receiveShadow=true;G0.add(m);
+   const sg=s?-1:1,f=new THREE.Mesh(new THREE.PlaneGeometry(ch,.77),lam('#e2dccd'));f.material.side=THREE.DoubleSide;f.rotation.y=ang;f.position.set(nx*(o+sg*.004),.39,nz*(o+sg*.004));G0.add(f);
+   scene.add(G0);t.h.push({G:G0,s:sg,t:0})}
+  scene.remove(t.m);t.nx=nx;t.nz=nz;t.ux=b.dx;t.uz=b.dz;
+  // the cut itself: a white flash line along the blade, chips of wood and food, a clean "zan" sound
+  dSlashT=.3;dSlash.position.set(t.x+nx*o,.9,t.z+nz*o);dSlash.scale.setScalar(2.8);dSlash.material.rotation=wvAngle(b);dSlash.material.opacity=1;dSlash.visible=true;
+  spark(t.x+nx*o,.8,t.z+nz*o,26,0xffffff,5,.35);spark(t.x+nx*o,.85,t.z+nz*o,14,0xf0c040,4,.4);spark(t.x+nx*o,.85,t.z+nz*o,10,0xe05a40,4,.4);shake(.12);
+  {const A=AC;if(A){const t0=A.currentTime;noteAt(1800,t0,.05,'sawtooth',.025);noteAt(260,t0+.03,.18,'square',.03);noteAt(140,t0+.12,.25,'triangle',.04)}}
+  if(!this.cutPop||G.t-this.cutPop>6){this.cutPop=G.t;pop('真っ二つ！','#ffe0a0',V3(t.x,1,t.z),115)}},
+ tblUpd(dt){const T=MAPDEF.tblm;if(!T)return;for(const t of T)if(t.h)for(const h of t.h){if(h.t>=1)continue;h.t=Math.min(1,h.t+dt/.45);const e=1-Math.pow(1-h.t,3),G0=h.G;
+   G0.position.set(t.x+t.nx*h.s*.28*e,-.04*e,t.z+t.nz*h.s*.28*e);G0.setRotationFromAxisAngle(_tbAx.set(t.ux,0,t.uz),h.s*.42*e)}},
+ // v3.46: every 4th gun attack of the chairman is a 弧月斬り instead (called from startAim)
+ arcAim(a){if(a.btype!=='chief'||a.state!=='lurk'||G.mode!=='play')return false;a.gunN=(a.gunN||0)+1;if(a.gunN%4||dist(a,P)<2.5)return false;
+  a.state='arW';a.arT=.75*(HARD?.88:1);a.moving=false;if(a.laser)a.laser.visible=false;pop('弧月斬り……！','#ffc070',a.pos,125);S3.warn();hint('r_arc');return true},
  arcSteer(dt){for(const b of BUL){if(!b.arc||b.ref)continue;b.at+=dt;const dx=P.pos.x-b.x,dz=P.pos.z-b.z,d=Math.hypot(dx,dz)||1;if(d<1.1||P.dashT>0&&d<3)b.pass=1;   // a dash near it shakes it off
    if(b.pass||b.at>3.2)continue;   // v3.45: homing ends at 1.1 m or after 3.2 s -> it flies on along its tangent
    let da=Math.atan2(dz,dx)-Math.atan2(b.dz,b.dx);while(da>Math.PI)da-=Math.PI*2;while(da<-Math.PI)da+=Math.PI*2;
@@ -2817,7 +2851,7 @@ RULES.party={
    if((this.ct-=dt)<=0){if(this.cut<3){const m=M[this.cut++];m.f=.6;this.cs.position.x=m.x-.8;k.position.set(m.x-.35,1.4,-11.85);this.sw=.25;this.ct=2.4;S3.swish();pop('スパッ！','#ffffff',V3(m.x,1.2,-12.4),105);
      setTimeout(()=>{if(this.ev==='show'){pop('おおーっ！ パチパチ…','#ffe0a0',V3(2,0,-6),90);this.clap()}},500)}else{for(const m of M){m.hi.position.y=1.83;m.hi.rotation.z=0;m.f=0}this.cut=0;this.ct=3}}
    for(const m of M)if(m.f>0){m.f-=dt;const u=1-m.f/.6;m.hi.rotation.z=u*1.3;m.hi.position.set(m.x+u*.3,1.83-u*.95,-12.4)}}
-  this.chat(dt);this.arcSteer(dt);wvFxUpd(dt);
+  this.chat(dt);this.arcSteer(dt);this.tblUpd(dt);wvFxUpd(dt);
   // the chairman: half his life gone = 本気 (faster, and a dash-in draw from up to 7 m along a red line)
   for(const a of HITS){if(a.btype!=='chief'||a.state==='down'){if(this.er&&a.btype==='chief')this.er.visible=false;if(a.sy)a.sy.visible=false;continue}
    // v3.25: the scabbard in his left hand, hilt forward and tip down behind him; hidden while the blade is out
@@ -2840,6 +2874,7 @@ RULES.party={
    if(a.ph2&&a.state==='lurk'&&live&&a.knifeCD<=0&&!(a.iaiCD>0)&&dh>3.4&&dh<7.5){a.state='iaiW';a.iT=.7*(HARD?.85:1);const l=dh||1;a.chD=[(P.pos.x-a.pos.x)/l,(P.pos.z-a.pos.z)/l];a.dir=a.chD[0]>=0?1:-1;a.moving=false;pop('抜刀……！','#ff8a6a',a.pos,125);S3.warn()}
    if(a.state==='iaiW'){a.moving=false;a.iT-=dt;if(a.iT<=0){a.state='charge';a.chT=.55;a.chHit=false;a.knifeCD=rnd(1.8,2.4);a.iaiCD=rnd(4,6);S3.swish();shake(.12)}}}}};
 
+const _tbAx=new THREE.Vector3();
 const WVGEO=new THREE.BoxGeometry(.22,.06,1.5),WVMAT=new THREE.MeshBasicMaterial({color:0xeaf6ff,transparent:true,opacity:.85});
 // v3.29 真空斬り look: the old plain bar is hidden (it still carries the hit logic); a glowing crescent blade rides on it,
 // leaving afterimages, a slash scar on the carpet and a spray of blue sparks
