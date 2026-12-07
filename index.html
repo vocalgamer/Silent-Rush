@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>サイレント・ラッシュ v3.55</title>
+<title>サイレント・ラッシュ v3.57</title>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:#111;font-family:"BIZ UDPGothic","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;color:#fff;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -27,7 +27,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#111;font-family:"BIZ 
 #combo{font-size:16px;font-weight:900;color:#ffd84a;min-height:20px;text-shadow:0 2px 2px #000}
 #combo.big{animation:cpop .25s}
 @keyframes cpop{0%{transform:scale(1.5)}100%{transform:scale(1)}}
-#hudC{position:fixed;left:50%;top:8px;transform:translateX(-50%);text-align:center;pointer-events:none;background:rgba(14,14,18,.7);border-radius:10px;padding:4px 14px}
+#hudC{position:fixed;left:50%;top:8px;transform:translateX(-50%) scale(var(--hs,1));transform-origin:50% 0;text-align:center;pointer-events:none;background:rgba(14,14,18,.7);border-radius:10px;padding:4px 14px}
 #act{font-size:26px;font-weight:900;text-shadow:0 2px 4px #000;line-height:1.05}
 #left{font-size:13px;color:#ff9a8a;font-weight:bold;letter-spacing:.1em;text-shadow:0 1px 3px #000}
 /* v3.50 assassin counter: one red figure per assassin of this scene (cut down = grey + x), big 'あと N 人', bumps when one goes down */
@@ -38,7 +38,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#111;font-family:"BIZ 
 #kc .kn{font-size:26px;font-weight:900;color:#fff;text-shadow:0 0 8px #ff2a1a,0 2px 3px #000;white-space:nowrap}#kc .kn b{font-size:38px;color:#ff5040;margin:0 2px}
 #kc.bump .kn{animation:kcb .5s}@keyframes kcb{0%{transform:scale(1.8);color:#fff}100%{transform:scale(1)}}
 #kc.last .kn{animation:kcl .8s infinite}@keyframes kcl{50%{transform:scale(1.15);text-shadow:0 0 16px #ff2a1a,0 2px 3px #000}}
-#kcMsg{position:fixed;left:50%;top:118px;transform:translateX(-50%);font-size:34px;font-weight:900;color:#fff;text-shadow:0 0 10px #ff2a1a,0 2px 4px #000;pointer-events:none;opacity:0;white-space:nowrap}#kcMsg.on{animation:kcm 1.6s}@keyframes kcm{0%{opacity:0;transform:translateX(-50%) scale(1.6)}12%{opacity:1;transform:translateX(-50%) scale(1)}75%{opacity:1}100%{opacity:0}}
+#kcMsg{position:fixed;left:50%;top:calc(118px * var(--hs,1));transform:translateX(-50%);font-size:calc(34px * var(--hs,1));font-weight:900;color:#fff;text-shadow:0 0 10px #ff2a1a,0 2px 4px #000;pointer-events:none;opacity:0;white-space:nowrap}#kcMsg.on{animation:kcm 1.6s}@keyframes kcm{0%{opacity:0;transform:translateX(-50%) scale(1.6)}12%{opacity:1;transform:translateX(-50%) scale(1)}75%{opacity:1}100%{opacity:0}}
 #hudR{display:none!important}   /* v2.28: removed (life is shown over the hero's head) */
 #hearts{font-size:22px;letter-spacing:2px;line-height:1.1}
 #hearts .off{filter:grayscale(1) brightness(.4)}
@@ -151,7 +151,7 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @media (max-width:640px){
  #score{font-size:20px}#combo{font-size:13px}#hudL{min-width:100px;padding:4px 8px}
  #hudR{width:140px;font-size:10px;padding:4px 8px}#hearts{font-size:17px}
- #act{font-size:20px}#left{font-size:11px}#hudC{top:70px}#kc .kn{font-size:16px}#kc .kn b{font-size:22px}#kc .ki i{width:12px;height:17px}#kc .ki i.b{width:14px;height:20px}#kcMsg{top:auto;bottom:190px;font-size:20px}
+ #act{font-size:20px}#left{font-size:11px}#hudC{top:70px}#kcMsg{top:auto;bottom:190px}
  #toast{top:auto;bottom:150px;font-size:12px}
  #itemS .nm small{display:none}#itemS{min-height:26px}#itemS .ic{width:26px;height:26px;font-size:16px}#itemS .nm{font-size:11px}
  #hudC{top:66px;padding:2px 10px}#act{font-size:17px}#tPause{top:66px}#tZin{top:114px}#tZout{top:162px}
@@ -171,7 +171,7 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <canvas id="gl"></canvas>
 <div id="tsT" class="ts"></div><div id="tsB" class="ts"></div><div id="vig"></div><div id="dmg"></div>
 <div id="hudL" class="panel hide"><div id="score"><small>SCORE</small><span id="sc">0</span></div><div id="combo"></div></div>
-<div id="hudC" class="hide"><div id="act">第1幕</div><div id="left"></div><div id="kc" class="hide"><div class="ki"></div><div class="kn"></div></div></div><div id="kcMsg"></div>
+<div id="hudC" class="hide"><div id="act">第1幕</div><div id="left"></div><div id="kc" class="hide"><div class="ki"></div><div class="kn"></div></div></div><div id="kcMsg"></div><script>/* v3.57 top-centre HUD (stage name + assassin counter) keeps the PC proportion: scaled by screen height / 720 on small screens */(function(){function f(){const h=window.visualViewport?visualViewport.height:innerHeight;document.documentElement.style.setProperty('--hs',Math.min(1,Math.max(.42,h/720)).toFixed(3))}f();addEventListener('resize',f);if(window.visualViewport)visualViewport.addEventListener('resize',f)})()</script>
 <div id="hudR" class="panel hide"><div id="hearts"></div><div id="itemS"><div class="ic" id="itIc">💼</div><div class="nm" id="itNm">トランク<small>長押しで防御</small></div></div></div>
 <div id="toast" class="hide"></div>
 <div id="prompt" class="hide"></div>
@@ -186,7 +186,7 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <div id="title" class="over"><div class="tbox">
  <div class="logo">サイレント・ラッシュ</div>
  <div class="sub">ドス一本で、殺し屋を止めろ</div>
- <div class="ver">v3.55 ／ 全10ステージ</div>
+ <div class="ver">v3.57 ／ 全10ステージ</div>
  <div class="desc">組を抜けて営業マンになった元ヤクザの男。灰狼会は彼を消すため、<b>殺し屋たち</b>とその手下を街に放った。<br>
  殺し屋は人混みにまぎれ、<b>サイレンサー付きの銃</b>で狙ってくる。武器は懐に隠した<b>ドス</b>一本。<br>
  殺し屋は<b>射線に人や物があると撃てない</b>。陰から出て<b>わざと撃たせ、パリィで跳ね返せ</b>。<br>
@@ -210,7 +210,7 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   <li>回復：🩹🧃 ❤+1　<img id="mKit" class="mic" alt="">ハート ❤+2（満タンでは拾わない）</li>
   <li>近くでは撃たずに通行人のふりをする殺し屋もいる</li>
   <li>場面ごとに目標がある（全滅・次の部屋へ・終点に着く など）。最後の場面で手下を倒すとボス登場。ボスは近づくと<b>得意の接近技</b>（斬りかかる瞬間にパリィ＝刃返し）</li>
-  <li>ボスを続けて刺すと、ときどき<b>武器で受け止められる</b>。跳ね返した弾も、ボスは<b>ときどき返してくる</b>（もう一度パリィで返せる）。連打より、攻撃の後の隙やパリィで崩した直後に刺せ。出刃の源の必殺<b>「出刃の雨」</b>は、地面の赤い円の外へ逃げる（ダッシュでも可）</li>
+  <li>ボスを続けて刺すと、ときどき<b>武器で受け止められる</b>。跳ね返した弾も、ボスは<b>ときどき横や後ろへ弾く</b>（ボスは無傷）。連打より、攻撃の後の隙やパリィで崩した直後に刺せ。出刃の源の必殺<b>「出刃の雨」</b>は、地面の赤い円の外へ逃げる（ダッシュでも可）</li>
   <li>接近技：辰＝蹴り飛ばして離れた所から2連射／蛇目＝離れた所から煙に消えて背後に現れ斬る（構え中は刺しても効かない）／源＝赤い線の上を突進／鴉＝二段斬り／千面＝化けている間は近づいても正体を見せず、背中を見せると斬る（1太刀目はフェイント）／灰原＝二段突き・社員を人質にとる（回り込んで横か背中から刺す）／狼谷＝居合の二段斬り（間合いが広い）・円月斬り（足元の赤い輪の中を一周斬る）・真空斬り（離れた所へ飛ぶ青白い三日月の斬撃、パリィで返せる）・弧月斬り（回る橙色の斬撃が半円を描いて回り込んでくる。引きつけてダッシュで振り切る）・跳弾を斬り払う・斬られると必ず飛びのく・本気になると抜刀突進（一気に詰めて一・二・三の三段斬り）、<b>パリィごと斬り捨てる</b>（跳ね返した弾も必ず斬り払う。攻撃の後の隙に刺す）</li></ul></div>
  <div class="zrow">ズーム <input type="range" id="zoomR" min="1" max="3" step="0.05"> <span id="zoomV"></span></div>
   <div class="pbtn"><button class="btn" id="bResume">つづける</button>　<button class="btn sub2" id="bQuit">ステージ選択へ</button></div></div></div>
@@ -236,7 +236,7 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 </script>
 <script>
 'use strict';
-const VER='v3.55';
+const VER='v3.57';
 const $=id=>document.getElementById(id);
 const clamp=(v,a,b)=>v<a?a:v>b?b:v, lerp=(a,b,t)=>a+(b-a)*t, rnd=(a,b)=>a+Math.random()*(b-a);
 
@@ -1004,22 +1004,23 @@ bench(-15,0);bench(-15,4.2);
 // trash bins
 function bin(x,z){mesh(new THREE.CylinderGeometry(.3,.27,.9,14),lam('#4f7a62'),x,.45,z);mesh(new THREE.CylinderGeometry(.32,.32,.08,14),lam('#3a5a48'),x,.92,z);obs(x-.3,x+.3,z-.3,z+.3)}
 bin(-15,2.1);bin(6,-13.4);bin(-6,12.6);
-// smoking area (喫煙所)
+// bus waiting room (バス待合室) -- was the old game's smoking area
 SA={x0:14,x1:20,z0:-10.6,z1:-5.4};
 const floorSA=mesh(new THREE.PlaneGeometry(6,5.2),lam('#8f8a80'),17,.012,-8,false);floorSA.rotation.x=-Math.PI/2;
 const panel=new THREE.MeshLambertMaterial({color:'#c9d3d6',transparent:true,opacity:.88});
 function wall(x0,x1,z0,z1){const w=Math.max(.15,x1-x0),d=Math.max(.15,z1-z0);box(w,1.9,d,panel,(x0+x1)/2,.95,(z0+z1)/2);obs(x0-.05,x1+.05,z0-.05,z1+.05)}
 wall(14,20,-10.6,-10.45);wall(14,20,-5.55,-5.4);wall(19.85,20,-10.6,-5.4);wall(14,14.15,-10.6,-8.9);wall(14,14.15,-7.1,-5.4);
-mesh(new THREE.CylinderGeometry(.22,.26,.95,12),lam('#7d858a'),17.3,.48,-8);mesh(new THREE.CylinderGeometry(.34,.3,.1,12),lam('#555c60'),17.3,1,-8);obs(17.05,17.55,-8.25,-7.75);
-const saSign=new THREE.Mesh(new THREE.PlaneGeometry(1.9,.8),new THREE.MeshLambertMaterial({map:signTex('喫煙所','#2f6f8f','#fff',300,128,'bold 66px sans-serif','SMOKING AREA')}));
+box(2.4,.08,.55,lam('#9a6b43'),17.2,.46,-9.95);box(2.4,.5,.07,lam('#9a6b43'),17.2,.76,-10.24);[16.2,18.2].forEach(x=>box(.08,.42,.5,lam('#444'),x,.21,-9.95));obs(15.95,18.45,-10.45,-9.65);
+const saSign=new THREE.Mesh(new THREE.PlaneGeometry(1.9,.8),new THREE.MeshLambertMaterial({map:signTex('バス待合室','#2f6f8f','#fff',300,128,'bold 50px sans-serif','BUS WAITING ROOM')}));
 saSign.position.set(17,2.45,-5.3);scene.add(saSign);[16.2,17.8].forEach(x=>mesh(new THREE.CylinderGeometry(.035,.035,.6,6),lam('#39444b'),x,2.1,-5.45));
-// no-smoking signs (路上喫煙禁止)
-function noSmokeTex(){return ctex(256,256,(x,w,h)=>{x.fillStyle='#fff';rrp(x,0,0,w,h,16);x.fill();x.strokeStyle='#d32f2f';x.lineWidth=14;x.beginPath();x.arc(128,98,64,0,7);x.stroke();x.fillStyle='#222';x.fillRect(74,92,92,14);x.fillStyle='#d98b3a';x.fillRect(74,92,22,14);x.fillStyle='#999';x.fillRect(166,92,8,14);x.strokeStyle='#d32f2f';x.lineWidth=14;x.beginPath();x.moveTo(83,53);x.lineTo(173,143);x.stroke();x.fillStyle='#d32f2f';x.font='bold 30px sans-serif';x.textAlign='center';x.fillText('路上喫煙禁止地区',128,200);x.fillStyle='#333';x.font='bold 20px sans-serif';x.fillText('灰ヶ浜市',128,234)})}
+// bus-stop signs (were 路上喫煙禁止 signs in the old game)
+function noSmokeTex(){return ctex(256,256,(x,w,h)=>{x.fillStyle='#fff';rrp(x,0,0,w,h,16);x.fill();x.fillStyle='#1f5fa8';x.beginPath();x.arc(128,98,72,0,7);x.fill();x.fillStyle='#fff';x.font='bold 54px sans-serif';x.textAlign='center';x.fillText('バス',128,118);x.fillStyle='#1f5fa8';x.font='bold 30px sans-serif';x.fillText('灰ヶ浜駅前',128,204);x.fillStyle='#333';x.font='bold 20px sans-serif';x.fillText('市営バス のりば',128,236)})}
+function oldNoSmokeTex(){return ctex(256,256,(x,w,h)=>{x.fillStyle='#fff';rrp(x,0,0,w,h,16);x.fill();x.strokeStyle='#d32f2f';x.lineWidth=14;x.beginPath();x.arc(128,98,64,0,7);x.stroke();x.fillStyle='#222';x.fillRect(74,92,92,14);x.fillStyle='#d98b3a';x.fillRect(74,92,22,14);x.fillStyle='#999';x.fillRect(166,92,8,14);x.strokeStyle='#d32f2f';x.lineWidth=14;x.beginPath();x.moveTo(83,53);x.lineTo(173,143);x.stroke();x.fillStyle='#d32f2f';x.font='bold 30px sans-serif';x.textAlign='center';x.fillText('路上喫煙禁止地区',128,200);x.fillStyle='#333';x.font='bold 20px sans-serif';x.fillText('灰ヶ浜市',128,234)})}
 const nsT=noSmokeTex();
 function nsSign(x,z,ry){mesh(new THREE.CylinderGeometry(.05,.05,2.2,6),lam('#888'),x,1.1,z);const p=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshLambertMaterial({map:nsT}));p.position.set(x,2.2,z+.04);p.rotation.y=ry||0;scene.add(p)}
 nsSign(-4.5,-13.2);nsSign(4.2,13.1);
 function nsFloor(x,z){const p=new THREE.Mesh(new THREE.CircleGeometry(.85,28),new THREE.MeshLambertMaterial({map:nsT,transparent:true}));p.rotation.x=-Math.PI/2;p.position.set(x,.015,z);p.receiveShadow=true;scene.add(p)}
-nsFloor(-2.6,-11.2);nsFloor(2.4,10.6);
+
 // drain grate
 const drain=mesh(new THREE.PlaneGeometry(.9,.5),new THREE.MeshLambertMaterial({map:ctex(64,32,(x)=>{x.fillStyle='#2a2a2a';x.fillRect(0,0,64,32);x.fillStyle='#555';for(let i=0;i<8;i++)x.fillRect(i*8+2,4,4,24)})}),-7,.02,15.6,false);drain.rotation.x=-Math.PI/2;
 
@@ -1546,7 +1547,7 @@ const HINT={
  k_smoke:'煙遁・背後斬り！ 蛇目は離れた所から煙に消え、背後に現れて斬る。構え中は煙で刺しても手応えなし。振り向いてトランク／パリィ（刃返し）／ダッシュで。斬った後はまた煙に消える',
  r_rain:'出刃の雨！ 源が出刃包丁を次々と高く放り投げる。地面の赤い円が満ちると落ちてくる──円の外へ逃げろ（ダッシュでもかわせる）。トランクもパリィも効かない',
  r_bguard:'ボスは続けて刺されると、武器で受け止めることがある。連打せず、攻撃の後の隙やパリィで崩してから刺せ',
- r_bdefl:'ボスはときどき跳ね返した弾をさらに返してくる。返ってきた弾も、もう一度パリィで跳ね返せる',
+ r_bdefl:'ボスはときどき跳ね返した弾を横や後ろへ弾いてしまう（ボスは無傷）。弾かれても気にせず、次の弾を跳ね返すか、隙に刺せ',
  k_deba:'ぶちかまし！ 源は地面の赤い線の上を突進してくる。横へよけるかダッシュ。トランクで受け止めても押し返される。かわすと源はよろけてスキだらけ',
  k_dual:'二段斬り！ 鴉は続けて2回斬る。1太刀目を刃返しすれば2太刀目は来ない',
  r_train:'満員電車：停車のたびに客と刺客が乗り込んでくる。逃げ場はない──人の陰を使え',
@@ -1944,9 +1945,9 @@ function bulHY(b){const s=b.from,d=Math.hypot(b.x-s.pos.x,b.z-s.pos.z);return b.
 function bulTilt(b,up){b.m.rotation.order='YZX';b.m.rotation.z=(up?1:-1)*Math.atan2(b.hy-GUNY,b.hL||1)}
 function bDefl(h,b){if(!h.leader||h.btype==='sniper'||h.btype==='chief'||G.mode!=='play'||G.endT||/^(stun|held|disg|flown|hostage)$/.test(h.state))return false;
  h.rfN=(h.rfN||0)+1;if(h.rfLast||h.rfN<2||Math.random()>.4){h.rfLast=0;return false}h.rfLast=1;
- const dx=P.pos.x-h.pos.x,dz=P.pos.z-h.pos.z,L=Math.hypot(dx,dz)||1;b.ref=false;b.from=h;b.dx=dx/L;b.dz=dz/L;b.sp=13;b.x=h.pos.x+b.dx*.6;b.z=h.pos.z+b.dz*.6;b.trav=0;b.max=L+8;b.near=false;b.dodged=false;b.bait=false;
- if(!b.wave)b.m.material=b.kn?KMAT:BMAT_E;b.m.rotation.y=-Math.atan2(b.dz,b.dx);h.dir=dx>=0?1:-1;h.kSw=.18;h.gunT=.3;
- spark(b.x,1.1,b.z,20,0xffe0a0,5,.3);S3.hit();shake(.15);pop(h.btype==='burst'?'撃ち返し！':'弾き返し！','#ffb070',h.pos,115);pop('返ってくる！','#ff8a6a',P.pos,95);hint('r_bdefl');return true}
+ const an=(Math.random()<.5?-1:1)*rnd(.9,1.9),c=Math.cos(an),s=Math.sin(an),nx=b.dx*c-b.dz*s,nz=b.dx*s+b.dz*c;b.dead=1;b.dx=nx;b.dz=nz;b.sp=26;b.x=h.pos.x+nx*.45;b.z=h.pos.z+nz*.45;b.trav=0;b.max=rnd(3,5);
+ b.m.rotation.y=-Math.atan2(b.dz,b.dx);h.dir=P.pos.x>=h.pos.x?1:-1;h.kSw=.18;h.gunT=.3;h.hpShow=1.5;
+ spark(b.x,1.1,b.z,20,0xffe0a0,5,.3);S3.hit();shake(.15);pop(h.btype==='burst'?'銃身で弾いた！':'弾いた！','#ffb070',h.pos,115);hint('r_bdefl');return true}
 function rmBul(b){scene.remove(b.m);BUL.splice(BUL.indexOf(b),1)}
 function parry(b){const perf=P.parryAge<=.14;b.ref=true;const s=b.from;if(s&&s.pos)pTurn(s.pos.x,s.pos.z);let dx=s.pos.x-P.pos.x,dz=s.pos.z-P.pos.z;const L=Math.hypot(dx,dz)||1;b.dx=dx/L;b.dz=dz/L;b.sp=32;b.trav=0;b.max=L+4;if(!b.wave)bulRefLook(b.m);b.m.rotation.y=-Math.atan2(b.dz,b.dx);if(b.hy){b.hL=L;bulTilt(b,1)}
  b.perf=perf;b.pow=(perf?2:1)+(b.bait?1:0);   // reflected bullet damage: 1, PERFECT 2, +1 when the shot was baited out of cover
@@ -1958,7 +1959,7 @@ function hurt(kind){if(DEV&&DEV.nd){P.inv=1.4;S3.hit();pop('無敵（開発者�
  if(P.hp<=0&&!G.endT){G.endT=1.8;G.clear=false;banner('ダウン……',kind==='knife'?'殺し屋の刃に倒れた':kind==='tackle'?'殺し屋の体当たりに倒れた':'殺し屋の弾に倒れた');S3.lose();slowmo(.25,1.5)}}
 function updBul(dt){for(let i=BUL.length-1;i>=0;i--){const b=BUL[i];let gone=false;const n=Math.ceil(b.sp*dt/.2);
   for(let k=0;k<n&&!gone;k++){const st=b.sp*dt/n;b.x+=b.dx*st;b.z+=b.dz*st;b.trav+=st;
-   if(!b.ref){
+   if(b.dead){}else if(!b.ref){
     if(G.held&&Math.hypot(G.held.pos.x-b.x,G.held.pos.z-b.z)<.48){const h=G.held;spark(b.x,1.1,b.z,10,0xff6a4a,3);dmg(h,1,'shield',1.5,'盾が崩れた');gone=true;break}
     const dP=Math.hypot(P.pos.x-b.x,P.pos.z-b.z);
     if(dP<1.1)b.near=true;
