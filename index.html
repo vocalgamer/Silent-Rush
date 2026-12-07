@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>サイレント・ラッシュ v3.53</title>
+<title>サイレント・ラッシュ v3.55</title>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:#111;font-family:"BIZ UDPGothic","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;color:#fff;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -186,7 +186,7 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <div id="title" class="over"><div class="tbox">
  <div class="logo">サイレント・ラッシュ</div>
  <div class="sub">ドス一本で、殺し屋を止めろ</div>
- <div class="ver">v3.53 ／ 全10ステージ</div>
+ <div class="ver">v3.55 ／ 全10ステージ</div>
  <div class="desc">組を抜けて営業マンになった元ヤクザの男。灰狼会は彼を消すため、<b>殺し屋たち</b>とその手下を街に放った。<br>
  殺し屋は人混みにまぎれ、<b>サイレンサー付きの銃</b>で狙ってくる。武器は懐に隠した<b>ドス</b>一本。<br>
  殺し屋は<b>射線に人や物があると撃てない</b>。陰から出て<b>わざと撃たせ、パリィで跳ね返せ</b>。<br>
@@ -203,14 +203,14 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   <div class="mh">このステージ</div><div id="stRule"></div>
   <div class="mh">ルール</div>
   <ul><li>殺し屋は人混みにまぎれて撃ってくる。<b>間に人や物があると撃てない</b></li>
-  <li>縮む<b>赤い輪</b>が<b>白い輪</b>に重なった瞬間に<b>ドスでパリィ</b>→弾を跳ね返す。わざと撃たせると大ダメージ</li>
+  <li>縮む<b>赤い輪</b>が<b>白い輪</b>に重なった瞬間に<b>ドスでパリィ</b>→弾を跳ね返す（後ろからの弾も振り向きざまに斬り返す）。わざと撃たせると大ダメージ</li>
   <li>撃ってきた殺し屋は少しの間正体が見える（すぐ近くにいる間は見失わない）。近づいて<b>刺す</b>──少し離れていても踏み込んで刺す。刺された殺し屋は後ろへ下がるので、もう一度踏み込む</li>
   <li><b>空振り・間にいる人・相手に密着した人は切ってしまう</b>。同じ人を2回、子どもは1回でゲームオーバー</li>
   <li>トランクは黄色い盾の向き（8方向）を防ぐ。構え中は移動キーで向きを変える（動きは遅い）</li>
   <li>回復：🩹🧃 ❤+1　<img id="mKit" class="mic" alt="">ハート ❤+2（満タンでは拾わない）</li>
   <li>近くでは撃たずに通行人のふりをする殺し屋もいる</li>
   <li>場面ごとに目標がある（全滅・次の部屋へ・終点に着く など）。最後の場面で手下を倒すとボス登場。ボスは近づくと<b>得意の接近技</b>（斬りかかる瞬間にパリィ＝刃返し）</li>
-  <li>ボスを続けて刺すと、ときどき<b>武器で受け止められる</b>。連打より、攻撃の後の隙やパリィで崩した直後に刺せ。出刃の源の必殺<b>「出刃の雨」</b>は、地面の赤い円の外へ逃げる（ダッシュでも可）</li>
+  <li>ボスを続けて刺すと、ときどき<b>武器で受け止められる</b>。跳ね返した弾も、ボスは<b>ときどき返してくる</b>（もう一度パリィで返せる）。連打より、攻撃の後の隙やパリィで崩した直後に刺せ。出刃の源の必殺<b>「出刃の雨」</b>は、地面の赤い円の外へ逃げる（ダッシュでも可）</li>
   <li>接近技：辰＝蹴り飛ばして離れた所から2連射／蛇目＝離れた所から煙に消えて背後に現れ斬る（構え中は刺しても効かない）／源＝赤い線の上を突進／鴉＝二段斬り／千面＝化けている間は近づいても正体を見せず、背中を見せると斬る（1太刀目はフェイント）／灰原＝二段突き・社員を人質にとる（回り込んで横か背中から刺す）／狼谷＝居合の二段斬り（間合いが広い）・円月斬り（足元の赤い輪の中を一周斬る）・真空斬り（離れた所へ飛ぶ青白い三日月の斬撃、パリィで返せる）・弧月斬り（回る橙色の斬撃が半円を描いて回り込んでくる。引きつけてダッシュで振り切る）・跳弾を斬り払う・斬られると必ず飛びのく・本気になると抜刀突進（一気に詰めて一・二・三の三段斬り）、<b>パリィごと斬り捨てる</b>（跳ね返した弾も必ず斬り払う。攻撃の後の隙に刺す）</li></ul></div>
  <div class="zrow">ズーム <input type="range" id="zoomR" min="1" max="3" step="0.05"> <span id="zoomV"></span></div>
   <div class="pbtn"><button class="btn" id="bResume">つづける</button>　<button class="btn sub2" id="bQuit">ステージ選択へ</button></div></div></div>
@@ -236,7 +236,7 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 </script>
 <script>
 'use strict';
-const VER='v3.53';
+const VER='v3.55';
 const $=id=>document.getElementById(id);
 const clamp=(v,a,b)=>v<a?a:v>b?b:v, lerp=(a,b,t)=>a+(b-a)*t, rnd=(a,b)=>a+Math.random()*(b-a);
 
@@ -1546,6 +1546,7 @@ const HINT={
  k_smoke:'煙遁・背後斬り！ 蛇目は離れた所から煙に消え、背後に現れて斬る。構え中は煙で刺しても手応えなし。振り向いてトランク／パリィ（刃返し）／ダッシュで。斬った後はまた煙に消える',
  r_rain:'出刃の雨！ 源が出刃包丁を次々と高く放り投げる。地面の赤い円が満ちると落ちてくる──円の外へ逃げろ（ダッシュでもかわせる）。トランクもパリィも効かない',
  r_bguard:'ボスは続けて刺されると、武器で受け止めることがある。連打せず、攻撃の後の隙やパリィで崩してから刺せ',
+ r_bdefl:'ボスはときどき跳ね返した弾をさらに返してくる。返ってきた弾も、もう一度パリィで跳ね返せる',
  k_deba:'ぶちかまし！ 源は地面の赤い線の上を突進してくる。横へよけるかダッシュ。トランクで受け止めても押し返される。かわすと源はよろけてスキだらけ',
  k_dual:'二段斬り！ 鴉は続けて2回斬る。1太刀目を刃返しすれば2太刀目は来ない',
  r_train:'満員電車：停車のたびに客と刺客が乗り込んでくる。逃げ場はない──人の陰を使え',
@@ -1788,7 +1789,9 @@ function tatsuKick(a){const l=dist(a,P)||1,kx=(P.pos.x-a.pos.x)/l,kz=(P.pos.z-a.
  stepMove(a.pos,-kx*.8,-kz*.8,.3)
  a.state='aim';a.aimT=.55*(HARD?.85:1);a.blkT=0;a.burst=1;S3.warn();pop('抜き撃ち！','#ff5a4a',a.pos,110)}
 function parryCut(a){P.parryT=0;spark((a.pos.x+P.pos.x)/2,1,(a.pos.z+P.pos.z)/2,26,0xffffff,6,.3);S3.parry(false);shake(.35);flash(.2);pop('パリィごと斬り捨てられた！','#ff5a4a',P.pos,95);hint('r_nopar');if(!(P.inv>0))hurt('knife')}
-function knifeParry(a){if(noPar(a)){parryCut(a);return}const perf=P.parryAge<=.14;G.parries++;if(perf)G.perfects++;G.kParry=(G.kParry||0)+1;comboUp();
+function pTurn(x,z){const dx=x-P.pos.x,dz=z-P.pos.z,L=Math.hypot(dx,dz)||1,back=dx*P.dir<-.3*L;if(Math.abs(dx)>.05)P.dir=dx>0?1:-1;
+ if(back){dSlashT=.3;dSlash.position.set(P.pos.x+dx/L*.75,1.05,P.pos.z+dz/L*.75);dSlash.scale.setScalar(2.4);dSlash.material.rotation=Math.atan2(-dz,dx);dSlash.material.opacity=1;dSlash.visible=true;pop('振り向きざま！','#9feaff',P.pos,108);G.backPar=(G.backPar||0)+1}return back}
+function knifeParry(a){if(noPar(a)){parryCut(a);return}const perf=P.parryAge<=.14;G.parries++;if(perf)G.perfects++;G.kParry=(G.kParry||0)+1;comboUp();pTurn(a.pos.x,a.pos.z);
  gain(perf?560:380,(perf?'PERFECT ':'')+'刃返し!',P.pos,'#ffd84a',80);S3.parry(perf);spark((a.pos.x+P.pos.x)/2,.8,(a.pos.z+P.pos.z)/2,30,0xffd84a,6);
  G.hs=.15;slowmo(.22,1);shake(.3);flash(.4);P.parryT=0;P.parryHit=true;startSwing(null,.12);
  if(!noPar(a))pop('-'+(perf?2:1),'#ffd84a',a.pos,110);dmg(a,perf?2:1,'kparry',1.8,'刃返し!')}
@@ -1939,8 +1942,13 @@ function mkKnife(){const m=new THREE.Mesh(KGEO,KMAT);m.renderOrder=5;m.userData.
 function bulRefLook(m){m.material=BMAT_R}
 function bulHY(b){const s=b.from,d=Math.hypot(b.x-s.pos.x,b.z-s.pos.z);return b.hy+(GUNY-b.hy)*clamp(d/(b.hL||1),0,1)}
 function bulTilt(b,up){b.m.rotation.order='YZX';b.m.rotation.z=(up?1:-1)*Math.atan2(b.hy-GUNY,b.hL||1)}
+function bDefl(h,b){if(!h.leader||h.btype==='sniper'||h.btype==='chief'||G.mode!=='play'||G.endT||/^(stun|held|disg|flown|hostage)$/.test(h.state))return false;
+ h.rfN=(h.rfN||0)+1;if(h.rfLast||h.rfN<2||Math.random()>.4){h.rfLast=0;return false}h.rfLast=1;
+ const dx=P.pos.x-h.pos.x,dz=P.pos.z-h.pos.z,L=Math.hypot(dx,dz)||1;b.ref=false;b.from=h;b.dx=dx/L;b.dz=dz/L;b.sp=13;b.x=h.pos.x+b.dx*.6;b.z=h.pos.z+b.dz*.6;b.trav=0;b.max=L+8;b.near=false;b.dodged=false;b.bait=false;
+ if(!b.wave)b.m.material=b.kn?KMAT:BMAT_E;b.m.rotation.y=-Math.atan2(b.dz,b.dx);h.dir=dx>=0?1:-1;h.kSw=.18;h.gunT=.3;
+ spark(b.x,1.1,b.z,20,0xffe0a0,5,.3);S3.hit();shake(.15);pop(h.btype==='burst'?'撃ち返し！':'弾き返し！','#ffb070',h.pos,115);pop('返ってくる！','#ff8a6a',P.pos,95);hint('r_bdefl');return true}
 function rmBul(b){scene.remove(b.m);BUL.splice(BUL.indexOf(b),1)}
-function parry(b){const perf=P.parryAge<=.14;b.ref=true;const s=b.from;let dx=s.pos.x-P.pos.x,dz=s.pos.z-P.pos.z;const L=Math.hypot(dx,dz)||1;b.dx=dx/L;b.dz=dz/L;b.sp=32;b.trav=0;b.max=L+4;if(!b.wave)bulRefLook(b.m);b.m.rotation.y=-Math.atan2(b.dz,b.dx);if(b.hy){b.hL=L;bulTilt(b,1)}
+function parry(b){const perf=P.parryAge<=.14;b.ref=true;const s=b.from;if(s&&s.pos)pTurn(s.pos.x,s.pos.z);let dx=s.pos.x-P.pos.x,dz=s.pos.z-P.pos.z;const L=Math.hypot(dx,dz)||1;b.dx=dx/L;b.dz=dz/L;b.sp=32;b.trav=0;b.max=L+4;if(!b.wave)bulRefLook(b.m);b.m.rotation.y=-Math.atan2(b.dz,b.dx);if(b.hy){b.hL=L;bulTilt(b,1)}
  b.perf=perf;b.pow=(perf?2:1)+(b.bait?1:0);   // reflected bullet damage: 1, PERFECT 2, +1 when the shot was baited out of cover
  G.parries++;if(perf)G.perfects++;if(b.bait)G.baits++;comboUp();
  const lab=(b.bait?'誘い':'')+(perf?'PERFECT パリィ!':'パリィ!');gain((perf?320:200)+(b.bait?400:0),lab,P.pos,b.bait?'#ffd84a':perf?'#80e6ff':'#cfefff',80);
@@ -1960,7 +1968,7 @@ function updBul(dt){for(let i=BUL.length-1;i>=0;i--){const b=BUL[i];let gone=fal
     if(dP<.4&&G.mode==='play'){if(P.dashT>0||P.inv>0){if(P.dashT>0&&!b.dodged){b.dodged=true;G.dodges++;comboUp();gain(120,'回避!',P.pos,'#80e6ff',60)}}else{hurt();gone=true;break}}
     for(const a of PEOPLE)if(!b.seen.has(a)&&Math.abs(a.pos.x-b.x)<.9&&Math.abs(a.pos.z-b.z)<.9){b.seen.add(a);if(Math.random()<.5)notice(a)}
    }else{if(G.mode==='play'&&!G.endT&&(G.slowT<.15||G.slow>.3)){G.slow=Math.min(G.slow,.3);G.slowT=Math.max(G.slowT,.15)}   // keep the slow motion until the bounced shot lands
-    for(const h of HITS){if(h.state==='down'||h.state==='flown')continue;if(Math.hypot(h.pos.x-b.x,h.pos.z-b.z)<.6){if(RULE.refHit&&RULE.refHit(h,b)){gone=true;break}spark(b.x,1.1,b.z,18,0x9feaff,5);S3.hit();comboUp();gain(150,'',h.pos,'#9feaff',40);if(!noPar(h))pop('-'+b.pow,'#80e6ff',h.pos,110);dmg(h,b.pow,'parry',2.2,'跳弾!');gone=true;break}}}
+    for(const h of HITS){if(h.state==='down'||h.state==='flown')continue;if(Math.hypot(h.pos.x-b.x,h.pos.z-b.z)<.6){if(bDefl(h,b))break;if(RULE.refHit&&RULE.refHit(h,b)){gone=true;break}spark(b.x,1.1,b.z,18,0x9feaff,5);S3.hit();comboUp();gain(150,'',h.pos,'#9feaff',40);if(!noPar(h))pop('-'+b.pow,'#80e6ff',h.pos,110);dmg(h,b.pow,'parry',2.2,'跳弾!');gone=true;break}}}
    for(const o of OBS)if(b.x>o.x0&&b.x<o.x1&&b.z>o.z0&&b.z<o.z1){if(b.arc&&!b.ref&&o.tb){if(RULE.tblCut)RULE.tblCut(o.tb,b);continue}spark(b.x,1.1,b.z,5,0xcccccc,2,.2);gone=true;break}
    if(b.trav>b.max||b.x<BX0-5||b.x>BX1+5||b.z<BZ0-5||b.z>BZ1+5)gone=true}
   if(gone){if(!b.ref&&b.near&&!b.dodged&&P.inv<=0&&G.mode==='play'&&P.hp>0&&G.endT===0){G.dodges++;gain(60,'かわした',P.pos,'#cfefff',50)}rmBul(b);continue}
