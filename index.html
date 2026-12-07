@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>サイレント・ラッシュ v3.40</title>
+<title>サイレント・ラッシュ v3.42</title>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:#111;font-family:"BIZ UDPGothic","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;color:#fff;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -104,6 +104,8 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .btn:active{transform:translateY(2px);box-shadow:0 2px 0 #7a1a10}
 .res{background:rgba(16,12,12,.95);border:2px solid #e2432e;border-radius:14px;padding:20px 28px;min-width:min(440px,92vw);font-size:15px;line-height:1.9;text-align:center}
 .res h2{margin:0 0 4px;color:#ff9a8a}
+.dlist{max-height:72vh;overflow:auto;text-align:left;margin:10px 0}.drow{display:flex;gap:10px;align-items:center;padding:3px 0;border-bottom:1px solid #3a3a40}.dn{flex:0 0 170px;font-weight:900;color:#ffd84a;font-size:14px;line-height:1.25}.dn small{color:#ddd;font-size:12px}.db{display:flex;flex-wrap:wrap;gap:6px}.db .btn{font-size:12px;padding:4px 10px;box-shadow:0 2px 0 #222}.btn.dboss{background:#8a1c12;box-shadow:0 2px 0 #3a0a06}.dtool{display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:6px}.dtool label{font-weight:900;color:#80e6ff;font-size:15px}#devTag{position:fixed;left:50%;bottom:6px;transform:translateX(-50%);background:rgba(0,0,0,.65);color:#80e6ff;font:900 12px sans-serif;padding:2px 10px;border-radius:8px;z-index:60;pointer-events:none}
+#bStart{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
 .btn.sub2{background:#4a4a52;box-shadow:0 4px 0 #222;font-size:15px;padding:9px 20px}
 .res .btn{margin:4px 2px}
 .ending{font-size:15px;line-height:1.9;color:#ffe9c0;border-bottom:1px solid #5a2a20;padding-bottom:10px;margin-bottom:8px}
@@ -175,19 +177,19 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <div id="title" class="over"><div class="tbox">
  <div class="logo">サイレント・ラッシュ</div>
  <div class="sub">ドス一本で、殺し屋を止めろ</div>
- <div class="ver">v3.40 ／ 全10ステージ</div>
+ <div class="ver">v3.42 ／ 全10ステージ</div>
  <div class="desc">組を抜けて営業マンになった元ヤクザの男。灰狼会は彼を消すため、<b>殺し屋たち</b>とその手下を街に放った。<br>
  殺し屋は人混みにまぎれ、<b>サイレンサー付きの銃</b>で狙ってくる。武器は懐に隠した<b>ドス</b>一本。<br>
  殺し屋は<b>射線に人や物があると撃てない</b>。陰から出て<b>わざと撃たせ、パリィで跳ね返せ</b>。<br>
  <b>空振りや、間にいる人・相手に密着した人はドスで切ってしまう</b>（同じ人を2回、子どもは1回でゲームオーバー）。<b>トランク</b>を構えれば、足元に出る黄色い盾の向きからの弾と刃を防げる（構え中に移動キーで上下左右・斜めの8方向に向きを変える）。</div>
- <div class="keys" id="keysPC"><span>移動</span><span>WASD／矢印キー</span><span>ドス（刺す・パリィ）</span><span>Space（J）</span><span>トランクで防御</span><span>F（長押し）</span><span>ダッシュ回避</span><span>Q（K）</span><span>一時停止</span><span>P／Esc　　音：M</span><span>ズーム</span><span>マウスホイール</span></div>
+ <div class="keys" id="keysPC"><span>移動</span><span>WASD／矢印キー</span><span>ドス（刺す・パリィ）</span><span>Space（J）</span><span>トランクで防御</span><span>F（長押し）</span><span>ダッシュ回避</span><span>Shift（Q）</span><span>一時停止</span><span>P／Esc　　音：M</span><span>ズーム</span><span>マウスホイール</span></div>
  <div class="keys hide" id="keysSP"><span>移動</span><span>画面左側をドラッグ</span><span>刺す・パリィ</span><span>画面右側をタップ</span><span>防御</span><span>画面右側を長押し</span><span>ダッシュ回避</span><span>画面右側をスワイプ（その方向へ）</span><span>ズーム</span><span>一時停止画面のスライダー</span></div><div id="rotNote" class="ver hide" style="color:#ffd84a;font-size:13px;margin:-6px 0 10px">📱 スマホ・タブレットは横向きで遊んでください</div><br>
  <button class="btn" id="bStart">はじめる</button>
  <div class="ver" id="bestT"></div>
 </div></div>
 <div id="pauseO" class="over hide"><div class="tbox"><div class="logo" style="font-size:40px">PAUSE</div>
  <div class="man"><div class="mh">操作</div>
-  <div class="mk kPC"><span>移動</span><span>WASD／矢印</span><span>ドス（刺す・パリィ）</span><span>Space（J）</span><span>防御（トランク）</span><span>F 長押し</span><span>ダッシュ回避</span><span>Q（K）</span><span>一時停止／音</span><span>P・Esc／M</span><span>ズーム</span><span>ホイール</span></div>
+  <div class="mk kPC"><span>移動</span><span>WASD／矢印</span><span>ドス（刺す・パリィ）</span><span>Space（J）</span><span>防御（トランク）</span><span>F 長押し</span><span>ダッシュ回避</span><span>Shift（Q）</span><span>一時停止／音</span><span>P・Esc／M</span><span>ズーム</span><span>ホイール</span></div>
   <div class="mk kSP hide"><span>移動</span><span>画面左をドラッグ</span><span>刺す・パリィ</span><span>右側タップ</span><span>防御</span><span>右側長押し</span><span>ダッシュ回避</span><span>右側スワイプ</span><span>ズーム</span><span>下のスライダー</span></div>
   <div class="mh">このステージ</div><div id="stRule"></div>
   <div class="mh">ルール</div>
@@ -199,12 +201,16 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   <li>回復：🩹🧃 ❤+1　<img id="mKit" class="mic" alt="">ハート ❤+2（満タンでは拾わない）</li>
   <li>近くでは撃たずに通行人のふりをする殺し屋もいる</li>
   <li>場面ごとに目標がある（全滅・次の部屋へ・終点に着く など）。最後の場面で手下を倒すとボス登場。ボスは近づくと<b>得意の接近技</b>（輪が重なる瞬間にパリィ＝刃返し）</li>
-  <li>接近技：辰＝蹴り飛ばして離れた所から2連射／蛇目＝離れた所から煙に消えて背後に現れ斬る（構え中は刺しても効かない）／源＝赤い線の上を突進／鴉＝二段斬り／千面＝化けている間は近づいても正体を見せず、背中を見せると斬る（1太刀目はフェイント）／灰原＝二段突き・社員を人質にとる（回り込んで横か背中から刺す）／狼谷＝居合の二段斬り（間合いが広い）・円月斬り（足元の赤い輪の中を一周斬る）・真空斬り（離れた所へ飛ぶ青白い三日月の斬撃、パリィで返せる）・跳弾を斬り払う・斬られると必ず飛びのく・本気になると抜刀突進</li></ul></div>
+  <li>接近技：辰＝蹴り飛ばして離れた所から2連射／蛇目＝離れた所から煙に消えて背後に現れ斬る（構え中は刺しても効かない）／源＝赤い線の上を突進／鴉＝二段斬り／千面＝化けている間は近づいても正体を見せず、背中を見せると斬る（1太刀目はフェイント）／灰原＝二段突き・社員を人質にとる（回り込んで横か背中から刺す）／狼谷＝居合の二段斬り（間合いが広い）・円月斬り（足元の赤い輪の中を一周斬る）・真空斬り（離れた所へ飛ぶ青白い三日月の斬撃、パリィで返せる）・跳弾を斬り払う・斬られると必ず飛びのく・本気になると抜刀突進、<b>パリィが効かなくなる</b>（よろけた隙に刺す）</li></ul></div>
  <div class="zrow">ズーム <input type="range" id="zoomR" min="1" max="3" step="0.05"> <span id="zoomV"></span></div>
   <div class="pbtn"><button class="btn" id="bResume">つづける</button>　<button class="btn sub2" id="bQuit">ステージ選択へ</button></div></div></div>
 <div id="selBg"></div><div id="selO" class="over hide"><div class="tbox" style="max-width:960px"><div class="logo" style="font-size:clamp(24px,6vw,44px)">ステージ選択</div>
  <div id="selList" class="slist"></div><div id="endRow" class="hide" style="margin:2px 0 8px"><button class="btn sub2" id="bEnd">エンディングを見る</button></div><div id="hardRow" class="hide" style="margin:6px 0 12px"><label style="font-size:15px;font-weight:bold;color:#ffd84a"><input type="checkbox" id="hardChk"> 本気モード（狙いが速い・刺客が多い・回復が少ない）</label></div>
  <div class="ver">進行状況は自動で保存されます</div></div></div>
+<div id="devO" class="over hide"><div class="tbox" style="max-width:1040px;padding-top:10px;padding-bottom:10px"><div class="logo" style="font-size:clamp(20px,4vw,30px)">開発者モード</div>
+ <div class="dtool"><label><input type="checkbox" id="devNd"> ノーダメージ</label><button class="btn sub2" id="devEnd">エンディング確認</button><button class="btn sub2" id="devReset">ファクトリーリセット</button><button class="btn sub2" id="devBack">タイトルへ</button></div>
+ <div id="devList" class="dlist"></div><div class="ver">場面ボタン＝その場面の頭から／ボス登場＝手下なしでボスが出てくる所から。ロック中のステージも選べる。開発者モード中の記録・解放は保存しない</div></div></div>
+<div id="devTag" class="hide"></div>
 <div id="bossCard"><div class="bt"></div><div class="bn"></div><div class="bs"></div></div>
 <div id="introO" class="over hide"><div class="tbox" id="introBox"></div></div>
 <div id="endO" class="hide"><div id="endVeil"></div><div class="lbx t"></div><div class="lbx b"></div><div id="endCap"></div><div id="endTxt"></div>
@@ -220,7 +226,7 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 </script>
 <script>
 'use strict';
-const VER='v3.40';
+const VER='v3.42';
 const $=id=>document.getElementById(id);
 const clamp=(v,a,b)=>v<a?a:v>b?b:v, lerp=(a,b,t)=>a+(b-a)*t, rnd=(a,b)=>a+Math.random()*(b-a);
 
@@ -577,8 +583,7 @@ function buildTrain(){kLight('train');
   for(const z of [-2.4,2.4]){const lc=s>0?'#fff6c8':'#e02a1e';box(.26,.05,.7,basic(lc),nx-s*.16,1.02,z,false);box(.05,.18,.6,basic(lc),nx+s*.03,.78,z,false);kGlow(nx+s*.2,1.0,z,1.4,s>0?0xfff0b0:0xff3020,.35)}
   box(.18,.4,6.2,lam('#3a3e44'),nx+s*.12,.22,0,false);box(.6,.2,.36,lam('#222'),nx+s*.35,.45,0,false)}
  BX0=Math.max(BX0,X0+.3);BX1=Math.min(BX1,X1-.3);
- for(const g of GX){box(GW+.3,2.6,2.6,lam('#cfc8b8'),g,1.3,-2.05);box(GW+.3,1.1,2.6,lam('#cfc8b8'),g,.55,2.05);obs(g-GW/2-.15,g+GW/2+.15,-3.4,-.75);obs(g-GW/2-.15,g+GW/2+.15,.75,3.4);
-  box(GW+.3,.25,1.5,lam('#9a948a'),g,2.5,0,false)}
+ for(const g of GX){box(GW+.3,2.6,2.6,lam('#cfc8b8'),g,1.3,-2.05);box(GW+.3,1.1,2.6,lam('#cfc8b8'),g,.55,2.05);obs(g-GW/2-.15,g+GW/2+.15,-3.4,-.75);obs(g-GW/2-.15,g+GW/2+.15,.75,3.4)}   // v3.41: the decorative beam over the gangway (it hid people) removed
  box(TL+.6,.55,.2,lam('#e9e4d6'),2,.27,3.35);obs(-60,64,3.2,30);obs(-60,64,-30,-3.2);
  // straps: two rails per car over the aisle
  const rail=lam('#c8ccd0'),SX=[];
@@ -1884,7 +1889,7 @@ function parry(b){const perf=P.parryAge<=.14;b.ref=true;const s=b.from;let dx=s.
  const lab=(b.bait?'誘い':'')+(perf?'PERFECT パリィ!':'パリィ!');gain((perf?320:200)+(b.bait?400:0),lab,P.pos,b.bait?'#ffd84a':perf?'#80e6ff':'#cfefff',80);
  S3.parry(perf);spark(P.pos.x,1.1,P.pos.z,perf||b.bait?32:14,b.bait?0xffd84a:0x9feaff,b.bait?7:5);G.hs=b.bait?.16:perf?.12:.09;slowmo(.22,1);shake(b.bait?.3:.18);flash(b.bait?.45:perf?.35:.2);P.parryT=0;
  P.parryHit=true;startSwing(null,.12)}
-function hurt(kind){P.hp--;P.inv=1.4;G.hitsTaken++;G.waveHits++;S3.hurt();comboBreak();shake(.5);const d=$('dmg');d.style.transition='none';d.style.opacity=1;requestAnimationFrame(()=>{d.style.transition='opacity .8s';d.style.opacity=0});pop(kind==='knife'?'斬られた！':kind==='tackle'?'突き飛ばされた！':kind==='pb'?'撃たれた！':'被弾！','#ff5a4a',P.pos,70);
+function hurt(kind){if(DEV&&DEV.nd){P.inv=1.4;S3.hit();pop('無敵（開発者）','#80e6ff',P.pos,70);return}P.hp--;P.inv=1.4;G.hitsTaken++;G.waveHits++;S3.hurt();comboBreak();shake(.5);const d=$('dmg');d.style.transition='none';d.style.opacity=1;requestAnimationFrame(()=>{d.style.transition='opacity .8s';d.style.opacity=0});pop(kind==='knife'?'斬られた！':kind==='tackle'?'突き飛ばされた！':kind==='pb'?'撃たれた！':'被弾！','#ff5a4a',P.pos,70);
  if(P.hp<=0&&!G.endT){G.endT=1.8;G.clear=false;banner('ダウン……',kind==='knife'?'殺し屋の刃に倒れた':kind==='tackle'?'殺し屋の体当たりに倒れた':'殺し屋の弾に倒れた');S3.lose();slowmo(.25,1.5)}}
 function updBul(dt){for(let i=BUL.length-1;i>=0;i--){const b=BUL[i];let gone=false;const n=Math.ceil(b.sp*dt/.2);
   for(let k=0;k<n&&!gone;k++){const st=b.sp*dt/n;b.x+=b.dx*st;b.z+=b.dz*st;b.trav+=st;
@@ -1912,7 +1917,8 @@ function groundItem(k,x,z,lock){const p=V3(x,0,z);pushOut(p,.4);
  const it={k,x:p.x,z:p.z,s,gl,t:0,lock:!!lock};ITEMS.push(it);return it}
 function spawnItem(near){const k=pickItemK();let p=null;for(let i=0;i<20;i++){const q=plazaPt(),d=Math.hypot(q.x-P.pos.x,q.z-P.pos.z);if(near?d>2&&d<4.5:d>4&&d<12){p=q;break}}if(!p)p=plazaPt();groundItem(k,p.x,p.z,false)}
 function segD(px,pz,ax,az,bx,bz){const dx=bx-ax,dz=bz-az,L=dx*dx+dz*dz,t=L?clamp(((px-ax)*dx+(pz-az)*dz)/L,0,1):0;return Math.hypot(px-ax-dx*t,pz-az-dz*t)}
-function updItems(dt){if(P.ntT>0)P.ntT-=dt;if(P.ipx===undefined||Math.hypot(P.pos.x-P.ipx,P.pos.z-P.ipz)>1.5){P.ipx=P.pos.x;P.ipz=P.pos.z}   // a teleport (scene change) is not a pathif(G.mode==='play'&&!G.endT&&!RULE.noItems){G.itemT-=dt;if(G.itemT<=0){G.itemT=HARD?rnd(14,18):rnd(11,15);if(ITEMS.length<2)spawnItem(false)}}
+function updItems(dt){if(P.ntT>0)P.ntT-=dt;if(P.ipx===undefined||Math.hypot(P.pos.x-P.ipx,P.pos.z-P.ipz)>1.5){P.ipx=P.pos.x;P.ipz=P.pos.z}   // a teleport (scene change) is not a path
+ if(G.mode==='play'&&!G.endT&&!RULE.noItems){G.itemT-=dt;if(G.itemT<=0){G.itemT=HARD?rnd(12,16):rnd(9,13);if(ITEMS.length<2)spawnItem(false)}}
  for(let i=ITEMS.length-1;i>=0;i--){const it=ITEMS[i];it.t+=dt;it.s.position.set(it.x,.75+Math.sin(it.t*3)*.12,it.z);it.gl.position.set(it.x,.6,it.z);it.gl.material.opacity=.6+.3*Math.sin(it.t*5);
   const d=segD(it.x,it.z+.25,P.ipx===undefined?P.pos.x:P.ipx,P.ipz===undefined?P.pos.z:P.ipz,P.pos.x,P.pos.z);
   if(G.mode==='play'&&!G.endT&&d<1.3&&P.hp>=P.maxHp&&!(P.ntT>0)){P.ntT=2.5;pop('体力満タン（回復は取っておける）','#cfefff',P.pos,80)}
@@ -1992,7 +1998,7 @@ addEventListener('keydown',e=>{const k=e.key.toLowerCase();
  if(END){if(k===' '||k==='enter'){e.preventDefault();if(!e.repeat){const S=ENDSC[END.i];if(S.fin&&END.li>=END.lines.length)finishEnding();else endTap()}}else if(k==='escape')finishEnding();return}
  if((k===' '||k==='enter')&&!$('introO').classList.contains('hide')){e.preventDefault();beginPlay();return}
  if(k===' '||k==='j'){e.preventDefault();if(!e.repeat)actDown();return}
- if(k==='shift'){e.preventDefault();return}   // Shift is not used at all (pressing it 5x opens Windows Sticky Keys)
+ if(k==='shift'){e.preventDefault();if(!e.repeat)dash();return}   // Shift is not used at all (pressing it 5x opens Windows Sticky Keys)
  if(k==='q'||k==='k'){if(!e.repeat)dash();return}
  if(k==='f'||k==='l'){guardOn();return}
  if(k==='m'){MUTE=!MUTE;if(AC)OUT();return}
@@ -2171,6 +2177,8 @@ function loadSave(){const D={open:1,best:{},hbest:{},hard:false,end:false};try{l
  return Object.assign(D,JSON.parse(s||'{}'))}catch(e){return D}}
 function storeSave(s){try{localStorage.setItem('sr3_save',JSON.stringify(s))}catch(e){}}
 const RANKV={S:4,A:3,B:2,C:1};
+const DEV=(()=>{try{return JSON.parse(sessionStorage.getItem('sr_dev')||'null')}catch(e){return null}})();
+function devSet(o){try{if(o)sessionStorage.setItem('sr_dev',JSON.stringify(o));else sessionStorage.removeItem('sr_dev')}catch(e){}}
 function goStage(stage,o){try{sessionStorage.setItem('sr_go',JSON.stringify(Object.assign({stage,hard:HARD},o||{})));localStorage.setItem('sr3_bg',stage)}catch(e){}location.reload()}
 function goMenu(){try{sessionStorage.setItem('sr_menu','1')}catch(e){}location.reload()}
 // ending: scenes of short lines (kept as data so an English version only swaps the text)
@@ -2209,7 +2217,7 @@ function showResult(){if(G.mode==='result')return;
  const SV=loadSave(),BK=HARD?'hbest':'best',prev=SV[BK][SID]||{s:0,r:'-'};
  let rk=G.clear?rankOf(G.score):'C';if(G.clear&&G.cont>0&&RANKV[rk]>2)rk='B';   // continued runs cannot reach A/S
  const nb=G.clear&&G.score>prev.s;let firstEnd=false,unlock=false;
- if(G.clear){if(nb)SV[BK][SID]={s:G.score,r:rk};if(SID<10&&SV.open<SID+1){SV.open=SID+1;unlock=true}if(SID===10){if(!SV.end)firstEnd=true;SV.end=true;SV.hard=true}storeSave(SV)}
+ if(G.clear&&!DEV){if(nb)SV[BK][SID]={s:G.score,r:rk};if(SID<10&&SV.open<SID+1){SV.open=SID+1;unlock=true}if(SID===10){if(!SV.end)firstEnd=true;SV.end=true;SV.hard=true}storeSave(SV)}
  const com=G.clear?{S:'完璧。誰も、何が起きたか気づかなかった。',A:'見事。プロの手口を、ドス一本で上回った。',B:'生還。陰から出て撃たせ、跳ね返せばもっと早く片づく。',C:'生還！ 次は被弾を減らそう。'}[rk]:G.escaped?'灰原に逃げられた……。金庫を開けている4秒がチャンス。組長室に入ったら真っ先に灰原へ。':G.civDead?(G.kidHurt?'子どもにけがをさせてしまった……。子どものそばでドスを振るな。':'民間人を2度切りつけ、死なせてしまった……。ドスはむやみに振り回すな。'):'倒れた……。人混みの陰に隠れ、わざと出て撃たせ、輪が重なる瞬間にパリィ。';
  const row=(a,b)=>'<tr><td>'+a+'</td><td>'+b+'</td></tr>';
  let btn='';
@@ -2673,17 +2681,17 @@ RULES.party={
   const c0=PEOPLE.filter(a=>!a.L.child);for(const s of this.slots){if(Math.random()<.35||!c0.length)continue;const a=c0.splice(Math.floor(Math.random()*c0.length),1)[0];if(Math.hypot(s.x-P.pos.x,s.z-P.pos.z)<2)continue;s.a=a;a.chat=2;a.pos.set(s.x,0,s.z);a.st='idle';a.wt=99;a.hold=1;a.chL=rnd(10,60)}},
  chat(dt){const live=G.mode==='play';if(this.ev==='duel')return;
   for(const s of this.slots){const a=s.a;if(!a)continue;
-   if(PEOPLE.indexOf(a)<0||a.flee||a.board){s.a=null;if(a.hold===1)a.hold=0;a.chat=0;continue}
+   if(PEOPLE.indexOf(a)<0||a.flee||a.board||a.aud){s.a=null;if(a.hold===1)a.hold=0;a.chat=0;continue}
    if(a.chat===2){if(this.hold<=0)a.hold=1;a.st='idle';a.wt=99;a.dir=s.cx>=a.pos.x?1:-1;if((a.chL-=dt)<=0){a.hold=0;a.chat=0;s.a=null;a.wt=0;const q=plazaPt();a.st='toSpot';a.goal=[q.x,q.z]}}
    else if(Math.hypot(a.pos.x-s.x,a.pos.z-s.z)<.8){a.chat=2;a.pos.set(s.x,0,s.z);a.chL=rnd(25,60)}
    else{a.st='toSpot';a.goal=[s.x,s.z]}}
   // fill an empty spot with a guest who is just strolling (about half the room ends up chatting)
-  if((this.chT-=dt)<=0){this.chT=.3;const f=this.slots.filter(s=>!s.a);if(f.length&&this.slots.length-f.length<PEOPLE.length*.5){const c=PEOPLE.filter(a=>!a.chat&&!a.flee&&!a.hold&&!(a.fout>0)&&!a.L.child&&a.fin>=1&&Math.hypot(a.pos.x-P.pos.x,a.pos.z-P.pos.z)>1.5);if(c.length){const a=pick(c),s=pick(f);s.a=a;a.chat=1;a.st='toSpot';a.goal=[s.x,s.z]}}}
+  if((this.chT-=dt)<=0){this.chT=.3;const f=this.slots.filter(s=>!s.a);if(f.length&&this.slots.length-f.length<PEOPLE.length*.5){const c=PEOPLE.filter(a=>!a.chat&&!a.aud&&!a.flee&&!a.hold&&!(a.fout>0)&&!a.L.child&&a.fin>=1&&Math.hypot(a.pos.x-P.pos.x,a.pos.z-P.pos.z)>1.5);if(c.length){const a=pick(c),s=pick(f);s.a=a;a.chat=1;a.st='toSpot';a.goal=[s.x,s.z]}}}
   if(live&&(this.bT-=dt)<=0){this.bT=rnd(1.2,2.6);const c=this.slots.filter(s=>s.a&&s.a.chat===2);if(c.length)bub(pick(c).a,pick(['（笑）','いやあ、めでたい','会長もお元気で','ははは','ご無沙汰しております','再開発、決まりですな','この寿司うまいな']))}},
  spot(){if(WAVES[G.wave].ev!=='show'||Math.random()<.2)return plazaPt();for(let i=0;i<20;i++){const p=V3(rnd(-8,12),0,rnd(-9.6,-3.5));pushOut(p,.4);if(p.z<-3)return p}return plazaPt()},
  scene(i,W){this.ev=W.ev;const S=this.cs;
   if(W.ev==='toast'){this.tT=3;hint('r_toast')}
-  if(W.ev==='show'){hint('r_show');S.position.set(1.2,.56,-11.9);this.kat.visible=true;for(const a of PEOPLE)if(!a.flee&&!a.hold&&Math.random()<.8){a.st='toSpot';a.wt=0;const q=this.spot();a.goal=[q.x,q.z]}}
+  if(W.ev==='show'){hint('r_show');S.position.set(1.2,.56,-11.9);this.kat.visible=true;this.audT=0}
   if(W.ev==='duel'){G.crowd=0;hint('r_duel');for(const s of this.slots)s.a=null;for(const a of PEOPLE){a.hold=0;a.chat=0;if(!a.flee)notice(a)}S3.warn();}},
  cleared(){if(this.ev==='show'){bub({pos:V3(this.cs.position.x,.56,this.cs.position.z)},'……祝いの席を、よう汚してくれたのう');for(const a of PEOPLE)if(!a.flee)notice(a);shake(.25)}},
  spawned(a){if(!a.leader)return;a.pos.set(this.cs.position.x,0,-9.4);a.sp=1.9;a.rev=999;this.cs.visible=false;this.kat.visible=false;bub(a,'表へ出るまでもない。ここで斬る');hint('b_chief')},
@@ -2713,7 +2721,20 @@ RULES.party={
    BUL.push({x:a.pos.x+ux*.6,z:a.pos.z+uz*.6,dx:ux,dz:uz,sp:12,kn:false,L0:l,from:a,ref:false,bait:false,m,trav:0,max:l+10,near:false,seen:new Set(),wave:1})}},
  gate:goalGate,
  left(){if(this.ev==='toast'&&this.hold>0)return '乾杯中──動いている者を探せ';return GOAL.on?'舞台へ上がれ':null},
- upd(dt){const live=G.mode==='play'&&!G.endT&&!G.wclear;
+ audSpots(){if(this.as)return this.as;const A=this.as=[];const rows=[-9.3,-8.5,-7.7,-6.9,-6.1];
+  rows.forEach((z,r)=>{for(let x=-6.6+(r%2)*.4;x<=10.6;x+=.8){const q=V3(x+rnd(-.12,.12),0,z+rnd(-.12,.12)),x0=q.x,z0=q.z;pushOut(q,.32);if(Math.hypot(q.x-x0,q.z-z0)<.15&&Math.abs(q.x-2)>1.05)A.push({x:q.x,z:q.z,r,a:null})}});return A},
+ aud(dt){const A=this.audSpots(),on=this.ev==='show'&&G.mode==='play'&&!G.endT;
+  for(const s of A){const a=s.a;if(!a)continue;
+   if(!on||PEOPLE.indexOf(a)<0||a.flee||a.fout>0||a.board){s.a=null;if(PEOPLE.indexOf(a)>=0){a.aud=0;if(a.hold===1)a.hold=0;if(!a.flee&&a.st==='idle')a.wt=rnd(.5,4)}continue}
+   if(Math.hypot(a.pos.x-s.x,a.pos.z-s.z)>.45){if(a.hold===1)a.hold=0;a.st='toSpot';a.goal=[s.x,s.z]}
+   else{a.pos.x+=(s.x-a.pos.x)*.2;a.pos.z+=(s.z-a.pos.z)*.2;a.st='idle';a.wt=99;a.hold=1;a.dir=this.cs.position.x>=a.pos.x?1:-1}}
+  if(!on)return;
+  if((this.audT-=dt)<=0){this.audT=.2;const el=PEOPLE.filter(a=>!a.flee&&!(a.fout>0)&&!a.board&&!(a.fin<1));let n=A.filter(s=>s.a).length;const want=Math.ceil(el.length*.6);
+   for(let rep=0;rep<3&&n<want;rep++,n++){const c=el.filter(a=>!a.aud&&Math.hypot(a.pos.x-P.pos.x,a.pos.z-P.pos.z)>1.5);if(c.length){c.sort((u,v)=>(u.chat?1:0)-(v.chat?1:0)||Math.random()-.5);const a=c[0];
+     let b=null,bd=1e9;for(const s of A)if(!s.a){const d=s.r*6+Math.abs(s.x-1.8)*.35+Math.hypot(s.x-a.pos.x,s.z-a.pos.z)*.08;if(d<bd){bd=d;b=s}}
+     if(b){b.a=a;a.aud=1;a.chat=0;a.wt=0;if(a.hold===1)a.hold=0;a.st='toSpot';a.goal=[b.x,b.z]}}}}},
+ clap(){const c=(this.as||[]).filter(s=>s.a&&s.a.hold===1);for(let i=0;i<Math.min(4,c.length);i++){const a=pick(c).a;setTimeout(()=>{if(a.aud)bub(a,pick(['おおーっ！','見事！','さすが会長！','（パチパチ）','お見事です！','すごい…']))},rnd(150,900))}},
+ upd(dt){const live=G.mode==='play'&&!G.endT&&!G.wclear;this.aud(dt);
   // 乾杯: every guest stops and raises a glass for 7 s, every ~22 s
   if(this.ev==='toast'&&live){if(this.hold>0){this.hold-=dt;if(this.hold<=0)for(const a of PEOPLE)if(a.hold===1)a.hold=0}
    else if((this.tT-=dt)<=0){this.tT=22;this.hold=7;pop('かんぱーい！','#ffe08a',P.pos,120);chime();for(const a of PEOPLE)if(!a.flee&&!(a.fout>0)){a.hold=1;if(Math.random()<.12)bub(a,pick(['かんぱーい！','おめでとうございます！','乾杯！']))}}}
@@ -2721,7 +2742,7 @@ RULES.party={
   // the sword show on the stage: one straw target after another is cut clean through
   if(this.ev==='show'){const M=MAPDEF.mk,k=this.kat;if(this.sw>0){this.sw-=dt;k.rotation.z=-.6+1.8*(this.sw/.25)}
    if((this.ct-=dt)<=0){if(this.cut<3){const m=M[this.cut++];m.f=.6;this.cs.position.x=m.x-.8;k.position.set(m.x-.35,1.4,-11.85);this.sw=.25;this.ct=2.4;S3.swish();pop('スパッ！','#ffffff',V3(m.x,1.2,-12.4),105);
-     setTimeout(()=>{if(this.ev==='show')pop('おおーっ！ パチパチ…','#ffe0a0',V3(2,0,-6),90)},500)}else{for(const m of M){m.hi.position.y=1.83;m.hi.rotation.z=0;m.f=0}this.cut=0;this.ct=3}}
+     setTimeout(()=>{if(this.ev==='show'){pop('おおーっ！ パチパチ…','#ffe0a0',V3(2,0,-6),90);this.clap()}},500)}else{for(const m of M){m.hi.position.y=1.83;m.hi.rotation.z=0;m.f=0}this.cut=0;this.ct=3}}
    for(const m of M)if(m.f>0){m.f-=dt;const u=1-m.f/.6;m.hi.rotation.z=u*1.3;m.hi.position.set(m.x+u*.3,1.83-u*.95,-12.4)}}
   this.chat(dt);wvFxUpd(dt);
   // the chairman: half his life gone = 本気 (faster, and a dash-in draw from up to 7 m along a red line)
@@ -2778,7 +2799,9 @@ function tguideOff(){const g=$('tguide');if(!g.classList.contains('hide')){g.cla
 function beginPlay(){ac();if(TOUCH&&!localStorage.getItem('sr_tg')){$('tguide').classList.remove('hide');setTimeout(tguideOff,6000)}['title','selO','introO'].forEach(i=>$(i).classList.add('hide'));['hudL','hudC','hudR'].forEach(i=>$(i).classList.remove('hide'));if(TOUCH)$('pad').classList.remove('hide');
  G.mode='play';G.cont=(GO&&GO.cont)||0;G.score=(GO&&GO.score)||0;P.pos.set(MAPDEF.start[0],0,MAPDEF.start[1]);if(RULE.init)RULE.init();for(const a of PEOPLE)if(Math.hypot(a.pos.x-P.pos.x,a.pos.z-P.pos.z)<1.2){a.pos.x+=1.5}
  const sr=$('stRule');if(sr)sr.innerHTML='<b>'+STG.tag+'</b>：'+STG.ruleTxt;
- startWave((GO&&GO.act)||0);if(!RULE.noItems)spawnItem(true)}
+ startWave((GO&&GO.act)||0);if(!RULE.noItems)spawnItem(true);
+ if(GO&&GO.boss){G.spQ=G.spQ.filter(q=>q[1]);for(const q of G.spQ)q[0]=G.spClock+1;G.pending=G.spQ.length}
+ if(DEV){const t=$('devTag');t.textContent='DEV'+(DEV.nd?'　ノーダメージ':'');t.classList.remove('hide')}}
 function openSelect(){const SV=loadSave();let h='';SELP=0;selPrev(0);
  for(let s=1;s<=10;s++){const st=STAGES[s],lk=s>SV.open,b=SV.best[s],hb=SV.hbest[s];
   h+='<div class="scard'+(lk?' lock':'')+'"'+(lk?'':' data-s="'+s+'" onclick="pickStage('+s+')" onmouseenter="if(!TOUCH)selPrev('+s+')" onmouseleave="if(!TOUCH)selPrev(0)"')+'><div class="sn">STAGE '+s+'</div><div class="st">'+(lk?'？？？':st.name)+'</div><div class="stm">'+(lk?'前のステージをクリアすると遊べる':st.time+'<br>'+st.tag+(st.boss?'　ボス：'+st.boss.name:''))+'</div>'+
@@ -2789,12 +2812,30 @@ function selPrev(s){const b=$('selBg');if(s&&SELSRC['sel'+s]){b.style.background
 function pickStage(s){if(TOUCH&&SELP!==s){SELP=s;selPrev(s);document.querySelectorAll('#selList .scard').forEach(c=>c.classList.toggle('pick',+c.dataset.s===s));return}goStage(s,{hard:$('hardChk').checked})}
 function showIntro(){$('title').classList.add('hide');$('introBox').innerHTML='<div class="sn">STAGE '+SID+(HARD?'　本気モード':'')+'</div><div class="logo" style="font-size:clamp(26px,6vw,48px)">'+STG.name+'</div><div class="sub">'+STG.time+'</div><div class="desc">'+STG.intro+'</div><div class="desc" style="margin-top:0">このステージ：<b>'+STG.tag+'</b>　'+STG.ruleTxt+(STG.boss?'<br>ボス：<b>'+STG.boss.name+'</b>（'+STG.boss.tip+'）'+(STG.boss.melee!=='なし'?'　接近技：<b>'+STG.boss.melee+'</b>':''):'')+'</div><button class="btn" id="bGo">開始</button>';
  $('introO').classList.remove('hide');$('bGo').onclick=beginPlay}
-$('bStart').onclick=()=>{ac();openSelect()};
+$('bStart').onclick=e=>{ac();if(LPD.done){LPD.done=0;return}if(e&&e.shiftKey){devSet(devCur());openDev()}else{devSet(null);openSelect()}};
+// v3.42 phones: hold 「はじめる」 for 3 s = developer mode (no Shift key on a phone)
+const LPD={t:null,done:0};{const b=$('bStart');
+ b.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;LPD.done=0;clearTimeout(LPD.t);LPD.t=setTimeout(()=>{LPD.done=1;ac();devSet(devCur());openDev()},3000)});
+ for(const ev of ['pointerup','pointercancel','pointerleave'])b.addEventListener(ev,()=>clearTimeout(LPD.t));
+ b.addEventListener('contextmenu',e=>e.preventDefault())}
+function devCur(){try{return JSON.parse(sessionStorage.getItem('sr_dev'))||{nd:false}}catch(e){return {nd:false}}}
+function openDev(){const d=devCur();let h='';
+ for(let s=1;s<=10;s++){const st=STAGES[s];h+='<div class="drow"><div class="dn">STAGE '+s+'<br><small>'+st.name+'</small></div><div class="db">';
+  st.scenes.forEach((w,i)=>{h+='<button class="btn sub2" onclick="devGo('+s+','+i+',0)">'+(i+1)+'. '+w[2]+'</button>'});
+  if(st.boss){const bi=st.scenes.findIndex(w=>w[4]&&w[4].lead);if(bi>=0)h+='<button class="btn dboss" onclick="devGo('+s+','+bi+',1)">ボス登場：'+st.boss.name+'</button>'}
+  h+='</div></div>'}
+ $('devList').innerHTML=h;$('devNd').checked=!!d.nd;selPrev(0);['title','selO'].forEach(i=>$(i).classList.add('hide'));$('devO').classList.remove('hide')}
+function devGo(s,i,b){devSet({nd:$('devNd').checked});goStage(s,{act:i,boss:b,hard:false})}
+$('devNd').onchange=()=>devSet({nd:$('devNd').checked});
+$('devEnd').onclick=()=>{devSet({nd:$('devNd').checked});goStage(10,{ending:1,hard:false})};
+$('devBack').onclick=()=>{devSet(null);$('devO').classList.add('hide');$('title').classList.remove('hide')};
+$('devReset').onclick=()=>{if(!confirm('ファクトリーリセット：セーブ（解放したステージ）・ベスト記録・本気モード・エンディング解放・ズームなどの設定をすべて消して、初めて遊ぶ状態に戻します。よろしいですか？'))return;
+ try{for(const k of Object.keys(localStorage))if(/^sr/.test(k))localStorage.removeItem(k);sessionStorage.clear()}catch(e){}location.reload()};
 $('bQuit').onclick=()=>goMenu();
 $('bEnd').onclick=()=>goStage(10,{ending:1});$('endSkip').onclick=e=>{e.stopPropagation();finishEnding()};$('bEndOk').onclick=e=>{e.stopPropagation();finishEnding()};
 $('endO').addEventListener('pointerdown',e=>{ac();if(!ENDMUS&&END&&!ENDSC[END.i].fin)endMusic(true);if(e.target.closest('button'))return;endTap()});
 (()=>{let menu=false;try{menu=sessionStorage.getItem('sr_menu')==='1';sessionStorage.removeItem('sr_menu');sessionStorage.removeItem('sr_go')}catch(e){}
- if(GO&&GO.ending){P.pos.set(0,0,2);playEnding(()=>goMenu())}else if(GO){if(GO.act>0)beginPlay();else showIntro()}else if(menu)openSelect()})();
+ if(GO&&GO.ending){P.pos.set(0,0,2);playEnding(()=>goMenu())}else if(GO){if(GO.act>0)beginPlay();else showIntro()}else if(menu){if(DEV)openDev();else openSelect()}})();
 
 R.shadowMap.autoUpdate=false;R.shadowMap.needsUpdate=true;setTimeout(()=>{R.shadowMap.needsUpdate=true},1500);
 artWhen(()=>{const ks=PEDK.concat(KIDK,['hero3','boss3'],STAGES.slice(1).filter(s=>s.boss).map(s=>s.boss.look));for(const k of ks){if(!LOOK[k])continue;for(const fr of (LOOK[k].art&&ARTLIE[LOOK[k].art]?[0,1,2,3]:[0,1,2]))for(const m of [false,true]){const t=charTex(LOOK[k],k,fr,m,false);if(R.initTexture)try{R.initTexture(t)}catch(e){}}}
