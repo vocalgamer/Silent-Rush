@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>サイレント・ラッシュ v3.44</title>
+<title>サイレント・ラッシュ v3.45</title>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:#111;font-family:"BIZ UDPGothic","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;color:#fff;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -177,7 +177,7 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <div id="title" class="over"><div class="tbox">
  <div class="logo">サイレント・ラッシュ</div>
  <div class="sub">ドス一本で、殺し屋を止めろ</div>
- <div class="ver">v3.44 ／ 全10ステージ</div>
+ <div class="ver">v3.45 ／ 全10ステージ</div>
  <div class="desc">組を抜けて営業マンになった元ヤクザの男。灰狼会は彼を消すため、<b>殺し屋たち</b>とその手下を街に放った。<br>
  殺し屋は人混みにまぎれ、<b>サイレンサー付きの銃</b>で狙ってくる。武器は懐に隠した<b>ドス</b>一本。<br>
  殺し屋は<b>射線に人や物があると撃てない</b>。陰から出て<b>わざと撃たせ、パリィで跳ね返せ</b>。<br>
@@ -201,7 +201,7 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   <li>回復：🩹🧃 ❤+1　<img id="mKit" class="mic" alt="">ハート ❤+2（満タンでは拾わない）</li>
   <li>近くでは撃たずに通行人のふりをする殺し屋もいる</li>
   <li>場面ごとに目標がある（全滅・次の部屋へ・終点に着く など）。最後の場面で手下を倒すとボス登場。ボスは近づくと<b>得意の接近技</b>（輪が重なる瞬間にパリィ＝刃返し）</li>
-  <li>接近技：辰＝蹴り飛ばして離れた所から2連射／蛇目＝離れた所から煙に消えて背後に現れ斬る（構え中は刺しても効かない）／源＝赤い線の上を突進／鴉＝二段斬り／千面＝化けている間は近づいても正体を見せず、背中を見せると斬る（1太刀目はフェイント）／灰原＝二段突き・社員を人質にとる（回り込んで横か背中から刺す）／狼谷＝居合の二段斬り（間合いが広い）・円月斬り（足元の赤い輪の中を一周斬る）・真空斬り（離れた所へ飛ぶ青白い三日月の斬撃、パリィで返せる）・弧月斬り（回る橙色の斬撃が弧を描いて追ってくる。横へ走るかダッシュでかわす）・跳弾を斬り払う・斬られると必ず飛びのく・本気になると抜刀突進、<b>パリィが効かなくなる</b>（よろけた隙に刺す）</li></ul></div>
+  <li>接近技：辰＝蹴り飛ばして離れた所から2連射／蛇目＝離れた所から煙に消えて背後に現れ斬る（構え中は刺しても効かない）／源＝赤い線の上を突進／鴉＝二段斬り／千面＝化けている間は近づいても正体を見せず、背中を見せると斬る（1太刀目はフェイント）／灰原＝二段突き・社員を人質にとる（回り込んで横か背中から刺す）／狼谷＝居合の二段斬り（間合いが広い）・円月斬り（足元の赤い輪の中を一周斬る）・真空斬り（離れた所へ飛ぶ青白い三日月の斬撃、パリィで返せる）・弧月斬り（回る橙色の斬撃が半円を描いて回り込んでくる。引きつけてダッシュで振り切る）・跳弾を斬り払う・斬られると必ず飛びのく・本気になると抜刀突進、<b>パリィが効かなくなる</b>（よろけた隙に刺す）</li></ul></div>
  <div class="zrow">ズーム <input type="range" id="zoomR" min="1" max="3" step="0.05"> <span id="zoomV"></span></div>
   <div class="pbtn"><button class="btn" id="bResume">つづける</button>　<button class="btn sub2" id="bQuit">ステージ選択へ</button></div></div></div>
 <div id="selBg"></div><div id="selO" class="over hide"><div class="tbox" style="max-width:960px"><div class="logo" style="font-size:clamp(24px,6vw,44px)">ステージ選択</div>
@@ -226,7 +226,7 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 </script>
 <script>
 'use strict';
-const VER='v3.44';
+const VER='v3.45';
 const $=id=>document.getElementById(id);
 const clamp=(v,a,b)=>v<a?a:v>b?b:v, lerp=(a,b,t)=>a+(b-a)*t, rnd=(a,b)=>a+Math.random()*(b-a);
 
@@ -1098,7 +1098,7 @@ function syncActor(a,dt){
  a.spr.visible=a.sh.visible=true;
  if(a.moving)a.anim+=dt*7;
  const lie=a.state==='down'&&!!a.L.art&&!!ARTLIE[a.L.art],fr=lie?3:a.moving?(a.L.art?1+Math.floor(a.anim)%2:Math.floor(a.anim)%2):0;
- a.fr=fr; if(a.L.art&&!!a.lie!==lie){a.lie=lie;if(lie){const m=a.L.child?1:1.2;a.spr.scale.set(2.04*m,1.36*m,1);a.lieDx=lieFit(a)}else{a.spr.scale.set(1.36,2.04,1);a.lieDx=0}}
+ a.fr=fr; if(a.L.art&&!!a.lie!==lie){a.lie=lie;if(lie){const m=(a.L.child?1:1.2)*(a.sc||1);a.spr.scale.set(2.04*m,1.36*m,1);a.lieDx=lieFit(a)}else{const m=a.sc||1;a.spr.scale.set(1.36*m,2.04*m,1);a.lieDx=0}}
  const t=charTex(a.L,a.key,fr,sdir(a)<0,a.smoking);if(a.spr.material.map!==t){a.spr.material.map=t}
  const bob=a.moving?Math.abs(Math.sin(a.anim*Math.PI))*.05:0;
  a.spr.position.set(a.pos.x+(a.lie?a.lieDx||0:0),bob,a.pos.z);a.sh.position.set(a.pos.x,.032,a.pos.z+.05);
@@ -1243,7 +1243,7 @@ const HAND0=[[182,255,100,256],[186,228,68,250],[176,252,138,248]];
 function handW(a,back,o){const t=(HANDS[a.L.art]||HAND0)[a.fr>2?0:(a.fr||0)];return cellW(a,back?t[2]:t[0],back?t[3]:t[1],o)}
 function cellW(a,px,py,o){o=o||{};
  // characters are camera-facing sprites: sprite "up" is the camera's up vector, not world Y
- cam.updateMatrixWorld();_cR.setFromMatrixColumn(cam.matrixWorld,0);_cU.setFromMatrixColumn(cam.matrixWorld,1);const lx=a.dir*(px-128)/256*1.36,ly=(384-py)/384*2.04,p=a.spr.position;
+ cam.updateMatrixWorld();_cR.setFromMatrixColumn(cam.matrixWorld,0);_cU.setFromMatrixColumn(cam.matrixWorld,1);const lx=a.dir*(px-128)/256*1.36*(a.sc||1),ly=(384-py)/384*2.04*(a.sc||1),p=a.spr.position;
  o.x=p.x+_cR.x*lx+_cU.x*ly;o.y=p.y+_cR.y*lx+_cU.y*ly;o.z=p.z+_cR.z*lx+_cU.z*ly;return o}
 const _cR=new THREE.Vector3(),_cU=new THREE.Vector3();
 const HW={},HW2={};
@@ -1532,7 +1532,7 @@ const HINT={
  r_ph2:'会長が本気になった。パリィはもう効かない──刃返しや跳弾でよろけさせ、その隙にドスで刺せ。離れていても赤い線の上を一気に斬り込んでくる（抜刀突進）',
  b_chief:'会長・狼谷：日本刀の達人。3方向に散る弾を撃ち、跳ね返した弾は刀で斬り払う。居合は二段斬り。斬られると必ず飛びのいて間合いを取る。体力が半分を切るとパリィが効かなくなる',
  k_en:'円月斬り！ 足元の赤い輪の中はすべて斬られる。輪の外へダッシュで逃げるか、斬る瞬間にパリィ',
- r_arc:'弧月斬り！ 回転する橙色の斬撃が弧を描いて追いかけてくる。小回りは利かないので横へ走るかダッシュでかわせ。ガード・パリィも効く（本気になると左右から2枚）',
+ r_arc:'弧月斬り！ 回転する橙色の斬撃が大きく半円を描いて回り込み、追いかけてくる。引きつけてダッシュで振り切れ。来る向きへのガード・パリィも効く（本気になると左右から2枚）',
  r_wave:'真空斬り！ 離れていても青白い三日月の斬撃が床を飛んでくる。パリィで跳ね返せ（本気になると3方向）',
  k_chief:'居合！ 会長は離れた所から一気に踏み込んで斬る。輪が重なる瞬間にパリィ',
  k_disg:'フェイント斬り！ 千面は1度目の振りかぶりがフェイント。あわてて空振りせず、本命の2太刀目にパリィ',
@@ -1868,7 +1868,7 @@ function updHits(dt){
   // the blade: raised and glinting during the wind-up, swung forward on the strike
   if(a.kn){if(a.kSw>0)a.kSw-=dt;const kw=a.state==='knife'&&a.btype!=='burst'&&a.btype!=='deba';
    if((kw||a.kSw>0)&&a.state!=='down'&&a.btype!=='burst'&&a.btype!=='deba'){const dr=a.dir,k=kw?1-a.kT/a.kMax:1,e=kw?0:1-a.kSw/.18;a.kn.material.rotation=kw?dr*(.9+k*.4):dr*(1.3-e*3);
-    const ch=a.btype==='chief'?1.55:1,s=(kw?.8+(k>.7?Math.abs(Math.sin(G.t*40))*.12:0):.85)*ch;a.kn.scale.set(s,s,1);const h=handW(a,false,HW);a.kn.material.map=ch>1?(dr>0?katTex:katTexL):(dr>0?dosuTex:dosuTexL);a.kn.position.set(h.x,h.y,h.z);
+    const ch=a.btype==='chief'?1.55:1,s=(kw?.8+(k>.7?Math.abs(Math.sin(G.t*40))*.12:0):.85)*ch*(a.sc||1);a.kn.scale.set(s,s,1);const h=handW(a,false,HW);a.kn.material.map=ch>1?(dr>0?katTex:katTexL):(dr>0?dosuTex:dosuTexL);a.kn.position.set(h.x,h.y,h.z);
     const r=kw&&k>.7;a.kn.material.color.setRGB(1,r?.55:1,r?.55:1);a.kn.visible=true}else a.kn.visible=false}}
  if(dSlashT>0){dSlashT-=dt;dSlash.material.opacity=Math.min(1,dSlashT/.2);dSlash.scale.setScalar(2.6+(.35-dSlashT)*2);if(dSlashT<=0)dSlash.visible=false}
  if(eSlashT>0){eSlashT-=dt;eSlash.material.opacity=Math.max(0,eSlashT/.18);if(eSlashT<=0)eSlash.visible=false}}
@@ -2723,7 +2723,7 @@ RULES.corp={
 /* ---------- ST10 ホテル灰ヶ浜 鳳凰の間 (v3.18): the chairman's 喜寿 party. Hundreds of guests = the crowd is back.
    乾杯 freezes everybody (only assassins keep moving); the chairman's sword show; walking onto the stage ruins it -> the duel ---------- */
 RULES.party={
- init(){hint('r_party');this.tT=6;this.hold=0;const S=this.cs=new THREE.Sprite(new THREE.SpriteMaterial({transparent:true,alphaTest:.05}));S.center.set(.5,0);S.scale.set(1.43,2.14,1);S.position.set(-4.6,.56,-11.9);scene.add(S);S.visible=false;
+ init(){hint('r_party');this.tT=6;this.hold=0;const S=this.cs=new THREE.Sprite(new THREE.SpriteMaterial({transparent:true,alphaTest:.05}));S.center.set(.5,0);S.scale.set(1.43*1.1,2.14*1.1,1);S.position.set(-4.6,.56,-11.9);scene.add(S);S.visible=false;
   artWhen(()=>{S.material.map=artTex(LOOK.chf,'chf',0,false);S.material.needsUpdate=true;S.visible=true});
   const k=this.kat=box(.95,.035,.05,lam('#e8edf2'),1.2,1.4,-11.85,false);k.userData.keep=1;k.visible=false;
   // v3.25: the show sword is the ChatGPT katana (a flat picture riding on the old box, which is hidden)
@@ -2752,7 +2752,8 @@ RULES.party={
   if(W.ev==='show'){hint('r_show');S.position.set(1.2,.56,-11.9);this.kat.visible=true;this.audT=0}
   if(W.ev==='duel'){G.crowd=0;hint('r_duel');for(const s of this.slots)s.a=null;for(const a of PEOPLE){a.hold=0;a.chat=0;if(!a.flee)notice(a)}S3.warn();}},
  cleared(){if(this.ev==='show'){bub({pos:V3(this.cs.position.x,.56,this.cs.position.z)},'……祝いの席を、よう汚してくれたのう');for(const a of PEOPLE)if(!a.flee)notice(a);shake(.25)}},
- spawned(a){if(!a.leader)return;a.pos.set(this.cs.position.x,0,-9.4);a.sp=1.9;a.rev=999;this.cs.visible=false;this.kat.visible=false;bub(a,'表へ出るまでもない。ここで斬る');hint('b_chief')},
+ spawned(a){if(!a.leader)return;a.sc=1.1;a.spr.scale.set(1.36*a.sc,2.04*a.sc,1);a.sh.scale.setScalar(a.sc);a.pos.set(this.cs.position.x,0,-9.4);   // v3.45 the chairman is 1.1x bigger
+ a.sp=1.9;a.rev=999;this.cs.visible=false;this.kat.visible=false;bub(a,'表へ出るまでもない。ここで斬る');hint('b_chief')},
  refHit(h,b){if(h.btype!=='chief'||(h.state!=='lurk'&&h.state!=='aim'&&h.state!=='evade'))return false;if(Math.random()>(h.ph2?.8:.6))return false;   // he cuts the bounced shot out of the air
   // v3.23: make it unmistakable -- a white slash arc, the shot bursts apart, a clang with a short hit-stop, big text and a taunt
   h.kSw=.22;h.dir=b.x>=h.pos.x?1:-1;dSlashT=.35;dSlash.position.set((h.pos.x+b.x)/2,1.15,(h.pos.z+b.z)/2);dSlash.scale.setScalar(2.6);dSlash.material.rotation=(h.dir>0?0:Math.PI)+rnd(-.3,.3);dSlash.material.opacity=1;dSlash.visible=true;
@@ -2782,13 +2783,15 @@ RULES.party={
  arc(a){const l=dist(a,P)||1,dx=(P.pos.x-a.pos.x)/l,dz=(P.pos.z-a.pos.z)/l;S3.swish();a.kSw=.18;flash(.08);shake(.15);
   {const A=AC;if(A){const t0=A.currentTime;noteAt(700,t0,.1,'sawtooth',.03);noteAt(1100,t0+.05,.14,'triangle',.035)}}
   const sd=a.ph2?[-1,1]:[Math.random()<.5?-1:1];
-  for(const s of sd){const ang=s*.8,c=Math.cos(ang),sn=Math.sin(ang),ux=dx*c-dz*sn,uz=dx*sn+dz*c;const m=new THREE.Mesh(WVGEO,WVMAT);m.rotation.y=-Math.atan2(uz,ux);m.renderOrder=5;scene.add(m);
+  for(const s of sd){const ang=s*1.35,c=Math.cos(ang),sn=Math.sin(ang),ux=dx*c-dz*sn,uz=dx*sn+dz*c;const m=new THREE.Mesh(WVGEO,WVMAT);m.rotation.y=-Math.atan2(uz,ux);m.renderOrder=5;scene.add(m);
    spark(a.pos.x+ux*.6,1,a.pos.z+uz*.6,16,0xffc070,5,.3);
-   BUL.push({x:a.pos.x+ux*.6,z:a.pos.z+uz*.6,dx:ux,dz:uz,sp:7.5,kn:false,L0:l,from:a,ref:false,bait:false,m,trav:0,max:24,near:false,seen:new Set(),wave:1,arc:1,at:0,tr:a.ph2?3:2.6})}},
- arcSteer(dt){for(const b of BUL){if(!b.arc||b.ref)continue;b.at+=dt;const dx=P.pos.x-b.x,dz=P.pos.z-b.z,d=Math.hypot(dx,dz)||1;if(d<1.7)b.pass=1;
-   if(b.pass||b.at>2.4)continue;   // homing ends once it is about to reach the hero (1.7 m) or after 2.4 s -> it flies on straight
+   BUL.push({x:a.pos.x+ux*.6,z:a.pos.z+uz*.6,dx:ux,dz:uz,sp:8,kn:false,L0:l,from:a,ref:false,bait:false,m,trav:0,max:30,near:false,seen:new Set(),wave:1,arc:1,at:0,tr:a.ph2?5:4.2})}},
+ arcSteer(dt){for(const b of BUL){if(!b.arc||b.ref)continue;b.at+=dt;const dx=P.pos.x-b.x,dz=P.pos.z-b.z,d=Math.hypot(dx,dz)||1;if(d<1.1||P.dashT>0&&d<3)b.pass=1;   // a dash near it shakes it off
+   if(b.pass||b.at>3.2)continue;   // v3.45: homing ends at 1.1 m or after 3.2 s -> it flies on along its tangent
    let da=Math.atan2(dz,dx)-Math.atan2(b.dz,b.dx);while(da>Math.PI)da-=Math.PI*2;while(da<-Math.PI)da+=Math.PI*2;
-   const t=clamp(da,-b.tr*dt,b.tr*dt),c=Math.cos(t),s=Math.sin(t),nx=b.dx*c-b.dz*s,nz=b.dx*s+b.dz*c;b.dx=nx;b.dz=nz;b.m.rotation.y=-Math.atan2(nz,nx)}},
+   // v3.45 half-circle path: each frame it turns just enough to stay on the circle that is tangent to its flight and passes through the hero
+   // (curvature 2 sin(da)/d) -> a standing hero gets a clean big arc (like a curve ball); a moving hero bends it, but the turn is capped (b.tr)
+   const t=clamp(2*b.sp*Math.sin(da)/d*dt,-b.tr*dt,b.tr*dt),c=Math.cos(t),s=Math.sin(t),nx=b.dx*c-b.dz*s,nz=b.dx*s+b.dz*c;b.dx=nx;b.dz=nz;b.m.rotation.y=-Math.atan2(nz,nx)}},
  gate:goalGate,
  left(){if(this.ev==='toast'&&this.hold>0)return '乾杯中──動いている者を探せ';return GOAL.on?'舞台へ上がれ':null},
  audSpots(){if(this.as)return this.as;const A=this.as=[];const rows=[-9.3,-8.5,-7.7,-6.9,-6.1];
@@ -2818,7 +2821,7 @@ RULES.party={
   // the chairman: half his life gone = 本気 (faster, and a dash-in draw from up to 7 m along a red line)
   for(const a of HITS){if(a.btype!=='chief'||a.state==='down'){if(this.er&&a.btype==='chief')this.er.visible=false;if(a.sy)a.sy.visible=false;continue}
    // v3.25: the scabbard in his left hand, hilt forward and tip down behind him; hidden while the blade is out
-   if(!a.sy){a.sy=new THREE.Sprite(new THREE.SpriteMaterial({map:sayaTex,transparent:true,depthTest:false}));a.sy.renderOrder=5;a.sy.scale.set(1.25,1.25*72/512,1);scene.add(a.sy)}
+   if(!a.sy){a.sy=new THREE.Sprite(new THREE.SpriteMaterial({map:sayaTex,transparent:true,depthTest:false}));a.sy.renderOrder=5;{const k=1.25*(a.sc||1);a.sy.scale.set(k,k*72/512,1)}scene.add(a.sy)}
    {const S=a.sy,h=handW(a,true,HW2),r=a.dir>0;S.material.map=r?sayaTex:sayaTexL;S.center.set(r?.72:.28,.5);S.material.rotation=a.dir*.38;S.position.set(h.x,h.y,h.z);S.visible=a.spr.visible&&!(a.kn&&a.kn.visible)}
    if(a.lastHp===undefined)a.lastHp=a.hp;if(a.hp<a.lastHp)a.evQ=1;a.lastHp=a.hp;
    if(a.enCD>0)a.enCD-=dt;if(a.wvCD>0)a.wvCD-=dt;
