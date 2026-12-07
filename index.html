@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>サイレント・ラッシュ v3.46</title>
+<title>サイレント・ラッシュ v3.48</title>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:#111;font-family:"BIZ UDPGothic","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;color:#fff;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -50,11 +50,9 @@ html,body{margin:0;height:100%;overflow:hidden;background:#111;font-family:"BIZ 
 /* parry ring around the hero */
 #pr{position:fixed;width:0;height:0;pointer-events:none}
 #pr .tg,#pr .rg{position:absolute;border-radius:50%;transform:translate(-50%,-50%)}
-#pr .tg{width:64px;height:64px;border:4px solid rgba(255,255,255,.9);box-shadow:0 0 0 2px rgba(0,0,0,.4)}
+#pr .tg{display:none}
 #pr .rg{border:4px solid #ff3a2a;box-shadow:0 0 10px #ff3a2a}
 #pr .lb{position:absolute;transform:translate(-50%,0);top:40px;white-space:nowrap;font-weight:900;font-size:13px;color:#fff;text-shadow:0 2px 3px #000}
-#pr.blk .rg{border-color:#888;box-shadow:none}
-#pr.rdy .rg{border-color:#ffa030;border-style:dashed;box-shadow:0 0 10px #ffa030}
 #pr.rdy .lb{color:#ffc070}
 .hpb{position:fixed;transform:translate(-50%,-100%);display:flex;gap:2px;padding:2px;background:rgba(0,0,0,.7);border-radius:4px;pointer-events:none}
 .hpb b{display:block;width:11px;height:7px;background:#ff3a2a;border-radius:1px}
@@ -177,7 +175,7 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <div id="title" class="over"><div class="tbox">
  <div class="logo">サイレント・ラッシュ</div>
  <div class="sub">ドス一本で、殺し屋を止めろ</div>
- <div class="ver">v3.46 ／ 全10ステージ</div>
+ <div class="ver">v3.48 ／ 全10ステージ</div>
  <div class="desc">組を抜けて営業マンになった元ヤクザの男。灰狼会は彼を消すため、<b>殺し屋たち</b>とその手下を街に放った。<br>
  殺し屋は人混みにまぎれ、<b>サイレンサー付きの銃</b>で狙ってくる。武器は懐に隠した<b>ドス</b>一本。<br>
  殺し屋は<b>射線に人や物があると撃てない</b>。陰から出て<b>わざと撃たせ、パリィで跳ね返せ</b>。<br>
@@ -200,8 +198,8 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   <li>トランクは黄色い盾の向き（8方向）を防ぐ。構え中は移動キーで向きを変える（動きは遅い）</li>
   <li>回復：🩹🧃 ❤+1　<img id="mKit" class="mic" alt="">ハート ❤+2（満タンでは拾わない）</li>
   <li>近くでは撃たずに通行人のふりをする殺し屋もいる</li>
-  <li>場面ごとに目標がある（全滅・次の部屋へ・終点に着く など）。最後の場面で手下を倒すとボス登場。ボスは近づくと<b>得意の接近技</b>（輪が重なる瞬間にパリィ＝刃返し）</li>
-  <li>接近技：辰＝蹴り飛ばして離れた所から2連射／蛇目＝離れた所から煙に消えて背後に現れ斬る（構え中は刺しても効かない）／源＝赤い線の上を突進／鴉＝二段斬り／千面＝化けている間は近づいても正体を見せず、背中を見せると斬る（1太刀目はフェイント）／灰原＝二段突き・社員を人質にとる（回り込んで横か背中から刺す）／狼谷＝居合の二段斬り（間合いが広い）・円月斬り（足元の赤い輪の中を一周斬る）・真空斬り（離れた所へ飛ぶ青白い三日月の斬撃、パリィで返せる）・弧月斬り（回る橙色の斬撃が半円を描いて回り込んでくる。引きつけてダッシュで振り切る）・跳弾を斬り払う・斬られると必ず飛びのく・本気になると抜刀突進、<b>パリィが効かなくなる</b>（よろけた隙に刺す）</li></ul></div>
+  <li>場面ごとに目標がある（全滅・次の部屋へ・終点に着く など）。最後の場面で手下を倒すとボス登場。ボスは近づくと<b>得意の接近技</b>（斬りかかる瞬間にパリィ＝刃返し）</li>
+  <li>接近技：辰＝蹴り飛ばして離れた所から2連射／蛇目＝離れた所から煙に消えて背後に現れ斬る（構え中は刺しても効かない）／源＝赤い線の上を突進／鴉＝二段斬り／千面＝化けている間は近づいても正体を見せず、背中を見せると斬る（1太刀目はフェイント）／灰原＝二段突き・社員を人質にとる（回り込んで横か背中から刺す）／狼谷＝居合の二段斬り（間合いが広い）・円月斬り（足元の赤い輪の中を一周斬る）・真空斬り（離れた所へ飛ぶ青白い三日月の斬撃、パリィで返せる）・弧月斬り（回る橙色の斬撃が半円を描いて回り込んでくる。引きつけてダッシュで振り切る）・跳弾を斬り払う・斬られると必ず飛びのく・本気になると抜刀突進（一気に詰めて一・二・三の三段斬り）、<b>パリィごと斬り捨てる</b>（跳ね返した弾も必ず斬り払う。攻撃の後の隙に刺す）</li></ul></div>
  <div class="zrow">ズーム <input type="range" id="zoomR" min="1" max="3" step="0.05"> <span id="zoomV"></span></div>
   <div class="pbtn"><button class="btn" id="bResume">つづける</button>　<button class="btn sub2" id="bQuit">ステージ選択へ</button></div></div></div>
 <div id="selBg"></div><div id="selO" class="over hide"><div class="tbox" style="max-width:960px"><div class="logo" style="font-size:clamp(24px,6vw,44px)">ステージ選択</div>
@@ -226,7 +224,7 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 </script>
 <script>
 'use strict';
-const VER='v3.46';
+const VER='v3.48';
 const $=id=>document.getElementById(id);
 const clamp=(v,a,b)=>v<a?a:v>b?b:v, lerp=(a,b,t)=>a+(b-a)*t, rnd=(a,b)=>a+Math.random()*(b-a);
 
@@ -513,7 +511,7 @@ function buildTrain(){kLight('train');
  const ft=ctex(128,128,(x,w,h)=>{x.fillStyle='#8e9296';x.fillRect(0,0,w,h);for(let k=0;k<300;k++){x.fillStyle='rgba(255,255,255,.06)';x.fillRect(Math.random()*w,Math.random()*h,2,2)}x.fillStyle='#7a7e84';x.fillRect(0,0,w,3)},[42,3]);
  const fl=mesh(new THREE.PlaneGeometry(TL,6.8),new THREE.MeshLambertMaterial({map:ft}),2,.004,0,false);fl.rotation.x=-Math.PI/2;
  // north wall: window panels between the doors, a header strip over every doorway (the doorway itself is open)
- const winT=ctex(128,64,(x,w,h)=>{x.fillStyle='#e9e4d6';x.fillRect(0,0,w,h);x.fillStyle='#2f8f5a';x.fillRect(0,46,w,4);const g=x.createLinearGradient(0,8,0,40);g.addColorStop(0,'#cfe6f4');g.addColorStop(1,'#8fb4cc');x.fillStyle=g;x.fillRect(8,8,112,32);x.fillStyle='#bdb8aa';x.fillRect(62,8,4,32);x.strokeStyle='#a9a496';x.lineWidth=2;x.strokeRect(8,8,112,32)});
+ const winT=ctex(128,64,(x,w,h)=>{x.fillStyle='#eceeed';x.fillRect(0,0,w,h);x.fillStyle='#13a37e';x.fillRect(0,46,w,4);const g=x.createLinearGradient(0,8,0,40);g.addColorStop(0,'#cfe6f4');g.addColorStop(1,'#8fb4cc');x.fillStyle=g;x.fillRect(8,8,112,32);x.fillStyle='#b8bdc2';x.fillRect(62,8,4,32);x.strokeStyle='#9aa0a6';x.lineWidth=2;x.strokeRect(8,8,112,32)});
  const wallSeg=(a,b)=>{if(b-a<.05)return;const t=winT.clone();t.needsUpdate=true;t.wrapS=THREE.RepeatWrapping;t.repeat.set(Math.max(1,Math.round((b-a)/2.2)),1);box(b-a,2.7,.3,new THREE.MeshLambertMaterial({map:t}),(a+b)/2,1.35,-3.35)};
  const DW=1.3,DOFF=[-7.2,-2.4,2.4,7.2];
  // door leaf: stainless, tall window, black rubber on the meeting edge, a small caution sticker
@@ -523,10 +521,17 @@ function buildTrain(){kLight('train');
    x.fillStyle='#f2c230';x.beginPath();x.arc(s>0?22:42,92,7,0,6.3);x.fill();x.fillStyle='#c0392b';x.fillRect(s>0?17:37,90,10,4);   // 「指をはさまないように」 sticker
    x.fillStyle='rgba(0,0,0,.18)';x.fillRect(0,h-6,w,6)});
  const LT=[leafT(1),leafT(-1)];
+ // v3.48 the pair of LCD screens over every door: route / next stop (green) and an advert
+ // gangway door: stainless, a tall window, a recessed handle
+ const GDT=ctex(64,160,(x,w,h)=>{const g=x.createLinearGradient(0,0,w,0);g.addColorStop(0,'#c6cbcf');g.addColorStop(.5,'#e4e7ea');g.addColorStop(1,'#bcc1c5');x.fillStyle=g;x.fillRect(0,0,w,h);x.fillStyle='#8fa9bb';x.fillRect(12,14,40,70);x.fillStyle='rgba(255,255,255,.35)';x.fillRect(15,17,10,64);x.strokeStyle='#6d7378';x.lineWidth=3;x.strokeRect(12,14,40,70);x.fillStyle='#55595e';x.fillRect(46,92,8,18);x.fillStyle='rgba(0,0,0,.18)';x.fillRect(0,h-6,w,6)});
+ const LCDT=ctex(256,72,(x,w,h)=>{x.fillStyle='#1b1d20';x.fillRect(0,0,w,h);x.fillStyle='#fdfdfb';x.fillRect(6,6,118,60);x.fillStyle='#13a37e';x.fillRect(6,6,118,14);x.fillStyle='#fff';x.font='bold 10px sans-serif';x.fillText('つぎは',10,17);
+  x.fillStyle='#222';x.font='bold 22px sans-serif';x.fillText('灰ヶ浜',14,48);x.fillStyle='#13a37e';x.fillRect(10,56,108,4);
+  const g=x.createLinearGradient(132,6,250,66);g.addColorStop(0,'#2a6fb0');g.addColorStop(1,'#f0a040');x.fillStyle=g;x.fillRect(132,6,118,60);x.fillStyle='rgba(255,255,255,.85)';x.font='bold 14px sans-serif';x.fillText('灰ヶ浜港 再開発',140,40)});
  const DOORS=[],DXL=[],DSL=[],ENT=[],SEATS=[];let wx=X0;
  for(let c=0;c<NC;c++){const cx=carX(c);
   for(const o of DOFF){const x=cx+o;wallSeg(wx,x-DW/2);wx=x+DW/2;
-   box(DW+.1,.6,.3,lam('#e9e4d6'),x,2.4,-3.35);                            // header over the doorway
+   box(DW+.1,.6,.3,lam('#eceeed'),x,2.4,-3.35);                            // header over the doorway
+   {const lc=new THREE.Mesh(new THREE.PlaneGeometry(1.1,.3),new THREE.MeshBasicMaterial({map:LCDT}));lc.position.set(x,2.42,-3.19);scene.add(lc)}   // v3.48 LCD screens over the door
    box(DW+.16,.06,.34,lam('#7a7e84'),x,2.08,-3.35,false);for(const s of [-1,1])box(.08,2.1,.34,lam('#9aa0a6'),x+s*(DW/2+.04),1.05,-3.35,false);   // door frame
    for(const s of [-1,1]){const d=new THREE.Mesh(new THREE.BoxGeometry(DW/2,2.06,.05),new THREE.MeshLambertMaterial({map:LT[s<0?1:0]}));d.position.set(x+s*DW/4,1.03,-3.36);d.userData.keep=1;scene.add(d);DOORS.push(d);DXL.push(x+s*DW/4);DSL.push(s)}
    box(DW,.03,.5,lam('#f0c020'),x,.012,-2.9,false);box(DW,.03,.5,lam('#f0c020'),x,.012,2.9,false);
@@ -534,20 +539,21 @@ function buildTrain(){kLight('train');
    ENT.push([x,-2.3])}
   // long seats between the doors (both sides), short priority seats at the car ends
   const segs=[[-9.75,-7.95],[-6.45,-3.15],[-1.65,1.65],[3.15,6.45],[7.95,9.75]];
-  for(const [a0,b0] of segs){SEATS.push({a:cx+a0,b:cx+b0,side:-1},{a:cx+a0,b:cx+b0,side:1});const a=cx+a0,b=cx+b0,m=(a+b)/2,w=b-a,pr=a0<-9||b0>9;const sc=pr?'#8a4a8a':'#3f62a0';
+  for(const [a0,b0] of segs){SEATS.push({a:cx+a0,b:cx+b0,side:-1},{a:cx+a0,b:cx+b0,side:1});const a=cx+a0,b=cx+b0,m=(a+b)/2,w=b-a,pr=a0<-9||b0>9;const sc=pr?'#3b4f9c':'#2e7560';
    for(const s of [-1,1]){box(w,.42,.55,lam(sc),m,.21,s*2.98);obs(a,b,s<0?-3.4:2.7,s<0?-2.7:3.4)}box(w,.55,.1,lam(sc),m,.65,-3.15);box(w,.5,.12,lam(sc),m,.67,3.22);
-   box(w,.04,.42,lam('#b8bcc2'),m,2.18,-2.95,false);box(.04,.3,.42,lam('#9a9ea4'),m,2.3,-2.95,false)}   // luggage rack (網棚)
+   box(w,.04,.42,lam('#b8bcc2'),m,2.18,-2.95,false);box(.04,.3,.42,lam('#9a9ea4'),m,2.3,-2.95,false);   // luggage rack (網棚)
+   for(const ex of [a+.03,b-.03])for(const s of [-1,1])box(.05,s<0?1.15:.75,.6,lam('#dfe3e6'),ex,s<0?.6:.4,s*2.98)}   // v3.48 big seat-end partitions (south ones low: people stay visible)
   // car number + priority seat signs
   kSign((c+1)+'号車','#1f5f3f','#fff',cx-4.8,2.45,-3.15,1.3,.4);kSign('優先席','#8a4a8a','#fff',cx+8.85,2.45,-3.15,1.2,.4)}
  wallSeg(wx,X1);
  // train ends and gangways (south half low so the people stay visible)
- for(const x of [X0-.15,X1+.15]){box(.3,2.7,3.4,lam('#ddd6c6'),x,1.35,-1.7);box(.3,.55,3.4,lam('#ddd6c6'),x,.27,1.7)}
+ for(const x of [X0-.15,X1+.15]){box(.3,2.7,3.4,lam('#e4e7e8'),x,1.35,-1.7);box(.3,.55,3.4,lam('#e4e7e8'),x,.27,1.7)}
  // v3.17 the train from outside. Head (east, the train runs toward +x) and tail (west) cars end in a closed crew cab with the nose:
  // no cab interior is shown. A removable shell (roofs + south side walls + gangway covers) shows every car from outside before the stage starts;
  // RULES.train fades it out (and pulls the camera in) so the inside appears seamlessly
- const CABL=2.6,cream=lam('#e9e4d6'),grn=lam('#2f8f5a'),roofC=lam('#9aa0a6'),under=lam('#34373c');
+ const CABL=2.6,cream=lam('#cdd1d4'),grn=lam('#13a37e'),blk=lam('#1c1e21'),roofC=lam('#9aa0a6'),under=lam('#34373c');
  // side of a car seen from the south: cream body, green stripe, dark windows, stainless double doors with windows
- const sideT=(len,doors,cab)=>ctex(Math.round(len*48),144,(x,w,h)=>{const m=w/len;x.fillStyle='#e9e4d6';x.fillRect(0,0,w,h);x.fillStyle='#2f8f5a';x.fillRect(0,92,w,10);x.fillStyle='#24603d';x.fillRect(0,102,w,3);
+ const sideT=(len,doors,cab)=>ctex(Math.round(len*48),144,(x,w,h)=>{const m=w/len;{const g0=x.createLinearGradient(0,0,0,h);g0.addColorStop(0,'#dfe2e4');g0.addColorStop(.6,'#c4c9cc');g0.addColorStop(1,'#b3b8bb');x.fillStyle=g0;x.fillRect(0,0,w,h);x.fillStyle='rgba(0,0,0,.05)';for(let i=0;i<w;i+=7)x.fillRect(i,0,1,h)}x.fillStyle='#13a37e';x.fillRect(0,80,w,10);x.fillStyle='#13a37e';x.fillRect(0,4,w,4);
   const glass=(a,b,t,bt)=>{const g=x.createLinearGradient(0,t,0,bt);g.addColorStop(0,'#5b7486');g.addColorStop(1,'#2c3e4c');x.fillStyle=g;x.fillRect(a,t,b-a,bt-t);x.fillStyle='rgba(255,255,255,.16)';x.fillRect(a+3,t+3,(b-a)*.25,bt-t-6);x.strokeStyle='#7d8286';x.lineWidth=2;x.strokeRect(a,t,b-a,bt-t)};
   const dw=1.3*m;let ws=6;
   for(const dx of doors){const c=dx*m;if(c-dw/2-6>ws+20){for(let a=ws;a<c-dw/2-6;a+=2.2*m){const b=Math.min(c-dw/2-6,a+2.2*m-6);if(b-a>12)glass(a,b,22,74)}}
@@ -579,11 +585,21 @@ function buildTrain(){kLight('train');
   for(const [px,pw] of [[SL/2,.24]]){const ct=new THREE.Mesh(new THREE.BoxGeometry(SL,.1,pw),cream);ct.position.set(px,.02,0);sl.add(ct)}
   const rf=new THREE.Mesh(new THREE.BoxGeometry(.3,.12,6.9),cream);rf.position.set(.1,.03,0);sl.add(rf);
   const ds=new THREE.Mesh(new THREE.BoxGeometry(.34,.13,2.4),basic(s>0?'#ffa030':'#202020'));ds.position.set(.32,.05,0);sl.add(ds);   // destination display (lit on the head car)
-  const nx=F+s*1.3;box(1.3,1.0,6.8,cream,F+s*.65,.5,0);box(1.32,.16,6.84,grn,F+s*.65,.72,0,false);
+  const nx=F+s*1.3;box(1.3,1.0,6.8,cream,F+s*.65,.5,0);box(1.32,.16,6.84,grn,F+s*.65,.72,0,false);box(.06,.5,6.5,blk,F+s*1.31,.95,0,false);
   for(const z of [-2.4,2.4]){const lc=s>0?'#fff6c8':'#e02a1e';box(.26,.05,.7,basic(lc),nx-s*.16,1.02,z,false);box(.05,.18,.6,basic(lc),nx+s*.03,.78,z,false);kGlow(nx+s*.2,1.0,z,1.4,s>0?0xfff0b0:0xff3020,.35)}
   box(.18,.4,6.2,lam('#3a3e44'),nx+s*.12,.22,0,false);box(.6,.2,.36,lam('#222'),nx+s*.35,.45,0,false)}
  BX0=Math.max(BX0,X0+.3);BX1=Math.min(BX1,X1-.3);
- for(const g of GX){box(GW+.3,2.6,2.6,lam('#cfc8b8'),g,1.3,-2.05);box(GW+.3,1.1,2.6,lam('#cfc8b8'),g,.55,2.05);obs(g-GW/2-.15,g+GW/2+.15,-3.4,-.75);obs(g-GW/2-.15,g+GW/2+.15,.75,3.4)}   // v3.41: the decorative beam over the gangway (it hid people) removed
+ const GWD=[];
+ // v3.48 rubber bellows (蛇腹) between the cars: dark folded rubber with ribs, framed by the two white car-end walls
+ const BLT=ctex(64,16,(x,w,h)=>{for(let i=0;i<8;i++){const g=x.createLinearGradient(i*8,0,i*8+8,0);g.addColorStop(0,'#1f2124');g.addColorStop(.45,'#4a4e54');g.addColorStop(1,'#1f2124');x.fillStyle=g;x.fillRect(i*8,0,8,h)}}),BLM=new THREE.MeshLambertMaterial({map:BLT});
+ for(const g of GX){for(const s of [-1,1]){box(.15,2.6,2.6,lam('#e4e7e8'),g+s*(GW/2+.075),1.3,-2.05);box(.15,1.1,2.6,lam('#e4e7e8'),g+s*(GW/2+.075),.55,2.05)}
+  box(GW,2.5,2.6,BLM,g,1.25,-2.05);box(GW,1.02,2.6,BLM,g,.51,2.05);
+  obs(g-GW/2-.15,g+GW/2+.15,-3.4,-.75);obs(g-GW/2-.15,g+GW/2+.15,.75,3.4);
+  {const bp=box(GW+.2,.025,1.5,lam('#9ea4a9'),g,.013,0,false);for(let k=-2;k<=2;k++)box(GW+.2,.03,.03,lam('#7b8186'),g,.015,k*.28,false)}   // bridge plate
+  // car-end wall of the west car with its doorway; the gangway door slides north into the wall pocket
+  const ex=g-GW/2+.02;for(const s of [-1,1]){box(.08,s<0?2.3:1.06,.36,lam('#e4e7e8'),ex,s<0?1.15:.53,s*.6);obs(ex-.06,ex+.06,s<0?-.78:.42,s<0?-.42:.78)}
+  box(.1,2.1,.06,lam('#9aa0a6'),ex,1.05,-.43,false);box(.1,2.1,.06,lam('#9aa0a6'),ex,1.05,.43,false);
+  const d=new THREE.Mesh(new THREE.BoxGeometry(.05,1.95,.84),new THREE.MeshLambertMaterial({map:GDT}));d.position.set(ex,.99,0);d.userData.keep=1;scene.add(d);GWD.push({d,x:ex,o:0})}   // v3.41: the decorative beam over the gangway (it hid people) removed
  box(TL+.6,.55,.2,lam('#e9e4d6'),2,.27,3.35);obs(-60,64,3.2,30);obs(-60,64,-30,-3.2);
  // straps: two rails per car over the aisle
  const rail=lam('#c8ccd0'),SX=[];
@@ -592,7 +608,7 @@ function buildTrain(){kLight('train');
  const band=new THREE.InstancedMesh(new THREE.BoxGeometry(.035,.26,.05),lam('#e8e4d6'),SX.length),ring=new THREE.InstancedMesh(new THREE.TorusGeometry(.075,.016,6,14),lam('#f2f0e8'),SX.length);
  band.frustumCulled=ring.frustumCulled=false;scene.add(band);scene.add(ring);
  kSign('灰ヶ浜線　快速','#1f5f3f','#fff',carX(1)+4.8,2.45,-3.15,2.6,.4);
- return {entr:ENT,px:[X0+.6,X1-.6],pz:[-2.15,2.15],noSpot:(x,z)=>GX.some(g=>Math.abs(x-g)<.8),start:[carX(1)+1,0],scroll:[bt,ht],doors:DOORS,doorX:DXL,doorS:DSL,platG:PG,drawSign,seats:SEATS,straps:{band,ring,SX},ext:{g:EXT,m:XM}}}
+ return {entr:ENT,px:[X0+.6,X1-.6],pz:[-2.15,2.15],noSpot:(x,z)=>GX.some(g=>Math.abs(x-g)<.8),start:[carX(1)+1,0],scroll:[bt,ht],doors:DOORS,doorX:DXL,doorS:DSL,platG:PG,drawSign,seats:SEATS,gwd:GWD,straps:{band,ring,SX},ext:{g:EXT,m:XM}}}
 
 /* ---------- a detailed car (body, glass cabin, roof, pillars, wheels with hubs, bumpers, plates, mirrors, head/tail lights).
    Built from boxes, then merged into 2 meshes (lit body + unlit lights) so a car costs 2 draw calls. Faces +x. ---------- */
@@ -913,7 +929,7 @@ function buildHall(){kLight('hall');
   for(const [g,c] of parts){pos.set(g.attributes.position.array,off*3);nor.set(g.attributes.normal.array,off*3);for(let i=0;i<g.attributes.position.count;i++){col[(off+i)*3]=c.r;col[(off+i)*3+1]=c.g;col[(off+i)*3+2]=c.b}off+=g.attributes.position.count;g.dispose()}
   const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pos,3));geo.setAttribute('normal',new THREE.BufferAttribute(nor,3));geo.setAttribute('color',new THREE.BufferAttribute(col,3));geo.computeBoundingSphere();
   const tm=new THREE.Mesh(geo,TBMAT);tm.position.set(x,0,z);tm.castShadow=tm.receiveShadow=true;tm.userData.keep=1;scene.add(tm);
-  const t={x,z,m:tm,cut:0};TBM.push(t);obs(x-1.1,x+1.1,z-1.1,z+1.1);OBS[OBS.length-1].tb=t}
+  const t={x,z,m:tm,cut:0};TBM.push(t);obs(x-1.1,x+1.1,z-1.1,z+1.1);t.ob=OBS[OBS.length-1];t.ob.tb=t}
  // v3.28: the side buffet counters no longer stand in front of the doors (z -3 / 5): guests coming in were squeezed between counter and wall and looked half inside it
  for(const [x,z] of [[-18.5,1],[-18.5,9.6],[22.5,1],[22.5,9.6]]){box(1,.8,5,lam('#f4f2ec'),x,.4,z);for(let k=0;k<4;k++){box(.5,.16,.4,lam('#c8ccd0'),x,.88,z-1.8+k*1.2,false);box(.42,.04,.32,lam(mPick(['#e0a040','#c04030','#80a050','#f0e0c0'])),x,.97,z-1.8+k*1.2,false)}obs(x-.55,x+.55,z-2.55,z+2.55)}
  box(4,1.05,.8,lam('#3a2418'),2,.52,11.8);obs(-.05,4.05,11.35,12.25);for(let k=0;k<12;k++)mesh(new THREE.CylinderGeometry(.04,.03,.18,8),lam(mPick(['#f0d890','#a02030','#e8e8e0'])),.3+k*.32,1.14,11.7,false);kSign('ドリンク','#3a2418','#f6e6b8',2,1.5,12.25,1.4,.34);
@@ -1456,7 +1472,7 @@ const STAGES=[null,
   scenes:[[3,46,'営業部','エレベーターを降りた。社員にまぎれた刺客を探せ',{goal:[24,6.4],glab:'コールセンター →'}],[4,44,'コールセンター','電話の呼び出し音で銃声が聞こえにくい',{ev:'call',goal:[16,-11.8],glab:'物流管理部 →'}],[4,46,'物流管理部','昼休みのチャイム。社員が一斉にエレベーターへ向かう',{ev:'lunch',goal:[-13.5,-11.8],glab:'社長室 →'}],[2,42,'社長室','手下を倒すと社長・灰原が出てくる',{lead:1}]]},
  {name:'ホテル灰ヶ浜 鳳凰の間',time:'夜 19:00',rule:'party',intro:'金庫の帳簿には、今夜の段取りまで書いてあった。会長・狼谷の喜寿祝賀会で、市長と「灰ヶ浜港再開発」を発表する。<br>帳簿は記者席の真柴に託した。招待客は数百人──その中に、会の殺し屋と、最後の刀がいる。',
   tag:'祝賀会',ruleTxt:'立食の祝賀会。招待客にまぎれた刺客を探せ。「乾杯！」の間はみんな立ち止まる──動いている者が刺客。余興の舞台に上がれば宴は台無し、会長と一騎打ち',
-  boss:{name:'灰狼会 会長 狼谷',look:'chf',type:'chief',tip:'日本刀の達人。3方向に散る弾。跳ね返した弾を斬り払う（当たるのは攻撃の直後）。斬られるとすぐ飛びのく。体力が半分を切ると本気（パリィが効かなくなる。よろけた隙に刺せ）',melee:'居合の二段斬り・円月斬り・真空斬り・弧月斬り・抜刀突進',hp:26,appear:'会長・狼谷が舞台から降りてきた！'},aim:.86,
+  boss:{name:'灰狼会 会長 狼谷',look:'chf',type:'chief',tip:'日本刀の達人。3方向に散る弾。跳ね返した弾を斬り払う（当たるのは攻撃の直後）。斬られるとすぐ飛びのく。体力が半分を切ると本気（パリィごと斬り捨てる。攻撃の後の隙に刺せ）',melee:'居合の二段斬り・円月斬り・真空斬り・弧月斬り・抜刀突進（三段斬り）',hp:26,appear:'会長・狼谷が舞台から降りてきた！'},aim:.86,
   scenes:[[2,62,'開宴','招待客にまぎれた刺客を探せ'],[3,64,'乾杯','「乾杯！」の間はみんな立ち止まる。動いている者を探せ',{ev:'toast'}],[3,66,'余興','会長が日本刀の腕前を披露する。刺客を片づけて舞台へ',{ev:'show',goal:[2,-9.6],glab:'舞台へ →'}],[0,0,'一騎打ち','祝いの席は台無しだ。会長・狼谷と一騎打ち',{ev:'duel',lead:1}]]}];
 const STG=STAGES[SID],HARD=!!(GO&&GO.hard);
 // scenes (場面): [assassins, crowd, name, subtitle, options{ev,lead,goal,surv,guards,zone,win}]
@@ -1488,7 +1504,7 @@ function shake(v){G.shake=Math.max(G.shake,v)}
 function slowmo(k,t){G.slow=k;G.slowT=t}
 const KN=TOUCH?{act:'右タップ',dash:'右スワイプ',thr:'右側を',grab:'「掴む」'}:{act:'［Space］',dash:'［Q］',thr:'［F］',grab:'［E］'};
 const HINT={
- aim:'赤い光＝どこかから狙われている！ 縮む輪が白い輪に重なった瞬間に'+KN.act+'でドスパリィ。撃った殺し屋は正体がばれる',
+ aim:'赤い光＝どこかから狙われている！ 赤い線が赤に変わったら撃ってくる。その瞬間に'+KN.act+'でドスパリィ。撃った殺し屋は正体がばれる',
  cover:'射線に人や物があると、殺し屋は撃てずに待つ。陰から出た瞬間に撃ってくる──そこをパリィで返せ！',
  dash:KN.dash+'のダッシュ中は、弾をすり抜けられる',
  stab:'近づいて'+KN.act+'でドスを刺す。頭上のゲージが0で撃破',
@@ -1499,13 +1515,13 @@ const HINT={
  disguise:'ボスが通行人に触れて、そっくりに化けた！ どちらが本物か分からない。間違えて切ると民間人を傷つける',
  bait:'誘いパリィ！ わざと陰から出て撃たせ、跳ね返すと大ダメージ＆高得点',
  lost:'時間がたつと、殺し屋はまた人混みにまぎれる',
- b_burst:'早撃ちの辰は3連射してくる。1発ずつ輪が重なる瞬間にパリィ',
+ b_burst:'早撃ちの辰は3連射してくる。1発ずつ撃たれる瞬間にパリィ',
  b_smoke:'煙幕の蛇目は、攻撃されると煙幕を張って消える。煙の中は射線が通らない──晴れた瞬間に注意',
  b_deba:'出刃の源は銃ではなく出刃包丁を投げてくる。人の頭上を越えるので、人混みに隠れても防げない！ パリィで投げ返すか、トランクで受けろ',
  b_dual:'二丁の鴉は狙いが速く、2連射してくる。1発目を返しても2発目に気をつけろ',
  b_disg:'千面は攻撃されると近くの客に触れて、そっくりに化ける。化けている間は近づいても正体を見せない──背中を見せると斬りかかってくる。間違えて切ると民間人を傷つける',
  quiet:'近づくと撃つのをやめ、通行人のふりをする殺し屋もいる。離れた所で撃たせて正体を見抜け',
- knife:'ボスは近づくと得意の接近技を使う！ 輪が重なる瞬間にパリィで「刃返し」。ダッシュやトランクでも防げる',
+ knife:'ボスは近づくと得意の接近技を使う！ 斬りかかる瞬間にパリィで「刃返し」。ダッシュやトランクでも防げる',
  k_burst:'蹴り離し→抜き撃ち！ 辰は近づくと蹴り飛ばし、離れた所から2連射。蹴りはパリィ・ダッシュ・トランクで防げる。続く2連射は赤い線を見てパリィ',
  k_smoke:'煙遁・背後斬り！ 蛇目は離れた所から煙に消え、背後に現れて斬る。構え中は煙で刺しても手応えなし。振り向いてトランク／パリィ（刃返し）／ダッシュで。斬った後はまた煙に消える',
  k_deba:'ぶちかまし！ 源は地面の赤い線の上を突進してくる。横へよけるかダッシュ。トランクで受け止めても押し返される。かわすと源はよろけてスキだらけ',
@@ -1537,13 +1553,13 @@ const HINT={
  r_show:'余興：客が舞台の前に集まる。刺客を片づけたら舞台へ上がれ',
  r_duel:'一騎打ち：会長は居合の二段斬り・円月斬り・真空斬り・弧月斬り。跳ね返した弾を刀で斬り払う──当たりやすいのは会長が斬りかかった直後。斬られると必ず飛びのく',
  r_deflect:'斬り払われた！ 会長が構えている間は跳弾が当たりにくい。斬りかかってきた直後か、よろけた所を狙え',
- r_nopar:'本気の会長にはパリィ（刃返し・跳弾）が効かない。よろけている間にドスで刺せ',
- r_ph2:'会長が本気になった。パリィはもう効かない──刃返しや跳弾でよろけさせ、その隙にドスで刺せ。離れていても赤い線の上を一気に斬り込んでくる（抜刀突進）',
- b_chief:'会長・狼谷：日本刀の達人。3方向に散る弾を撃ち、跳ね返した弾は刀で斬り払う。居合は二段斬り。斬られると必ず飛びのいて間合いを取る。体力が半分を切るとパリィが効かなくなる',
+ r_nopar:'本気の会長はパリィごと斬り捨てる。パリィせず、ダッシュかトランクでしのぎ、攻撃の後の隙にドスで刺せ',
+ r_ph2:'会長が本気になった。パリィごと斬り捨ててくる（跳ね返した弾も必ず斬り払う）──ダッシュとトランクでしのぎ、攻撃の後の隙にドスで刺せ。離れていても一気に詰めて一・二・三の三段斬り（抜刀突進）',
+ b_chief:'会長・狼谷：日本刀の達人。3方向に散る弾を撃ち、跳ね返した弾は刀で斬り払う。居合は二段斬り。斬られると必ず飛びのいて間合いを取る。体力が半分を切るとパリィごと斬り捨てる',
  k_en:'円月斬り！ 足元の赤い輪の中はすべて斬られる。輪の外へダッシュで逃げるか、斬る瞬間にパリィ',
  r_arc:'弧月斬り！ 回転する橙色の斬撃が会長の前を横切り、大きく半円を描いて追いかけてくる（テーブルも真っ二つ）。引きつけてダッシュで振り切れ。来る向きへのガード・パリィも効く（本気になると左右から2枚）',
  r_wave:'真空斬り！ 離れていても青白い三日月の斬撃が床を飛んでくる。パリィで跳ね返せ（本気になると3方向）',
- k_chief:'居合！ 会長は離れた所から一気に踏み込んで斬る。輪が重なる瞬間にパリィ',
+ k_chief:'居合！ 会長は離れた所から一気に踏み込んで斬る。斬りかかる瞬間にパリィ',
  k_disg:'フェイント斬り！ 千面は1度目の振りかぶりがフェイント。あわてて空振りせず、本命の2太刀目にパリィ',
 };
 const HSEEN={};let TQ=[],toastT=0;
@@ -1749,7 +1765,8 @@ function tatsuKick(a){const l=dist(a,P)||1,kx=(P.pos.x-a.pos.x)/l,kz=(P.pos.z-a.
   else if(!(P.inv>0)){for(let i=0;i<5;i++){P.pos.x+=kx*.44;P.pos.z+=kz*.44;pushOut(P.pos,.3)}P.stun=Math.max(P.stun,.3);shake(.25);S3.hit();pop('蹴り飛ばされた！','#ff8a6a',P.pos,80)}}
  stepMove(a.pos,-kx*.8,-kz*.8,.3)
  a.state='aim';a.aimT=.55*(HARD?.85:1);a.blkT=0;a.burst=1;S3.warn();pop('抜き撃ち！','#ff5a4a',a.pos,110)}
-function knifeParry(a){const perf=P.parryAge<=.14;G.parries++;if(perf)G.perfects++;G.kParry=(G.kParry||0)+1;comboUp();
+function parryCut(a){P.parryT=0;spark((a.pos.x+P.pos.x)/2,1,(a.pos.z+P.pos.z)/2,26,0xffffff,6,.3);S3.parry(false);shake(.35);flash(.2);pop('パリィごと斬り捨てられた！','#ff5a4a',P.pos,95);hint('r_nopar');if(!(P.inv>0))hurt('knife')}
+function knifeParry(a){if(noPar(a)){parryCut(a);return}const perf=P.parryAge<=.14;G.parries++;if(perf)G.perfects++;G.kParry=(G.kParry||0)+1;comboUp();
  gain(perf?560:380,(perf?'PERFECT ':'')+'刃返し!',P.pos,'#ffd84a',80);S3.parry(perf);spark((a.pos.x+P.pos.x)/2,.8,(a.pos.z+P.pos.z)/2,30,0xffd84a,6);
  G.hs=.15;slowmo(.22,1);shake(.3);flash(.4);P.parryT=0;P.parryHit=true;startSwing(null,.12);
  if(!noPar(a))pop('-'+(perf?2:1),'#ffd84a',a.pos,110);dmg(a,perf?2:1,'kparry',1.8,'刃返し!')}
@@ -2160,7 +2177,7 @@ function updHUD(){if(G.mode==='title')return;
  if(!HUDC.tt){HUDC.tt=1;$('tThrow').classList.remove('hide')}
  // parry ring
  const pr=$('pr'),th=G.mode==='play'&&!G.endT?threat():null;
- if(th&&th.t<1.6){const [sx,sy]=scr(P.pos.clone().add(V3(0,1,0)));pr.style.left=sx+'px';pr.style.top=sy+'px';const r=32+th.t*120;const rg=pr.querySelector('.rg');rg.style.width=rg.style.height=(r*2)+'px';pr.classList.toggle('blk',!!th.blk);pr.querySelector('.lb').style.top=(th.blk?r+8:40)+'px';pr.classList.toggle('rdy',!!(th.blk&&th.a&&th.a.aimT<=0));pr.querySelector('.lb').textContent=th.blk?(th.a&&th.a.aimT<=0?'待ち構え中！ 陰から出たら撃ってくる':'射線ブロック中'):th.t<.17?'今！':th.k?KLAB(th.a):'';pr.classList.remove('hide')}else pr.classList.add('hide');
+ if(th&&th.t<1.6){const [sx,sy]=scr(P.pos.clone().add(V3(0,1,0)));pr.style.left=sx+'px';pr.style.top=sy+'px';const r=40;const rg=pr.querySelector('.rg');rg.style.width=rg.style.height=(r*2)+'px';pr.classList.toggle('blk',!!th.blk);pr.querySelector('.lb').style.top=(th.blk?r+8:40)+'px';pr.classList.toggle('rdy',!!(th.blk&&th.a&&th.a.aimT<=0));pr.querySelector('.lb').textContent=th.blk?(th.a&&th.a.aimT<=0?'待ち構え中！ 陰から出たら撃ってくる':'射線ブロック中'):th.t<.17?'今！':th.k?KLAB(th.a):'';pr.classList.remove('hide')}else pr.classList.add('hide');
  // prompt
  const pe=$('prompt');let a=null,txt='';
  if(G.mode==='play'&&!G.endT){a=meleeTarget();if(a&&civBetween(a))txt='間に人がいる！'}   // v3.16: no 「刺す」 prompt any more; only warn when a passer-by is in the way
@@ -2228,7 +2245,7 @@ function showResult(){if(G.mode==='result')return;
  let rk=G.clear?rankOf(G.score):'C';if(G.clear&&G.cont>0&&RANKV[rk]>2)rk='B';   // continued runs cannot reach A/S
  const nb=G.clear&&G.score>prev.s;let firstEnd=false,unlock=false;
  if(G.clear&&!DEV){if(nb)SV[BK][SID]={s:G.score,r:rk};if(SID<10&&SV.open<SID+1){SV.open=SID+1;unlock=true}if(SID===10){if(!SV.end)firstEnd=true;SV.end=true;SV.hard=true}storeSave(SV)}
- const com=G.clear?{S:'完璧。誰も、何が起きたか気づかなかった。',A:'見事。プロの手口を、ドス一本で上回った。',B:'生還。陰から出て撃たせ、跳ね返せばもっと早く片づく。',C:'生還！ 次は被弾を減らそう。'}[rk]:G.escaped?'灰原に逃げられた……。金庫を開けている4秒がチャンス。組長室に入ったら真っ先に灰原へ。':G.civDead?(G.kidHurt?'子どもにけがをさせてしまった……。子どものそばでドスを振るな。':'民間人を2度切りつけ、死なせてしまった……。ドスはむやみに振り回すな。'):'倒れた……。人混みの陰に隠れ、わざと出て撃たせ、輪が重なる瞬間にパリィ。';
+ const com=G.clear?{S:'完璧。誰も、何が起きたか気づかなかった。',A:'見事。プロの手口を、ドス一本で上回った。',B:'生還。陰から出て撃たせ、跳ね返せばもっと早く片づく。',C:'生還！ 次は被弾を減らそう。'}[rk]:G.escaped?'灰原に逃げられた……。金庫を開けている4秒がチャンス。組長室に入ったら真っ先に灰原へ。':G.civDead?(G.kidHurt?'子どもにけがをさせてしまった……。子どものそばでドスを振るな。':'民間人を2度切りつけ、死なせてしまった……。ドスはむやみに振り回すな。'):'倒れた……。人混みの陰に隠れ、わざと出て撃たせ、撃たれる瞬間にパリィ。';
  const row=(a,b)=>'<tr><td>'+a+'</td><td>'+b+'</td></tr>';
  let btn='';
  if(G.clear){if(SID<10)btn+='<button class="btn" onclick="goStage('+(SID+1)+')">次のステージへ</button> ';else btn+='<button class="btn" onclick="replayEnding()">エンディングを見る</button> ';btn+='<button class="btn sub2" onclick="goStage('+SID+')">もう一度</button> '}
@@ -2474,6 +2491,10 @@ RULES.train={v:1,stopT:0,lurchT:9,warn:false,lx:0,ld:1,ph:0,shT:2,
     o.position.set(x+sa*.355,2.36-ca*.355,z);o.updateMatrix();S.ring.setMatrixAt(i,o.matrix);i++}
    S.band.instanceMatrix.needsUpdate=S.ring.instanceMatrix.needsUpdate=true}
   M.scroll[0].offset.x+=this.v*dt*2.2;M.scroll[1].offset.x+=this.v*dt*.05;
+  // v3.48 gangway doors: open when someone comes within about a step (1 m) of the doorway, close again once nobody is within 1.5 m
+  if(M.gwd)for(const w of M.gwd){let near=0,mid=0;const ck=p=>{const d=Math.max(Math.abs(p.x-w.x),Math.abs(p.z));if(d<1)near=1;else if(d<1.5)mid=1};ck(P.pos);for(const a of PEOPLE)ck(a.pos);for(const a of HITS)if(a.state!=='down')ck(a.pos);
+   const tg=near?1:mid?(w.tg||0):0;if(tg!==(w.tg||0)&&live&&Math.hypot(w.x-P.pos.x,P.pos.z)<9){const A=AC;if(A){const t0=A.currentTime;noteAt(tg?520:380,t0,.12,'triangle',.012);noteAt(tg?300:220,t0+.08,.14,'sine',.012)}}
+   w.tg=tg;w.o+=(tg-w.o)*Math.min(1,dt*7);w.d.position.z=-w.o*.82}
   const op=this.stopT>.6&&this.stopT<4.6?.62:0;M.doors.forEach((d,k)=>{d.matrixAutoUpdate=true;d.position.x+=(M.doorX[k]+op*M.doorS[k]-d.position.x)*Math.min(1,dt*5)});   // double doors slide apart into the wall
   // the station slides in while braking (stops exactly at the doors) and slides away on departure: same speed as the ballast scroll (9.6 m/s at full speed)
   if(M.platG){this.px-=this.v*9.6*dt;M.platG.visible=Math.abs(this.px)<80;M.platG.position.x=this.px}
@@ -2763,13 +2784,13 @@ RULES.party={
  cleared(){if(this.ev==='show'){bub({pos:V3(this.cs.position.x,.56,this.cs.position.z)},'……祝いの席を、よう汚してくれたのう');for(const a of PEOPLE)if(!a.flee)notice(a);shake(.25)}},
  spawned(a){if(!a.leader)return;a.sc=1.1;a.spr.scale.set(1.36*a.sc,2.04*a.sc,1);a.sh.scale.setScalar(a.sc);a.pos.set(this.cs.position.x,0,-9.4);   // v3.45 the chairman is 1.1x bigger
  a.sp=1.9;a.rev=999;this.cs.visible=false;this.kat.visible=false;bub(a,'表へ出るまでもない。ここで斬る');hint('b_chief')},
- refHit(h,b){if(h.btype!=='chief'||(h.state!=='lurk'&&h.state!=='aim'&&h.state!=='evade'))return false;if(Math.random()>(h.ph2?.8:.6))return false;   // he cuts the bounced shot out of the air
+ refHit(h,b){if(h.btype!=='chief')return false;if(!h.ph2&&((h.state!=='lurk'&&h.state!=='aim'&&h.state!=='evade')||Math.random()>.6))return false;   // he cuts the bounced shot out of the air (v3.48 本気: every time)
   // v3.23: make it unmistakable -- a white slash arc, the shot bursts apart, a clang with a short hit-stop, big text and a taunt
   h.kSw=.22;h.dir=b.x>=h.pos.x?1:-1;dSlashT=.35;dSlash.position.set((h.pos.x+b.x)/2,1.15,(h.pos.z+b.z)/2);dSlash.scale.setScalar(2.6);dSlash.material.rotation=(h.dir>0?0:Math.PI)+rnd(-.3,.3);dSlash.material.opacity=1;dSlash.visible=true;
   S3.swish();S3.parry(true);spark(b.x,1.15,b.z,34,0xffffff,7,.35);spark(b.x,1.15,b.z,14,b.wave?0xcfe8ff:0xff9a5a,5,.3);G.hs=Math.max(G.hs,.14);shake(.3);flash(.18);
   pop('斬り払われた！','#ffffff',h.pos,135);const pd=$('pops').lastChild;if(pd){pd.style.fontSize='2.1em';pd.style.textShadow='0 0 8px #000,0 0 14px #8fd0ff'}
   if(Math.random()<.5)setTimeout(()=>{if(h.state!=='down')bub(h,pick(['甘いわ','見えとるぞ','その程度か','効かん']))},250);hint('r_deflect');return true},
- threat(){const a=HITS.find(h=>h.state==='iaiW');if(a)return {t:a.iT+Math.max(0,dist(a,P)-.8)/7.5,blk:false,a,k:true};const e=HITS.find(h=>h.state==='enW'&&dist(h,P)<3.4);return e?{t:e.enT,blk:false,a:e,k:true}:null},
+ threat(){const a=HITS.find(h=>h.state==='iaiW'||h.state==='rush'||h.state==='cmb');if(a)return {t:a.state==='cmb'?a.cmT:(a.state==='iaiW'?a.iT:0)+Math.max(0,dist(a,P)-1.3)/9,blk:false,a,k:true};const e=HITS.find(h=>h.state==='enW'&&dist(h,P)<3.4);return e?{t:e.enT,blk:false,a:e,k:true}:null},
  // the chairman's blade: some of his close-range cuts become 円月斬り (a full circle around him)
  knife(a){if(a.btype!=='chief'||a.enCD>0||Math.random()>.4)return false;a.state='enW';a.enT=.85*(HARD?.88:1);a.moving=false;a.laser.visible=false;pop('円月斬り……！','#ff8a6a',a.pos,125);S3.warn();hint('k_en');return true},
  enHit(a){eSlashT=.3;eSlash.position.set(a.pos.x,1.0,a.pos.z);eSlash.scale.setScalar(6.2);eSlash.material.rotation=G.t;eSlash.visible=true;S3.swish();shake(.2);
@@ -2806,17 +2827,35 @@ RULES.party={
   for(let s=0;s<2;s++){const ix=L[s],n=ix.length*3,p=new Float32Array(n*3),q=new Float32Array(n*3),c=new Float32Array(n*3);let k=0;
    for(const i of ix){p.set(P0.subarray(i,i+9),k);q.set(N0.subarray(i,i+9),k);c.set(C0.subarray(i,i+9),k);k+=9}
    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));g.setAttribute('normal',new THREE.BufferAttribute(q,3));g.setAttribute('color',new THREE.BufferAttribute(c,3));g.computeBoundingSphere();
-   const G0=new THREE.Group();G0.position.set(t.x,0,t.z);const m=new THREE.Mesh(g,t.m.material);m.castShadow=m.receiveShadow=true;G0.add(m);
-   const sg=s?-1:1,f=new THREE.Mesh(new THREE.PlaneGeometry(ch,.77),lam('#e2dccd'));f.material.side=THREE.DoubleSide;f.rotation.y=ang;f.position.set(nx*(o+sg*.004),.39,nz*(o+sg*.004));G0.add(f);
-   scene.add(G0);t.h.push({G:G0,s:sg,t:0})}
+   // v3.47: each half tips over its outer bottom edge (pivot), so it never sinks into the floor while it is blown away
+   const sg=s?-1:1,R=1.12,G0=new THREE.Group();G0.position.set(t.x+nx*sg*R,0,t.z+nz*sg*R);
+   const mm=t.m.material.clone(),fm=new THREE.MeshLambertMaterial({color:'#e2dccd',side:THREE.DoubleSide});
+   const m=new THREE.Mesh(g,mm);m.castShadow=m.receiveShadow=true;m.position.set(-nx*sg*R,0,-nz*sg*R);G0.add(m);
+   const f=new THREE.Mesh(new THREE.PlaneGeometry(ch,.77),fm);f.rotation.y=ang;f.position.set(nx*(o+sg*.004)-nx*sg*R,.39,nz*(o+sg*.004)-nz*sg*R);G0.add(f);
+   scene.add(G0);t.h.push({G:G0,s:sg,t:0,ms:[mm,fm],m,f})}
   scene.remove(t.m);t.nx=nx;t.nz=nz;t.ux=b.dx;t.uz=b.dz;
   // the cut itself: a white flash line along the blade, chips of wood and food, a clean "zan" sound
   dSlashT=.3;dSlash.position.set(t.x+nx*o,.9,t.z+nz*o);dSlash.scale.setScalar(2.8);dSlash.material.rotation=wvAngle(b);dSlash.material.opacity=1;dSlash.visible=true;
   spark(t.x+nx*o,.8,t.z+nz*o,26,0xffffff,5,.35);spark(t.x+nx*o,.85,t.z+nz*o,14,0xf0c040,4,.4);spark(t.x+nx*o,.85,t.z+nz*o,10,0xe05a40,4,.4);shake(.12);
   {const A=AC;if(A){const t0=A.currentTime;noteAt(1800,t0,.05,'sawtooth',.025);noteAt(260,t0+.03,.18,'square',.03);noteAt(140,t0+.12,.25,'triangle',.04)}}
   if(!this.cutPop||G.t-this.cutPop>6){this.cutPop=G.t;pop('真っ二つ！','#ffe0a0',V3(t.x,1,t.z),115)}},
- tblUpd(dt){const T=MAPDEF.tblm;if(!T)return;for(const t of T)if(t.h)for(const h of t.h){if(h.t>=1)continue;h.t=Math.min(1,h.t+dt/.45);const e=1-Math.pow(1-h.t,3),G0=h.G;
-   G0.position.set(t.x+t.nx*h.s*.28*e,-.04*e,t.z+t.nz*h.s*.28*e);G0.setRotationFromAxisAngle(_tbAx.set(t.ux,0,t.uz),h.s*.42*e)}},
+ // v3.47: the halves are blown apart (a hop, 0.9 m out, tipped ~75 deg onto the floor), lie there 2 s, fade out over 1 s and are gone --
+ // the table's obstacle goes with them, so the hall slowly opens up as the duel goes on
+ tblUpd(dt){const T=MAPDEF.tblm;if(!T)return;for(const t of T){if(!t.h||t.gone)continue;let done=0;
+   for(const h of t.h){h.t+=dt;const G0=h.G,RR=1.12,u=Math.min(1,h.t/.55),e=1-Math.pow(1-u,3),sl=.9*e;
+    G0.position.set(t.x+t.nx*h.s*(RR+sl),.32*Math.sin(Math.PI*u),t.z+t.nz*h.s*(RR+sl));G0.setRotationFromAxisAngle(_tbAx.set(t.ux,0,t.uz),h.s*1.3*e);if(h.t<.95)R.shadowMap.needsUpdate=true;   // the shadow map is static (perf): refresh it while the halves fly
+    if(h.t>2.55){if(!h.fd){h.fd=1;for(const m of h.ms){m.transparent=true;m.depthWrite=false;m.needsUpdate=true}h.m.castShadow=false;R.shadowMap.needsUpdate=true}const a=Math.max(0,1-(h.t-2.55)/1);for(const m of h.ms)m.opacity=a;if(a<=0)done++}}
+   if(done===t.h.length){t.gone=1;for(const h of t.h){scene.remove(h.G);h.m.geometry.dispose();h.f.geometry.dispose();for(const m of h.ms)m.dispose()}t.h=null;const i=OBS.indexOf(t.ob);if(i>=0)OBS.splice(i,1);R.shadowMap.needsUpdate=true}}},
+ // v3.48 one cut of the 三段斬り after the 抜刀突進: a step in, a big slash; dash = dodge, briefcase from the front = blocked,
+ // a parry is cut down with the hero (本気 only uses this move)
+ cmbHit(a,k){const l=dist(a,P)||1,ux=(P.pos.x-a.pos.x)/l,uz=(P.pos.z-a.pos.z)/l;if(l>1)stepMove(a.pos,ux*.35,uz*.35,.3);
+  a.kSw=.18;eSlashT=.2;eSlash.position.set(a.pos.x+ux*.8,1.05,a.pos.z+uz*.8);eSlash.scale.setScalar(2.1);eSlash.material.rotation=(a.dir>0?0:Math.PI)+[.5,-.5,0][k]*a.dir;eSlash.visible=true;S3.swish();shake(.1);
+  pop(['一！','二！','三！'][k],'#ff8a6a',a.pos,120+k*10);
+  if(dist(a,P)>2.3||G.mode!=='play'||G.endT)return;
+  if(P.parryT>0){knifeParry(a);return}
+  if(P.dashT>0){G.dodges++;comboUp();gain(120,'回避!',P.pos,'#80e6ff',60);return}
+  if(P.guard&&P.guardT>.08&&guardFaces(a.pos.x-P.pos.x,a.pos.z-P.pos.z)){G.guards++;spark(P.pos.x+P.dir*.4,1.1,P.pos.z,14,0xffe0a0,4,.25);S3.hit();shake(.15);pop('ガキン！','#ffe0a0',P.pos,70);P.guardHit=.15;return}
+  if(P.inv>0)return;hurt('knife')},
  // v3.46: every 4th gun attack of the chairman is a 弧月斬り instead (called from startAim)
  arcAim(a){if(a.btype!=='chief'||a.state!=='lurk'||G.mode!=='play')return false;a.gunN=(a.gunN||0)+1;if(a.gunN%4||dist(a,P)<2.5)return false;
   a.state='arW';a.arT=.75*(HARD?.88:1);a.moving=false;if(a.laser)a.laser.visible=false;pop('弧月斬り……！','#ffc070',a.pos,125);S3.warn();hint('r_arc');return true},
@@ -2868,11 +2907,15 @@ RULES.party={
    if(a.arCD===undefined)a.arCD=rnd(3,5);if(a.arCD>0)a.arCD-=dt;
    if(a.state==='lurk'&&live&&!(a.arCD>0)&&a.lurkT>.2){const d0=dist(a,P);if(d0>3.5&&d0<10&&Math.random()<dt*1.3){a.state='arW';a.arT=.75*(HARD?.88:1);a.moving=false;pop('弧月斬り……！','#ffc070',a.pos,125);S3.warn();hint('r_arc')}}
    if(a.state==='arW'){a.moving=false;a.dir=P.pos.x>=a.pos.x?1:-1;a.arT-=dt;if(Math.random()<.9)spark(a.pos.x+rnd(-.7,.7),rnd(.5,1.7),a.pos.z+rnd(-.4,.4),1,Math.random()<.5?0xffc070:0xffe0a0,1.5,.35);a.kSw=Math.max(a.kSw||0,.05);if(a.arT<=0){this.arc(a);a.state='cool';a.coolT=.7;a.arCD=rnd(5,7);a.wvCD=Math.max(a.wvCD||0,2)}}
-   if(!a.ph2&&a.hp<=a.hpMax/2){a.ph2=1;a.sp=2.3;banner('会長、本気','パリィが効かない──よろけた隙に刺せ');shake(.3);S3.warn();hint('r_ph2')}
+   if(!a.ph2&&a.hp<=a.hpMax/2){a.ph2=1;a.sp=2.3;banner('会長、本気','パリィごと斬り捨ててくる──攻撃の後の隙に刺せ');shake(.3);S3.warn();hint('r_ph2')}
    if(a.iaiCD>0)a.iaiCD-=dt;if(a.ph2&&a.knifeCD>1.5)a.knifeCD=1.5;
    const dh=dist(a,P);
    if(a.ph2&&a.state==='lurk'&&live&&a.knifeCD<=0&&!(a.iaiCD>0)&&dh>3.4&&dh<7.5){a.state='iaiW';a.iT=.7*(HARD?.85:1);const l=dh||1;a.chD=[(P.pos.x-a.pos.x)/l,(P.pos.z-a.pos.z)/l];a.dir=a.chD[0]>=0?1:-1;a.moving=false;pop('抜刀……！','#ff8a6a',a.pos,125);S3.warn()}
-   if(a.state==='iaiW'){a.moving=false;a.iT-=dt;if(a.iT<=0){a.state='charge';a.chT=.55;a.chHit=false;a.knifeCD=rnd(1.8,2.4);a.iaiCD=rnd(4,6);S3.swish();shake(.12)}}}}};
+   if(a.state==='iaiW'){a.moving=false;a.iT-=dt;if(a.iT<=0){a.state='rush';a.chT=.85;a.knifeCD=rnd(1.8,2.4);a.iaiCD=rnd(4,6);S3.swish();shake(.12)}}
+   // v3.48 抜刀突進 = he dashes all the way up to the hero (following him), then cuts three times: 一・二・三, then a real opening
+   if(a.state==='rush'){a.chT-=dt;a.moving=true;a.anim=(a.anim||0)+dt*14;const l=dist(a,P)||1,ux=(P.pos.x-a.pos.x)/l,uz=(P.pos.z-a.pos.z)/l;a.dir=ux>=0?1:-1;a.kSw=Math.max(a.kSw||0,.05);
+    if(l<1.4||a.chT<=0){a.state='cmb';a.cmK=0;a.cmT=.12;a.moving=false}else{stepMove(a.pos,ux*9*dt,uz*9*dt,.3);if(Math.random()<.7)spark(a.pos.x-ux*.4,rnd(.4,1.4),a.pos.z-uz*.4,1,0xff8a6a,2,.25)}}
+   if(a.state==='cmb'){a.moving=false;a.dir=P.pos.x>=a.pos.x?1:-1;a.cmT-=dt;if(a.cmT<=0){this.cmbHit(a,a.cmK++);if(a.cmK>=3){a.state='cool';a.coolT=1.2*(HARD?.85:1)}else a.cmT=.3*(HARD?.9:1)}}}}};
 
 const _tbAx=new THREE.Vector3();
 const WVGEO=new THREE.BoxGeometry(.22,.06,1.5),WVMAT=new THREE.MeshBasicMaterial({color:0xeaf6ff,transparent:true,opacity:.85});
