@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>サイレント・ラッシュ v3.50</title>
+<title>サイレント・ラッシュ v3.51</title>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:#111;font-family:"BIZ UDPGothic","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;color:#fff;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -61,6 +61,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:#111;font-family:"BIZ 
 #pr .tg,#pr .rg{position:absolute;border-radius:50%;transform:translate(-50%,-50%)}
 #pr .tg{display:none}
 #pr .rg{border:4px solid #ff3a2a;box-shadow:0 0 10px #ff3a2a}
+#pr.now .rg{border-width:7px;background:rgba(255,58,42,.28);box-shadow:0 0 22px #ff3a2a,0 0 8px #fff}
+#pr.now .lb{color:#fff;font-size:17px}
 #pr .lb{position:absolute;transform:translate(-50%,0);top:40px;white-space:nowrap;font-weight:900;font-size:13px;color:#fff;text-shadow:0 2px 3px #000}
 #pr.rdy .lb{color:#ffc070}
 .hpb{position:fixed;transform:translate(-50%,-100%);display:flex;gap:2px;padding:2px;background:rgba(0,0,0,.7);border-radius:4px;pointer-events:none}
@@ -184,7 +186,7 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <div id="title" class="over"><div class="tbox">
  <div class="logo">サイレント・ラッシュ</div>
  <div class="sub">ドス一本で、殺し屋を止めろ</div>
- <div class="ver">v3.50 ／ 全10ステージ</div>
+ <div class="ver">v3.51 ／ 全10ステージ</div>
  <div class="desc">組を抜けて営業マンになった元ヤクザの男。灰狼会は彼を消すため、<b>殺し屋たち</b>とその手下を街に放った。<br>
  殺し屋は人混みにまぎれ、<b>サイレンサー付きの銃</b>で狙ってくる。武器は懐に隠した<b>ドス</b>一本。<br>
  殺し屋は<b>射線に人や物があると撃てない</b>。陰から出て<b>わざと撃たせ、パリィで跳ね返せ</b>。<br>
@@ -201,7 +203,7 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   <div class="mh">このステージ</div><div id="stRule"></div>
   <div class="mh">ルール</div>
   <ul><li>殺し屋は人混みにまぎれて撃ってくる。<b>間に人や物があると撃てない</b></li>
-  <li>撃たれる瞬間に<b>ドスでパリィ</b>→弾を跳ね返す。わざと撃たせると大ダメージ</li>
+  <li>主人公を囲む<b>赤い輪</b>が縮みきって光った瞬間（今！）に<b>ドスでパリィ</b>→弾を跳ね返す。わざと撃たせると大ダメージ</li>
   <li>撃ってきた殺し屋は少しの間正体が見える（すぐ近くにいる間は見失わない）。近づいて<b>刺す</b>──少し離れていても踏み込んで刺す。刺された殺し屋は後ろへ下がるので、もう一度踏み込む</li>
   <li><b>空振り・間にいる人・相手に密着した人は切ってしまう</b>。同じ人を2回、子どもは1回でゲームオーバー</li>
   <li>トランクは黄色い盾の向き（8方向）を防ぐ。構え中は移動キーで向きを変える（動きは遅い）</li>
@@ -233,7 +235,7 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 </script>
 <script>
 'use strict';
-const VER='v3.50';
+const VER='v3.51';
 const $=id=>document.getElementById(id);
 const clamp=(v,a,b)=>v<a?a:v>b?b:v, lerp=(a,b,t)=>a+(b-a)*t, rnd=(a,b)=>a+Math.random()*(b-a);
 
@@ -1521,7 +1523,7 @@ function shake(v){G.shake=Math.max(G.shake,v)}
 function slowmo(k,t){G.slow=k;G.slowT=t}
 const KN=TOUCH?{act:'右タップ',dash:'右スワイプ',thr:'右側を',grab:'「掴む」'}:{act:'［Space］',dash:'［Q］',thr:'［F］',grab:'［E］'};
 const HINT={
- aim:'赤い光＝どこかから狙われている！ 赤い線が赤に変わったら撃ってくる。その瞬間に'+KN.act+'でドスパリィ。撃った殺し屋は正体がばれる',
+ aim:'赤い光＝どこかから狙われている！ 赤い輪が縮みきって光った瞬間（今！）に'+KN.act+'でドスパリィ。撃った殺し屋は正体がばれる',
  cover:'射線に人や物があると、殺し屋は撃てずに待つ。陰から出た瞬間に撃ってくる──そこをパリィで返せ！',
  dash:KN.dash+'のダッシュ中は、弾をすり抜けられる',
  stab:'近づいて'+KN.act+'でドスを刺す。頭上のゲージが0で撃破',
@@ -1532,7 +1534,7 @@ const HINT={
  disguise:'ボスが通行人に触れて、そっくりに化けた！ どちらが本物か分からない。間違えて切ると民間人を傷つける',
  bait:'誘いパリィ！ わざと陰から出て撃たせ、跳ね返すと大ダメージ＆高得点',
  lost:'時間がたつと、殺し屋はまた人混みにまぎれる',
- b_burst:'早撃ちの辰は3連射してくる。1発ずつ撃たれる瞬間にパリィ',
+ b_burst:'早撃ちの辰は3連射してくる。1発ずつ赤い輪が縮みきる瞬間にパリィ',
  b_smoke:'煙幕の蛇目は、攻撃されると煙幕を張って消える。煙の中は射線が通らない──晴れた瞬間に注意',
  b_deba:'出刃の源は銃ではなく出刃包丁を投げてくる。人の頭上を越えるので、人混みに隠れても防げない！ パリィで投げ返すか、トランクで受けろ',
  b_dual:'二丁の鴉は狙いが速く、2連射してくる。1発目を返しても2発目に気をつけろ',
@@ -2200,7 +2202,7 @@ function updHUD(){if(G.mode==='title')return;
  if(!HUDC.tt){HUDC.tt=1;$('tThrow').classList.remove('hide')}
  // parry ring
  const pr=$('pr'),th=G.mode==='play'&&!G.endT?threat():null;
- if(th&&th.t<1.6){const [sx,sy]=scr(P.pos.clone().add(V3(0,1,0)));pr.style.left=sx+'px';pr.style.top=sy+'px';const r=40;const rg=pr.querySelector('.rg');rg.style.width=rg.style.height=(r*2)+'px';pr.classList.toggle('blk',!!th.blk);pr.querySelector('.lb').style.top=(th.blk?r+8:40)+'px';pr.classList.toggle('rdy',!!(th.blk&&th.a&&th.a.aimT<=0));pr.querySelector('.lb').textContent=th.blk?(th.a&&th.a.aimT<=0?'待ち構え中！ 陰から出たら撃ってくる':'射線ブロック中'):th.t<.17?'今！':th.k?KLAB(th.a):'';pr.classList.remove('hide')}else pr.classList.add('hide');
+ if(th&&th.t<1.6){const [sx,sy]=scr(P.pos.clone().add(V3(0,1,0)));pr.style.left=sx+'px';pr.style.top=sy+'px';const r=32+th.t*120;const rg=pr.querySelector('.rg');rg.style.width=rg.style.height=(r*2)+'px';pr.classList.toggle('blk',!!th.blk);pr.classList.toggle('now',th.t<.17);pr.querySelector('.lb').style.top=(th.blk?r+8:40)+'px';pr.classList.toggle('rdy',!!(th.blk&&th.a&&th.a.aimT<=0));pr.querySelector('.lb').textContent=th.blk?(th.a&&th.a.aimT<=0?'待ち構え中！ 陰から出たら撃ってくる':'射線ブロック中'):th.t<.17?'今！':th.k?KLAB(th.a):'';pr.classList.remove('hide')}else pr.classList.add('hide');
  // prompt
  const pe=$('prompt');let a=null,txt='';
  if(G.mode==='play'&&!G.endT){a=meleeTarget();if(a&&civBetween(a))txt='間に人がいる！'}   // v3.16: no 「刺す」 prompt any more; only warn when a passer-by is in the way
@@ -2268,7 +2270,7 @@ function showResult(){if(G.mode==='result')return;
  let rk=G.clear?rankOf(G.score):'C';if(G.clear&&G.cont>0&&RANKV[rk]>2)rk='B';   // continued runs cannot reach A/S
  const nb=G.clear&&G.score>prev.s;let firstEnd=false,unlock=false;
  if(G.clear&&!DEV){if(nb)SV[BK][SID]={s:G.score,r:rk};if(SID<10&&SV.open<SID+1){SV.open=SID+1;unlock=true}if(SID===10){if(!SV.end)firstEnd=true;SV.end=true;SV.hard=true}storeSave(SV)}
- const com=G.clear?{S:'完璧。誰も、何が起きたか気づかなかった。',A:'見事。プロの手口を、ドス一本で上回った。',B:'生還。陰から出て撃たせ、跳ね返せばもっと早く片づく。',C:'生還！ 次は被弾を減らそう。'}[rk]:G.escaped?'灰原に逃げられた……。金庫を開けている4秒がチャンス。組長室に入ったら真っ先に灰原へ。':G.civDead?(G.kidHurt?'子どもにけがをさせてしまった……。子どものそばでドスを振るな。':'民間人を2度切りつけ、死なせてしまった……。ドスはむやみに振り回すな。'):'倒れた……。人混みの陰に隠れ、わざと出て撃たせ、撃たれる瞬間にパリィ。';
+ const com=G.clear?{S:'完璧。誰も、何が起きたか気づかなかった。',A:'見事。プロの手口を、ドス一本で上回った。',B:'生還。陰から出て撃たせ、跳ね返せばもっと早く片づく。',C:'生還！ 次は被弾を減らそう。'}[rk]:G.escaped?'灰原に逃げられた……。金庫を開けている4秒がチャンス。組長室に入ったら真っ先に灰原へ。':G.civDead?(G.kidHurt?'子どもにけがをさせてしまった……。子どものそばでドスを振るな。':'民間人を2度切りつけ、死なせてしまった……。ドスはむやみに振り回すな。'):'倒れた……。人混みの陰に隠れ、わざと出て撃たせ、赤い輪が縮みきる瞬間にパリィ。';
  const row=(a,b)=>'<tr><td>'+a+'</td><td>'+b+'</td></tr>';
  let btn='';
  if(G.clear){if(SID<10)btn+='<button class="btn" onclick="goStage('+(SID+1)+')">次のステージへ</button> ';else btn+='<button class="btn" onclick="replayEnding()">エンディングを見る</button> ';btn+='<button class="btn sub2" onclick="goStage('+SID+')">もう一度</button> '}
