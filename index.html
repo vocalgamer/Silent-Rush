@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>サイレント・ラッシュ v3.65</title>
+<title>サイレント・ラッシュ v3.66</title>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:#111;font-family:"BIZ UDPGothic","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;color:#fff;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -68,7 +68,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#111;font-family:"BIZ 
 .hpb{position:fixed;transform:translate(-50%,-100%);display:flex;gap:2px;padding:2px;background:rgba(0,0,0,.7);border-radius:4px;pointer-events:none}
 .hpb b{display:block;width:11px;height:7px;background:#ff3a2a;border-radius:1px}
 .hpb b.off{background:#3a1a1a}
-.hpb.boss b{background:#ffb02a;width:9px}.hpb.boss{flex-wrap:wrap;max-width:200px;justify-content:center}
+.hpb.boss b{background:#ffb02a;width:9px;height:9px}.hpb.boss{flex-wrap:nowrap}
 .hpb.boss b.off{background:#3a2a10}
 .hpb.hero b{background:#5fe08a;width:12px;height:8px}
 .hpb.hero b.off{background:#1a3a24}
@@ -187,7 +187,7 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <div id="title" class="over"><div class="tbox">
  <div class="logo">サイレント・ラッシュ</div>
  <div class="sub">ドス一本で、殺し屋を止めろ</div>
- <div class="ver">v3.65 ／ 全12ステージ</div>
+ <div class="ver">v3.66 ／ 全12ステージ</div>
  <div class="desc">最愛の妻の死をきっかけに組を抜け、今日から食品メーカーの新人営業マンになった男。つい先日までは白狼会の<b>若頭補佐兼本部長</b>──組織の機密を知り過ぎた彼を消すため、白狼会は<b>殺し屋たち</b>とその手下を街に放った。<br>
  殺し屋は人混みにまぎれ、<b>サイレンサー付きの銃</b>で狙ってくる。武器は懐に隠した<b>ドス</b>一本。<br>
  殺し屋は<b>射線に人や物があると撃てない</b>。陰から出て<b>わざと撃たせ、パリィで跳ね返せ</b>。<br>
@@ -237,7 +237,7 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 </script>
 <script>
 'use strict';
-const VER='v3.65';
+const VER='v3.66';
 const $=id=>document.getElementById(id);
 const clamp=(v,a,b)=>v<a?a:v>b?b:v, lerp=(a,b,t)=>a+(b-a)*t, rnd=(a,b)=>a+Math.random()*(b-a);
 
@@ -1547,8 +1547,8 @@ const STAGES=[null,
   talk:{pre:[['灰原','お久しぶりです、本部長。……いや、もう「元」でしたね'],['俺','灰原。俺の椅子の座り心地はどうだ'],['灰原','最高ですよ。あなたに教わった金の洗い方、ちゃんと役に立ってます'],['俺','なら最後に、もう一つ教えてやる。──引き際だ']],post:[['灰原','なぜだ……あんたは何もかも持ってたのに……なぜ捨てた……'],['俺','いちばん守りたいものを、守れなかったからだ']]},
   scenes:[[3,46,'営業部','エレベーターを降りた。社員にまぎれた刺客を探せ',{goal:[24,6.4],glab:'コールセンター →'}],[4,44,'コールセンター','電話の呼び出し音で銃声が聞こえにくい',{ev:'call',goal:[16,-11.8],glab:'物流管理部 →'}],[4,46,'物流管理部','昼休みのチャイム。社員が一斉にエレベーターへ向かう',{ev:'lunch',goal:[-13.5,-11.8],glab:'社長室 →'}],[2,42,'社長室','手下を倒すと本部長・灰原が出てくる',{lead:1}]]},
  {name:'白狼会 本家',time:'午後 15:30',rule:'honke',intro:'金庫の帳簿には、今夜の段取りまで書いてあった。会長の喜寿祝賀会で、市長と「灰ヶ浜港再開発」を発表する。<br>その前に、本家で若頭の氷室が待っている。祝いの支度で、本家には仕出し屋や花屋が出入りしている──その中に、会の殺し屋がまぎれている。',
-  tag:'祝いの支度',ruleTxt:'仕出し屋・花屋・植木屋が出入りする本家の庭。花輪や酒樽を運ぶ業者は大きな動く遮蔽物。若頭が出てくると、堅気の業者はみんな門の外へ出される',
-  boss:{name:'白狼会 若頭 氷室',look:'him',hp:16,type:'kashira',tip:'白狼会のナンバー2。散弾銃で扇形に5発ばらまく（パリィで全部はじける。1発は撃ち返る）。近づくと銃床で殴り飛ばす',melee:'銃床打ち（食らうと吹っ飛ばされる）',appear:'母屋から、若頭・氷室が出てきた！'},aim:.88,
+  tag:'祝いの支度',ruleTxt:'祝いの支度で、業者が花輪・花束・受付セット・芳名録・引き出物・折詰弁当・仕出し料理・ビールケース・酒樽を運び込んでいる。花輪やビールケースなど大きな荷物を運ぶ業者は、大きな動く遮蔽物。刺客も荷物を抱えて化けている──荷物を落とした者が撃ってくる。若頭が出てくると、堅気の業者はみんな門の外へ出される',
+  boss:{name:'白狼会 若頭 氷室',look:'him',hp:16,type:'kashira',tip:'白狼会のナンバー2。二連の散弾銃で扇形に5発を2回続けて撃ち、そのあと装填。撃ち返した弾はたいていかわす──装填中なら当たる。近づくと銃床打ちと、パリィの効かない零距離射撃。体力が半分を切ると本気（7発・装填が速い）',melee:'銃床打ち・零距離射撃（パリィ不可。トランクかダッシュ）',appear:'母屋から、若頭・氷室が出てきた！'},aim:.88,
   talk:{pre:[['氷室','堅気の衆は、外へ出てもらえ。……ここから先は身内の話だ'],['俺','氷室。若頭じきじきのお出ましか'],['氷室','あんたが本部長だった頃から、ずっと目障りだった。会長はあんたばかり見ていた'],['俺','会長が見てたのは、組の看板だけだ'],['氷室','その看板、今夜からは俺が背負う。──死ね']],post:[['氷室','……会長は……あんたを、跡目に……したがってた……'],['俺','いらねえよ。俺は今日から、ただの営業マンだ']]},
   scenes:[[3,36,'表門','祝いの支度で、仕出し屋や花屋が出入りしている'],[3,40,'中庭','花輪や酒樽を運ぶ業者は、大きな動く遮蔽物になる',{ev:'carry'}],[2,32,'母屋の前','手下を倒すと若頭・氷室が来る',{lead:1}]]},
  {name:'ホテル灰ヶ浜 鳳凰の間',time:'夜 19:00',rule:'party',intro:'帳簿は記者席の真柴に託した。今夜、会長・狼谷の喜寿祝賀会で、市長と「灰ヶ浜港再開発」が発表される。<br>招待客は数百人──その中に、会の殺し屋と、最後の刀がいる。白狼会に、最後の花火を見せてやる。',
@@ -1624,15 +1624,16 @@ const HINT={
  r_cross:'スクランブル交差点：青信号で人が一斉に渡る。赤信号では人は歩道で待ち、車道を車が走る。車は動く遮蔽物になる',
  r_sniper:'双子の狙撃手は刺せない。撃たせてパリィで跳ね返し、撃ち落とせ（左上のワイプ＝兄、右上のワイプ＝弟の屋上。枠が赤く点滅＝そいつが狙っている）',
  r_spam:'パリィの連打は精度が落ちる（空振りや刺した直後に押したパリィは受けられる時間が短い）。輪が重なる瞬間に1回だけ押せ',
+ r_hdodge:'若頭は撃ち返した弾をかわす。2発撃ったあとの「装填……」の間に返した弾は当たる',
  r_grave:'灰ヶ浜霊園：墓石の列は弾をさえぎる。墓参りの人は墓の前で立ち止まって手を合わせる',
  r_gsnipe:'霊園の四隅に狙撃手！ 赤い線が通ると撃ってくる。墓石・人・お線香の煙の陰で線を切り、撃たせてパリィで返せ。近づけば刺せる',
  r_incense:'お線香の煙が漂う墓の前は、射線が通らない。煙の陰に入れば撃たれない',
- r_honke:'白狼会の本家：祝いの支度で仕出し屋・花屋・植木屋が出入りしている。業者にまぎれた刺客を探せ',
+ r_honke:'白狼会の本家：祝いの支度で業者が荷物を運び込んでいる。刺客も荷物を抱えて化けている──荷物を落とした者が撃ってくる',
  r_carry:'花輪や酒樽を運ぶ業者は大きな動く遮蔽物。陰から陰へ移れ',
  b_tetsu:'子分・鉄二：ドス一本。離れると一直線に突進してくる（ダッシュでかわせば、よろけて隙だらけ。輪が重なる瞬間にパリィでも返せる）。近づくと三段突き',
  k_tetsu:'鉄二の突き！ 輪が重なる瞬間にパリィ。三段まで続く',
- b_kashira:'若頭・氷室：散弾銃で扇形に5発。パリィすれば5発ともはじけ、1発が撃ち返る。トランクでも防げる',
- k_kashira:'銃床打ち！ 食らうと吹っ飛ばされる。輪が重なる瞬間にパリィ',
+ b_kashira:'若頭・氷室：二連の散弾銃で2発続けて撃ち、そのあと装填する。撃ち返した弾はたいていかわされる──2発目を返して、装填中に当てろ。近づくと銃床打ちと、パリィの効かない零距離射撃',
+ k_kashira:'銃床打ち！ 輪が重なる瞬間にパリィ。「零距離……！」はパリィできない──トランクで受けるか、ダッシュで離れろ',
  r_twin:'片割れを倒した。残った方は怒って狙いが速くなる。赤い線に集中しろ',
  r_bstep:'ボスは接近戦で押し込まれると飛び退いて間合いを取り、離れた所から反撃してくる。連打は効かない──パリィで崩してから刺せ',
  r_dark:'停電：見えるのは自分のまわりだけ。赤い光（狙い）と輪は見える',
@@ -1792,7 +1793,7 @@ function blocker(ax,az,bx,bz,self){if(P.umbT>0)return 'umb';const dx=bx-ax,dz=bz
  const on=(x,z,w)=>{const px=x-ax,pz=z-az,al=px*ux+pz*uz;return al>=.55&&al<=L-.45&&Math.abs(px*uz-pz*ux)<w};
  if(self&&self.tgt&&self.tgt!==P&&on(P.pos.x,P.pos.z,.42))return 'hero';
  if(VIP&&VIP.hp>0&&!(self&&self.tgt===VIP)&&on(VIP.pos.x,VIP.pos.z,.36))return VIP;
- const pw=RULE.pw||.36;for(const p of PEOPLE)if(on(p.pos.x,p.pos.z,pw))return p;
+ const pw=RULE.pw||.36;for(const p of PEOPLE)if(on(p.pos.x,p.pos.z,p.crW||pw))return p;
  for(const h of HITS)if(h!==self&&h.state!=='down'&&on(h.pos.x,h.pos.z,.4))return h;
  for(const s of SMOKE){const px=s.x-ax,pz=s.z-az,al=clamp(px*ux+pz*uz,0,L);if(Math.hypot(px-ux*al,pz-uz*al)<s.r)return s}
  for(const o of OBS){if(o.gv&&self&&self.gsn&&Math.hypot((o.x0+o.x1)/2-bx,(o.z0+o.z1)/2-bz)>1.6)continue;if(segBox(ax,az,bx,bz,o))return o}return null}
@@ -1823,7 +1824,7 @@ function quietPick(){if(SID===1&&G.wave===0)return false;return Math.random()<Ma
 // bosses: no gun at close range -> they draw a blade (wind-up -> slash). Parry it at the right moment = 刃返し
 const dSlash=new THREE.Sprite(new THREE.SpriteMaterial({map:slashTex,color:0xffffff,transparent:true,depthTest:false,depthWrite:false,blending:THREE.AdditiveBlending}));dSlash.renderOrder=8;dSlash.visible=false;scene.add(dSlash);let dSlashT=0;
 const eSlash=new THREE.Sprite(new THREE.SpriteMaterial({map:slashTex,color:0xff5040,transparent:true,depthTest:false,depthWrite:false,blending:THREE.AdditiveBlending}));eSlash.renderOrder=7;eSlash.visible=false;scene.add(eSlash);let eSlashT=0;
-function startKnife(a){if(RULE.knife&&RULE.knife(a))return;a.state='knife';a.k2=0;a.feint=a.btype==='disg';a.chD=null;
+function startKnife(a){if(RULE.knife&&RULE.knife(a))return;a.zr=a.btype==='kashira'&&Math.random()<(a.ph2?.55:.4)?1:0;if(a.zr){pop('零距離……！','#ff6a4a',a.pos,115);S3.warn()}a.state='knife';a.k2=0;a.feint=a.btype==='disg';a.chD=null;
  a.kT=a.kMax=(a.btype==='burst'?.55:a.btype==='deba'?.52:a.btype==='chief'?(a.ph2?.42:.5):a.btype==='hbr'||a.btype==='tetsu'?.5:a.btype==='kashira'?.55:.62*(a.btype==='dual'?.85:1))*(HARD?.85:1);a.rev=Math.max(a.rev,4);a.mimT=0;a.laser.visible=false;a.blk=false;
  if(!a.kn){a.kn=new THREE.Sprite(new THREE.SpriteMaterial({map:dosuTex,transparent:true,depthTest:false}));a.kn.center.set(.5,.22);a.kn.renderOrder=6;a.kn.visible=false;scene.add(a.kn)}
  if(a.btype==='smoke')smokeBehind(a);
@@ -1839,7 +1840,14 @@ function chargeHit(a){a.chHit=true;a.chT=0;const front=guardFaces(a.pos.x-P.pos.
  const l=dist(a,P)||1,kx=(P.pos.x-a.pos.x)/l,kz=(P.pos.z-a.pos.z)/l;
  if(P.guard&&P.guardT>.08&&front){G.guards++;spark(P.pos.x+P.dir*.4,1.1,P.pos.z,16,0xffe0a0,4,.25);S3.hit();shake(.25);pop('ドンッ！','#ffe0a0',P.pos,70);P.guardHit=.2;stepMove(P.pos,kx*.7,kz*.7,.3);a.state='cool';a.coolT=.9;return}
  stepMove(P.pos,kx*1.1,kz*1.1,.3);a.state='cool';a.coolT=.9;hurt(a.btype==='chief'?'knife':'tackle')}
-function knifeStrike(a){
+function zeroShot(a){const l=dist(a,P)||1,kx=(P.pos.x-a.pos.x)/l,kz=(P.pos.z-a.pos.z)/l;a.state='cool';a.coolT=.9;a.zrE=G.t+.9;a.knifeCD=rnd(2.6,3.4)*(HARD?.8:1);a.gunT=.5;a.dir=kx>=0?1:-1;
+ spark(a.pos.x+kx*.8,1.1,a.pos.z+kz*.8,34,0xffc060,7,.35);boom(.8);shake(.3);
+ if(l>3.4||G.mode!=='play'||G.endT)return;
+ if(P.guard&&P.guardT>.08&&guardFaces(a.pos.x-P.pos.x,a.pos.z-P.pos.z)){G.guards++;S3.hit();pop('ガンッ！','#ffe0a0',P.pos,70);P.guardHit=.2;stepMove(P.pos,kx*.9,kz*.9,.3);return}
+ if(P.dashT>0){G.dodges++;comboUp();gain(120,'回避!',P.pos,'#80e6ff',60);return}
+ if(P.inv>0)return;
+ stepMove(P.pos,kx*2,kz*2,.3);pop('零距離射撃！','#ff8a6a',P.pos,80);hurt('blow')}
+function knifeStrike(a){if(a.zr){a.zr=0;zeroShot(a);return}
  if(a.feint){a.feint=false;a.kT=a.kMax=.5*(HARD?.9:1);a.kSw=.12;pop('フェイント！','#d0b0ff',a.pos,95);return}   // 千面: the first swing is a fake
  if(a.btype==='burst'){tatsuKick(a);return}   // 辰: kick away, then quick-draw from range
  if(a.btype==='deba'&&RULE.debaStrike){RULE.debaStrike(a);return}
@@ -1969,7 +1977,7 @@ function fire(a,bait,ang){a.rev=Math.max(a.rev,7);a.gunT=.45;const T=(a.tgt&&a.t
  if(kn){a.gunT=0;S3.swish()}
  spark(a.pos.x+dx*.45,GUNY,a.pos.z+dz*.45,3,0xffe0a0,2,.25);const dh=dist(a,P);if(!RULE.mute&&!ang)S3.pft(clamp(1-dh/16,0,1));noticeAround(a.pos.x,a.pos.z,2.6,.3);if(RULE.onFire&&!ang)RULE.onFire(a);
  if(a.btype==='chief'&&!ang){fire(a,bait,.17);fire(a,bait,-.17)}
- if(a.btype==='kashira'&&!ang){const gid=Math.random()+1;BUL[BUL.length-1].grp=gid;for(const q of [-.2,-.1,.1,.2]){fire(a,bait,q);BUL[BUL.length-1].grp=gid}}}   // 会長: a three-way spread
+ if(a.btype==='kashira'&&!ang){const gid=Math.random()+1;BUL[BUL.length-1].grp=gid;for(const q of (a.ph2?[-.3,-.2,-.1,.1,.2,.3]:[-.2,-.1,.1,.2])){fire(a,bait,q);BUL[BUL.length-1].grp=gid}}}   // 会長: a three-way spread
 function updHits(dt){
  for(let i=HITS.length-1;i>=0;i--){const a=HITS[i];const dh=dist(a,P);if(a.grabCD>0)a.grabCD-=dt;if(a.hpShow>0)a.hpShow-=dt;
   if(a.knifeCD>0)a.knifeCD-=dt;
@@ -2005,7 +2013,7 @@ function updHits(dt){
     const b=a.btype==='deba'?null:blocker(a.pos.x,a.pos.z,TP.x,TP.z,a);a.blk=!!b;
     if(a.aimT<=0){
      // aim is complete: hold the gun on the hero and fire the very instant the line opens
-     if(!b){const bait=a.blkT>.12;fire(a,bait);a.blkT=0;if(a.leader&&++a.burst<BURST[a.btype])a.aimT=a.btype==='dual'?.13:.2;else{a.state='cool';a.coolT=rnd(1.2,2)*(HARD?.8:1)}}
+     if(!b){const bait=a.blkT>.12;fire(a,bait);a.blkT=0;if(a.leader&&++a.burst<BURST[a.btype])a.aimT=a.btype==='dual'?.13:a.btype==='kashira'?.32:.2;else{a.state='cool';a.coolT=rnd(1.2,2)*(HARD?.8:1);if(a.btype==='kashira'){a.coolT=(a.ph2?.9:1.3)*(HARD?.85:1);a.rldE=G.t+a.coolT;pop('装填……','#c8dcff',a.pos,100)}}}
      else{a.blkT+=dt;if(b==='hero'&&a.blkT>1.2){a.tgt=P;a.blkT=0}if(a.blkT>.3){hint('cover');if(a.blkT>2)hint('bait')}if(a.blkT>4){a.state='lurk';a.lurkT=rnd(.5,1.1);a.goal=lurkGoal(a)}}}
     break}
    case 'knife':{a.moving=false;if(!a.chD)a.dir=P.pos.x>=a.pos.x?1:-1;a.kT-=dt;
@@ -2058,6 +2066,7 @@ function bulRefLook(m){m.material=BMAT_R}
 function bulHY(b){const s=b.from,d=Math.hypot(b.x-s.pos.x,b.z-s.pos.z);return b.hy+(GUNY-b.hy)*clamp(d/(b.hL||1),0,1)}
 function bulTilt(b,up){b.m.rotation.order='YZX';b.m.rotation.z=(up?1:-1)*Math.atan2(b.hy-GUNY,b.hL||1)}
 function bDefl(h,b){if(!h.leader||h.btype==='sniper'||h.btype==='chief'||G.mode!=='play'||G.endT||/^(stun|held|disg|flown|hostage)$/.test(h.state))return false;
+ if(h.btype==='kashira'){if(G.t<(h.rldE||0)||h.state==='knife'||G.t<(h.zrE||0)||Math.random()>(h.ph2?.75:.55))return false;const s=Math.random()<.5?1:-1;stepMove(h.pos,-b.dz*s*1.3,b.dx*s*1.3,.3);b.dead=1;b.trav=0;b.max=4;h.hpShow=1.5;S3.swish();pop('かわした！','#c8dcff',h.pos,115);hint('r_hdodge');return true}
  h.rfN=(h.rfN||0)+1;if(h.rfLast||h.rfN<2||Math.random()>.4){h.rfLast=0;return false}h.rfLast=1;
  const an=(Math.random()<.5?-1:1)*rnd(.9,1.9),c=Math.cos(an),s=Math.sin(an),nx=b.dx*c-b.dz*s,nz=b.dx*s+b.dz*c;b.dead=1;b.dx=nx;b.dz=nz;b.sp=26;b.x=h.pos.x+nx*.45;b.z=h.pos.z+nz*.45;b.trav=0;b.max=h.btype==='deba'?0:rnd(3,5);
  b.m.rotation.y=-Math.atan2(b.dz,b.dx);h.dir=P.pos.x>=h.pos.x?1:-1;h.kSw=.18;h.gunT=.3;h.hpShow=1.5;
@@ -2353,7 +2362,7 @@ function updHUD(){if(G.mode==='title')return;
  if(a&&txt){const cw=1;const [sx,sy]=scr(a.pos.clone().add(V3(0,3.05,0)));pe.style.left=sx+'px';pe.style.top=sy+'px';pe.textContent=txt;pe.classList.toggle('warn',!!cw);pe.classList.remove('weak');pe.classList.remove('hide')}else pe.classList.add('hide');
  // health gauges over revealed assassins (hidden ones keep their cover)
  let hb=0;if(G.mode==='play')for(const v of HITS){if(!(v.hpShow>0)||v.state==='down'||v.btype==='sniper'||hb>=HPB.length)continue;/* only for ~3 s after taking damage */const [sx,sy,zz]=scr(v.pos.clone().add(V3(0,2.62,0)));const d=HPB[hb++];d.style.left=sx+'px';d.style.top=sy+'px';
-  d.className='hpb'+(v.leader?' boss':'');let s='';for(let i=0;i<v.hpMax;i++)s+='<b class="'+(i<v.hp?'':'off')+'"></b>';if(d._s!==s){d.innerHTML=s;d._s=s}}
+  d.className='hpb'+(v.leader?' boss':'');const cw=v.leader?Math.max(3,Math.min(9,Math.floor(170/v.hpMax)-2)):0;let s='';for(let i=0;i<v.hpMax;i++)s+='<b class="'+(i<v.hp?'':'off')+'"'+(cw?' style="width:'+cw+'px"':'')+'></b>';if(d._s!==s){d.innerHTML=s;d._s=s}}
  for(;hb<HPB.length;hb++)HPB[hb].className='hpb hide';
  // hero's own gauge over his head
  const hh=$('heroHp');if(G.mode==='play'&&P.hp>0){const [sx,sy]=scr(P.pos.clone().add(V3(0,2.45-(ZOOM-1)*.12,0)));hh.style.left=sx+'px';hh.style.top=sy+'px';let s='';for(let i=0;i<P.maxHp;i++)s+='<b class="'+(i<P.hp?'':'off')+'"></b>';if(hh._s!==s){hh.innerHTML=s;hh._s=s}hh.classList.remove('hide')}else hh.classList.add('hide');
@@ -3199,17 +3208,41 @@ RULES.grave={
   const pts=L.geometry.attributes.position;pts.setXYZ(0,a.pos.x+a.dir*.35,.95,a.pos.z);pts.setXYZ(1,P.pos.x,1.1,P.pos.z);pts.needsUpdate=true;
   L.visible=a.blk?(G.t*10|0)%2===0:true;L.material.color.setHex(a.blk?0x999999:0xff2a1a)}};
 
-/* ---------- v3.63 ST11 白狼会 本家: workers bring things in for tonight's party (wreaths / sake barrels = big moving cover); the 若頭 sends every outsider out ---------- */
-let WRT=null,BRT=null;
-function wreathTex(){return WRT||(WRT=ctex(128,128,(x,w,h)=>{x.strokeStyle='#5a3a20';x.lineWidth=5;x.beginPath();x.moveTo(40,128);x.lineTo(64,70);x.lineTo(88,128);x.stroke();const c=['#f4f0e8','#e8d060','#d84a6a','#f4f0e8'];for(let k=0;k<22;k++){const a=k/22*6.283;x.fillStyle=c[k%4];x.beginPath();x.arc(64+Math.cos(a)*36,58+Math.sin(a)*36,11,0,7);x.fill()}x.fillStyle='#fff';x.fillRect(53,36,22,46);x.fillStyle='#222';x.font='bold 15px serif';x.textAlign='center';x.fillText('祝',64,55);x.fillText('寿',64,74)}))}
-function barrelTex(){return BRT||(BRT=ctex(96,96,(x,w,h)=>{x.fillStyle='#e8e0cc';x.fillRect(14,22,68,70);x.fillStyle='#3a5a8a';x.fillRect(14,22,68,8);x.fillRect(14,84,68,8);x.fillStyle='#c8202a';x.font='bold 28px serif';x.textAlign='center';x.fillText('寿',48,68)}))}
+/* ---------- v3.63 ST11 白狼会 本家: the workers bring things in for tonight's party; the 若頭 sends every outsider out ----------
+   v3.66: every worker carries something from the start (花輪・花束・受付セット・芳名録・引き出物・折詰弁当・仕出しの岡持ち・ビールケース・酒樽).
+   Big loads (花輪・ビールケース・酒樽・受付セット) make the carrier wider cover. The hidden assassins carry things too and drop them when they draw. */
+const CRT={};
+function crTex(k){if(CRT[k])return CRT[k];const D={
+ wreath:x=>{x.strokeStyle='#5a3a20';x.lineWidth=5;x.beginPath();x.moveTo(40,128);x.lineTo(64,70);x.lineTo(88,128);x.stroke();const c=['#f4f0e8','#e8d060','#d84a6a','#f4f0e8'];for(let k=0;k<22;k++){const a=k/22*6.283;x.fillStyle=c[k%4];x.beginPath();x.arc(64+Math.cos(a)*36,58+Math.sin(a)*36,11,0,7);x.fill()}x.fillStyle='#fff';x.fillRect(53,36,22,46);x.fillStyle='#222';x.font='bold 15px serif';x.textAlign='center';x.fillText('祝',64,55);x.fillText('寿',64,74)},
+ barrel:x=>{x.fillStyle='#e8e0cc';x.fillRect(26,40,76,84);x.fillStyle='#3a5a8a';x.fillRect(26,40,76,9);x.fillRect(26,115,76,9);x.fillStyle='#c8202a';x.font='bold 32px serif';x.textAlign='center';x.fillText('寿',64,94)},
+ bouquet:x=>{const c=['#f4f0e8','#e86a8a','#f0c040','#c070d0','#e84040'];for(let k=0;k<14;k++){x.fillStyle=c[k%5];x.beginPath();x.arc(64+Math.cos(k*2.4)*(k%3)*11,38+Math.sin(k*2.4)*(k%3)*9,10,0,7);x.fill()}x.fillStyle='#4f8a45';x.fillRect(58,56,12,30);x.fillStyle='#f6eedc';x.beginPath();x.moveTo(34,46);x.lineTo(94,46);x.lineTo(70,124);x.lineTo(58,124);x.closePath();x.fill();x.strokeStyle='#c8202a';x.lineWidth=4;x.beginPath();x.moveTo(50,84);x.lineTo(78,84);x.stroke()},
+ reception:x=>{x.fillStyle='#c8a070';x.fillRect(18,58,92,66);x.strokeStyle='#8a6a40';x.lineWidth=3;x.strokeRect(18,58,92,66);x.beginPath();x.moveTo(18,74);x.lineTo(110,74);x.stroke();x.fillStyle='#f6f2e8';x.fillRect(40,8,48,52);x.strokeStyle='#333';x.lineWidth=2;x.strokeRect(40,8,48,52);x.fillStyle='#222';x.font='bold 20px serif';x.textAlign='center';x.fillText('受',64,30);x.fillText('付',64,52);x.fillStyle='#1c2c5a';x.fillRect(70,50,34,12)},
+ book:x=>{x.fillStyle='#1c2c5a';x.fillRect(36,20,56,96);x.fillStyle='#d8c070';x.fillRect(36,20,6,96);x.fillStyle='#f6f2e8';x.fillRect(56,30,20,74);x.fillStyle='#222';x.font='bold 16px serif';x.textAlign='center';x.fillText('芳',66,50);x.fillText('名',66,72);x.fillText('録',66,94)},
+ gift:x=>{for(const [ox,c] of [[20,'#f6f2e8'],[66,'#efe6d0']]){x.strokeStyle='#8a7a5a';x.lineWidth=3;x.beginPath();x.arc(ox+21,50,12,Math.PI,0);x.stroke();x.fillStyle=c;x.fillRect(ox,50,42,74);x.fillStyle='#c8202a';x.fillRect(ox,78,42,5);x.fillStyle='#d8b040';x.fillRect(ox,85,42,3)}},
+ bento:x=>{for(let k=0;k<5;k++){x.fillStyle=k%2?'#d8b88a':'#e4c898';x.fillRect(22,40+k*16,84,15);x.fillStyle='#2a2a2a';x.fillRect(22,40+k*16,84,3)}x.strokeStyle='#c8202a';x.lineWidth=3;x.beginPath();x.moveTo(64,36);x.lineTo(64,122);x.moveTo(22,82);x.lineTo(106,82);x.stroke();x.fillStyle='#f6f2e8';x.fillRect(48,22,32,16);x.fillStyle='#222';x.font='bold 13px serif';x.textAlign='center';x.fillText('御祝',64,35)},
+ okamochi:x=>{x.fillStyle='#b8bcc4';x.fillRect(20,50,88,74);x.strokeStyle='#7a7e86';x.lineWidth=3;x.strokeRect(20,50,88,74);for(let k=0;k<3;k++){x.beginPath();x.moveTo(24,72+k*16);x.lineTo(104,72+k*16);x.stroke()}x.fillStyle='#8a8e96';x.fillRect(60,14,8,38);x.fillRect(40,14,48,8);x.fillStyle='#c8202a';x.font='bold 15px serif';x.textAlign='center';x.fillText('仕出し',64,66)},
+ beer:x=>{for(let k=0;k<5;k++){x.fillStyle='#6a3a10';x.fillRect(26+k*16,22,11,40);x.fillRect(29+k*16,10,5,14);x.fillStyle='#e8d060';x.fillRect(26+k*16,40,11,10)}x.fillStyle='#e8b020';x.fillRect(18,56,92,68);x.fillStyle='#c88a10';for(let k=0;k<4;k++)x.fillRect(24+k*22,64,14,22);x.fillStyle='#c8202a';x.fillRect(18,98,92,10)}};
+ const c=document.createElement('canvas');c.width=c.height=128;D[k](c.getContext('2d'));const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;return CRT[k]=t}
+// kind, sprite size (m), height of the bottom edge, weight, big (= wider cover)
+const CRK=[['wreath',1.35,.5,3,1],['bouquet',.6,.85,3,0],['reception',.85,.62,2,1],['book',.45,.95,2,0],['gift',.75,.42,3,0],['bento',.72,.7,3,0],['okamochi',.72,.55,3,0],['beer',.8,.62,3,1],['barrel',.85,.6,2,1]];
+function crPick(){let s=0;for(const k of CRK)s+=k[3];let r=Math.random()*s;for(const k of CRK){r-=k[3];if(r<=0)return k}return CRK[0]}
 RULES.honke={
  init(){hint('r_honke');this.cr=[]},
- scene(i,W){if(W.ev==='carry'){hint('r_carry');this.carry=1}},
+ scene(i,W){if(W.ev==='carry')hint('r_carry')},
+ give(a){const K=crPick();a.cr=new THREE.Sprite(new THREE.SpriteMaterial({map:crTex(K[0]),transparent:true}));a.cr.scale.set(K[1],K[1],1);a.cr.center.set(.5,0);a.cr.renderOrder=3;scene.add(a.cr);a.crY=K[2];if(K[4])a.crW=.62;if(a.sp)a.sp*=.85;this.cr.push(a)},
  upd(dt){
-  if(this.carry&&G.mode==='play')for(const a of PEOPLE){if(a.crT!==undefined)continue;a.crT=!a.kid&&!a.flee&&Math.random()<.4?1:0;if(!a.crT)continue;const w=Math.random()<.5;
-   a.cr=new THREE.Sprite(new THREE.SpriteMaterial({map:w?wreathTex():barrelTex(),transparent:true}));a.cr.scale.set(w?1.35:.85,w?1.35:.85,1);a.cr.center.set(.5,0);a.cr.renderOrder=3;scene.add(a.cr);a.cw=w;if(a.sp)a.sp*=.8;this.cr.push(a)}
-  for(let i=this.cr.length-1;i>=0;i--){const a=this.cr[i];if(PEOPLE.indexOf(a)<0||a.flee){scene.remove(a.cr);this.cr.splice(i,1);continue}a.cr.position.set(a.pos.x,a.cw?.5:.62,a.pos.z+.24);a.cr.material.opacity=a.spr.material.opacity}},
+  // v3.66 若頭 本気 at half HP: 7 pellets, faster reload, dodges more
+  for(const a of HITS)if(a.leader&&a.btype==='kashira'&&!a.ph2&&a.state!=='down'&&a.hp<=a.hpMax/2){a.ph2=1;a.sp=2.2;banner('若頭、本気','散弾が7発に、装填が速くなった──撃ち返しは装填中に当てろ');shake(.3);S3.warn()}
+  if(G.mode!=='play')return;
+  for(const a of PEOPLE){if(a.crT!==undefined)continue;a.crT=!a.kid&&!a.flee&&Math.random()<.85?1:0;if(a.crT)this.give(a)}
+  // hidden assassins look like workers too -- until they draw
+  for(const a of HITS){if(a.leader||a.crT!==undefined)continue;a.crT=1;this.give(a)}
+  for(let i=this.cr.length-1;i>=0;i--){const a=this.cr[i],S=a.cr;
+   if(a.crD!==undefined){a.crD-=dt;S.material.opacity=clamp(a.crD/1.5,0,1);if(a.crD<=0){scene.remove(S);this.cr.splice(i,1)}continue}
+   const isH=a.role==='hit',gone=isH?(a.state!=='lurk'||a.rev>0):(PEOPLE.indexOf(a)<0||a.flee);
+   // an assassin drops his load the moment he draws; a frightened worker drops it and runs
+   if(gone){if(isH||PEOPLE.indexOf(a)>=0){a.crD=4;S.position.set(a.pos.x+rnd(-.3,.3),0,a.pos.z+.3);a.crW=0}else{scene.remove(S);this.cr.splice(i,1)}continue}
+   S.position.set(a.pos.x,a.crY,a.pos.z+.24);S.material.opacity=a.spr.material.opacity}},
  // 「堅気の衆は外へ出てもらえ」: when the 若頭 comes out, every outsider is sent out of the gate
  spawned(a){if(!a.leader)return;G.crowd=0;for(const p of PEOPLE){p.hold=0;if(!p.flee)notice(p)}}};
 
