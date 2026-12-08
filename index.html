@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>サイレント・ラッシュ v3.66</title>
+<title>サイレント・ラッシュ v3.68</title>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:#111;font-family:"BIZ UDPGothic","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;color:#fff;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -165,7 +165,7 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
  .desc{margin:8px 0;line-height:1.6}}
 @media (max-height:520px){.scard{min-height:0;padding:6px 10px}.slist{gap:5px;margin:6px 0;grid-template-columns:repeat(5,minmax(0,1fr))}.scard .st{font-size:14px}.scard .stm,.scard .sb{font-size:10px;margin-top:2px}#selO .logo{font-size:24px!important}
  .res{padding:10px 16px;line-height:1.5}.rank{font-size:40px}#hudC{top:6px}}
-#talkO{position:fixed;left:50%;bottom:7%;transform:translateX(-50%);width:min(760px,90vw);background:rgba(10,10,14,.9);border:2px solid #d0904a;border-radius:10px;padding:12px 18px 8px;z-index:30;color:#fff;pointer-events:none;box-shadow:0 4px 18px rgba(0,0,0,.6)}#talkO.me{border-color:#7ad0ff}#talkN{font-weight:900;font-size:15px;color:#ffb070;margin-bottom:4px;letter-spacing:.05em}#talkO.me #talkN{color:#8fdcff}#talkS{font-size:19px;line-height:1.55}#talkH{text-align:right;font-size:11px;color:#9a9a9a;margin-top:2px}@media (max-height:500px){#talkS{font-size:15px}#talkN{font-size:13px}#talkO{padding:8px 14px 6px;bottom:4%}}
+#talkO{position:fixed;left:50%;bottom:6%;transform:translateX(-50%);width:min(780px,92vw);background:rgba(12,8,6,.94);border:5px solid #ff8a2a;border-radius:12px;padding:14px 20px 9px;z-index:30;color:#fff;pointer-events:none;box-shadow:0 0 22px 4px rgba(255,120,30,.55),0 6px 20px rgba(0,0,0,.7)}#talkO.me{border-color:#3ec8ff;box-shadow:0 0 22px 4px rgba(60,190,255,.55),0 6px 20px rgba(0,0,0,.7)}#talkN{display:inline-block;font-weight:900;font-size:16px;color:#1a0e04;background:#ff9a3a;padding:2px 12px;border-radius:5px;margin-bottom:6px;letter-spacing:.08em}#talkO.me #talkN{background:#5fd4ff;color:#04121a}#talkS{font-size:21px;line-height:1.55;font-weight:bold;text-shadow:0 2px 3px #000}#talkH{text-align:right;font-size:13px;font-weight:bold;color:#ffd84a;margin-top:2px;opacity:0}#talkH.on{animation:talkBl 1s infinite}@keyframes talkBl{0%,100%{opacity:1}50%{opacity:.25}}@media (max-height:500px){#talkS{font-size:16px}#talkN{font-size:13px}#talkO{padding:8px 14px 6px;bottom:4%;border-width:4px}}
 </style>
 </head>
 <body>
@@ -179,7 +179,7 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <div id="arws"></div><div id="hpbs"></div><div id="heroHp" class="hpb hero hide"></div>
 <div id="pops"></div>
 <div id="pr" class="hide"><div class="tg"></div><div class="rg"></div><div class="lb"></div></div>
-<div id="banner"></div><div id="talkO" class="hide"><div id="talkN"></div><div id="talkS"></div><div id="talkH">▶ タップ／Space で次へ</div></div><div id="tguide" class="hide"><div>左側<br>ドラッグで移動</div><div>右側<br>タップ＝刺す・パリィ<br>長押し＝防御<br>スワイプ＝その方向へダッシュ</div></div><div id="zoomT" class="hide"></div>
+<div id="banner"></div><div id="talkO" class="hide"><div id="talkN"></div><div id="talkS"></div><div id="talkH">▼ タップ／Space で次へ</div></div><div id="tguide" class="hide"><div>左側<br>ドラッグで移動</div><div>右側<br>タップ＝刺す・パリィ<br>長押し＝防御<br>スワイプ＝その方向へダッシュ</div></div><div id="zoomT" class="hide"></div>
 <div id="pad" class="hide"><div id="stick" class="hide"><div id="knob"></div></div>
  <div id="tPause" class="tb">Ⅱ</div><div id="tZin" class="tb">＋</div><div id="tZout" class="tb">－</div><div id="tAct" class="tb">ドス<br><small>刺す・パリィ</small></div><div id="tDash" class="tb">ダッシュ</div><div id="tThrow" class="tb">防御</div></div>
 <div id="flash"></div>
@@ -187,7 +187,7 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <div id="title" class="over"><div class="tbox">
  <div class="logo">サイレント・ラッシュ</div>
  <div class="sub">ドス一本で、殺し屋を止めろ</div>
- <div class="ver">v3.66 ／ 全12ステージ</div>
+ <div class="ver">v3.68 ／ 全12ステージ</div>
  <div class="desc">最愛の妻の死をきっかけに組を抜け、今日から食品メーカーの新人営業マンになった男。つい先日までは白狼会の<b>若頭補佐兼本部長</b>──組織の機密を知り過ぎた彼を消すため、白狼会は<b>殺し屋たち</b>とその手下を街に放った。<br>
  殺し屋は人混みにまぎれ、<b>サイレンサー付きの銃</b>で狙ってくる。武器は懐に隠した<b>ドス</b>一本。<br>
  殺し屋は<b>射線に人や物があると撃てない</b>。陰から出て<b>わざと撃たせ、パリィで跳ね返せ</b>。<br>
@@ -237,7 +237,7 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 </script>
 <script>
 'use strict';
-const VER='v3.66';
+const VER='v3.68';
 const $=id=>document.getElementById(id);
 const clamp=(v,a,b)=>v<a?a:v>b?b:v, lerp=(a,b,t)=>a+(b-a)*t, rnd=(a,b)=>a+Math.random()*(b-a);
 
@@ -1816,6 +1816,7 @@ function spawnHit(leader,minion,o){o=o||{};let e=ENTR[0],bd=-1;for(let i=0;i<6;i
  a.laser=new THREE.Mesh(laserGeo,new THREE.MeshBasicMaterial({map:laserTex,color:0xff2a1a,transparent:true,opacity:.85,depthWrite:false}));a.gun=new THREE.Sprite(new THREE.SpriteMaterial({map:gunTexR,transparent:true,depthTest:false}));a.gun.scale.set(.62,.47,1);a.gun.renderOrder=6;a.gun.visible=false;scene.add(a.gun);a.gunT=0;a.laser.visible=false;a.laser.renderOrder=4;scene.add(a.laser);
  a.mk=new THREE.Sprite(new THREE.SpriteMaterial({map:hmarkTex,transparent:true,depthTest:false}));a.mk.center.set(.5,0);a.mk.scale.set(.42,.42,1);a.mk.renderOrder=9;a.mk.visible=false;scene.add(a.mk);
  a.ring=new THREE.Mesh(new THREE.PlaneGeometry(1.25,1.25),new THREE.MeshBasicMaterial({map:hitRingTex,transparent:true,depthWrite:false}));a.ring.rotation.x=-Math.PI/2;a.ring.renderOrder=2;a.ring.visible=false;scene.add(a.ring);
+ if(leader&&a.btype==='burst')a.lsc=1.1;
  HITS.push(a);if(RULE.spawned)RULE.spawned(a);return a}
 function alive(){return HITS.filter(h=>h.state!=='down')}
 // cautious type (quiet): never opens fire once the hero is near; it just walks on like a passer-by
@@ -2162,7 +2163,7 @@ function knock(t,d){const l=dist(t,P)||1;t.kbX=(t.pos.x-P.pos.x)/l;t.kbZ=(t.pos.
 function melee(t){P.lsT=G.t;P.dir=t.pos.x>=P.pos.x?1:-1;{const ld=dist(t,P);if(ld>1.05){const k=(ld-.95)/ld/.06;P.lgT=.06;P.lgV=[(t.pos.x-P.pos.x)*k,(t.pos.z-P.pos.z)*k]}}P.mcd=DOSU.cd;startSwing(t,DOSU.sw);hint('stab')}
 function throwHeld(){const h=G.held;G.held=null;let tg=null,bd=1e9;for(const o of HITS)if(o!==h&&o.state!=='down'){const d=dist(o,P);if(d<bd){bd=d;tg=o}}
  let dx=tg?tg.pos.x-h.pos.x:P.dir,dz=tg?tg.pos.z-h.pos.z:0;const L=Math.hypot(dx,dz)||1;h.state='flown';h.fT=Math.min(.6,(tg?bd:4)/11);h.fv=[dx/L*11,dz/L*11];S3.throw();pop('投げ飛ばし!','#ffb37a',h.pos,80)}
-function actDown(){ac();if(TALK){talkNext();return}if(G.paused)return;if(G.mode!=='play'||P.stun>0||G.endT)return;if(P.guard){pop('トランクを構え中','#ccc',P.pos,70);return}
+function actDown(){ac();if(TALK){talkTap();return}if(G.paused)return;if(G.mode!=='play'||P.stun>0||G.endT)return;if(P.guard){pop('トランクを構え中','#ccc',P.pos,70);return}
  const th=threat(),t=meleeTarget(),imm=th&&!th.blk&&th.t<.3&&(th.k||th.a!==t);
  if(t&&!imm&&P.mcd<=0&&!(P.swT>0)){melee(t);return}
  if(P.pcd>0)return;P.parryT=pWin();P.parryAge=0;P.pcd=.45;P.whiffT=.36;P.parryHit=false;
@@ -2212,7 +2213,7 @@ $('gl').addEventListener('pointerdown',e=>{ac();if(G.mode!=='play')return;if(e.p
 // The parry window opens the moment the finger lands (so waiting for the release costs no time);
 // the ドス only swings (and can whiff into a passer-by) once the tap is confirmed on release.
 const RT={id:null,mode:'',h:0};
-function rtDown(e){if(TALK){RT.id=-99;talkNext();return}RT.id=e.pointerId;RT.x0=e.clientX;RT.y0=e.clientY;RT.t0=performance.now();RT.mode='tap';RT.armed=false;tguideOff();
+function rtDown(e){if(TALK){RT.id=-99;talkTap();return}RT.id=e.pointerId;RT.x0=e.clientX;RT.y0=e.clientY;RT.t0=performance.now();RT.mode='tap';RT.armed=false;tguideOff();
  if(G.mode==='play'&&!G.paused&&!G.endT&&P.stun<=0&&!P.guard&&P.pcd<=0&&!(P.parryT>0)){P.parryT=pWin();P.parryAge=0;P.parryHit=false;RT.armed=true}
  clearTimeout(RT.h);const id=e.pointerId;RT.h=setTimeout(()=>{if(RT.id===id&&RT.mode==='tap'){RT.mode='guard';if(RT.armed&&!P.parryHit){P.parryT=0;P.lpT=-9}guardOn()}},200)}
 function rtCancelArm(){if(RT.armed&&!P.parryHit){P.parryT=0;P.lpT=-9}RT.armed=false}
@@ -2298,9 +2299,11 @@ function director(dt){
 
 /* ---------- update ---------- */
 let TALK=null;
-function talk(lines,done){if(!lines||!lines.length){if(done)done();return}TALK={l:lines,i:-1,t:0,done};$('talkO').classList.remove('hide');talkNext()}
-function talkNext(){const T=TALK;if(!T)return;T.i++;if(T.i>=T.l.length){$('talkO').classList.add('hide');TALK=null;if(T.done)T.done();return}const w=T.l[T.i][0],t=T.l[T.i][1];$('talkN').textContent=w;$('talkS').textContent=t;$('talkO').classList.toggle('me',w==='俺');T.t=1.7+t.length*.075}
-function updTalk(rdt){if(TALK&&(TALK.t-=rdt)<=0)talkNext()}
+function talk(lines,done){if(!lines||!lines.length){if(done)done();return}TALK={l:lines,i:-1,t:0,a:0,done};$('talkO').classList.remove('hide');talkNext()}
+function talkNext(){const T=TALK;if(!T)return;T.i++;if(T.i>=T.l.length){$('talkO').classList.add('hide');TALK=null;if(T.done)T.done();return}const w=T.l[T.i][0],t=T.l[T.i][1];$('talkN').textContent=w;$('talkS').textContent=t;$('talkO').classList.toggle('me',w==='俺');T.t=1.7+t.length*.075;T.a=0;$('talkH').classList.remove('on')}
+// v3.67: the talk never moves on by itself -- tap / Space only (a tap in the first .35 s of a line is ignored so a mashed stab can't skip it). The test harness sets TALK_AUTO
+function updTalk(rdt){if(!TALK)return;TALK.a+=rdt;if(TALK.a>=.35)$('talkH').classList.add('on');if(window.TALK_AUTO&&(TALK.t-=rdt)<=0)talkNext()}
+function talkTap(){if(TALK&&TALK.a>=.35)talkNext()}
 function update(rdt){if(G.talkAt&&G.t>=G.talkAt&&!TALK&&G.mode==='play'){G.talkAt=0;talk(G.talkL)}
  // the pre-fight talk starts once the boss is near (8.5 m) -- or after 8 s (鉄二 waits at the grave until the hero comes)
  if(G.talkW&&!TALK&&G.mode==='play'){const b=HITS.find(h=>h.leader&&h.state!=='down');if(!b)G.talkW=null;else if(dist(b,P)<8.5||G.t-G.talkW.t0>(b.dgPause>99?1e9:8)){const L=G.talkW.l;G.talkW=null;talk(L,()=>{for(const h of HITS)if(h.leader&&h.dgPause>99)h.dgPause=0;clearGoal()})}}
