@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>サイレント・ラッシュ v3.71</title>
+<title>サイレント・ラッシュ v3.72</title>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:#111;font-family:"BIZ UDPGothic","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;color:#fff;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -187,7 +187,7 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <div id="title" class="over"><div class="tbox">
  <div class="logo">サイレント・ラッシュ</div>
  <div class="sub">ドス一本で、殺し屋を止めろ</div>
- <div class="ver">v3.71 ／ 全12ステージ</div>
+ <div class="ver">v3.72 ／ 全12ステージ</div>
  <div class="desc">最愛の妻の死をきっかけに組を抜け、今日から食品メーカーの新人営業マンになった男。つい先日までは白狼会の<b>若頭補佐兼本部長</b>──組織の機密を知り過ぎた彼を消すため、白狼会は<b>殺し屋たち</b>とその手下を街に放った。<br>
  殺し屋は人混みにまぎれ、<b>サイレンサー付きの銃</b>で狙ってくる。武器は懐に隠した<b>ドス</b>一本。<br>
  殺し屋は<b>射線に人や物があると撃てない</b>。陰から出て<b>わざと撃たせ、パリィで跳ね返せ</b>。<br>
@@ -237,7 +237,7 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 </script>
 <script>
 'use strict';
-const VER='v3.71';
+const VER='v3.72';
 const $=id=>document.getElementById(id);
 const clamp=(v,a,b)=>v<a?a:v>b?b:v, lerp=(a,b,t)=>a+(b-a)*t, rnd=(a,b)=>a+Math.random()*(b-a);
 
@@ -3331,12 +3331,12 @@ function openDev(){const d=devCur();let h='';
  $('devList').innerHTML=h;$('devNd').checked=!!d.nd;selPrev(0);['title','selO'].forEach(i=>$(i).classList.add('hide'));$('devO').classList.remove('hide')}
 function devGo(s,i,b){devSet({nd:$('devNd').checked});goStage(s,{act:i,boss:b,hard:false})}
 $('devNd').onchange=()=>devSet({nd:$('devNd').checked});
-$('devEnd').onclick=()=>{devSet({nd:$('devNd').checked});goStage(10,{ending:1,hard:false})};
+$('devEnd').onclick=()=>{devSet({nd:$('devNd').checked});goStage(LASTS,{ending:1,hard:false})};
 $('devBack').onclick=()=>{devSet(null);$('devO').classList.add('hide');$('title').classList.remove('hide')};
 $('devReset').onclick=()=>{if(!confirm('ファクトリーリセット：セーブ（解放したステージ）・ベスト記録・本気モード・エンディング解放・ズームなどの設定をすべて消して、初めて遊ぶ状態に戻します。よろしいですか？'))return;
  try{for(const k of Object.keys(localStorage))if(/^sr/.test(k))localStorage.removeItem(k);sessionStorage.clear()}catch(e){}location.reload()};
 $('bQuit').onclick=()=>goMenu();
-$('bEnd').onclick=()=>goStage(10,{ending:1});$('endSkip').onclick=e=>{e.stopPropagation();finishEnding()};$('bEndOk').onclick=e=>{e.stopPropagation();finishEnding()};
+$('bEnd').onclick=()=>goStage(LASTS,{ending:1});$('endSkip').onclick=e=>{e.stopPropagation();finishEnding()};$('bEndOk').onclick=e=>{e.stopPropagation();finishEnding()};
 $('endO').addEventListener('pointerdown',e=>{ac();if(!ENDMUS&&END&&!ENDSC[END.i].fin)endMusic(true);if(e.target.closest('button'))return;endTap()});
 (()=>{let menu=false;try{menu=sessionStorage.getItem('sr_menu')==='1';sessionStorage.removeItem('sr_menu');sessionStorage.removeItem('sr_go')}catch(e){}
  if(GO&&GO.ending){P.pos.set(0,0,2);playEnding(()=>goMenu())}else if(GO){if(GO.act>0)beginPlay();else showIntro()}else if(menu){if(DEV)openDev();else openSelect()}})();
