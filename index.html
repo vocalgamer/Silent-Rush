@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>サイレント・ラッシュ v3.64</title>
+<title>サイレント・ラッシュ v3.65</title>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:#111;font-family:"BIZ UDPGothic","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;color:#fff;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -187,7 +187,7 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <div id="title" class="over"><div class="tbox">
  <div class="logo">サイレント・ラッシュ</div>
  <div class="sub">ドス一本で、殺し屋を止めろ</div>
- <div class="ver">v3.64 ／ 全12ステージ</div>
+ <div class="ver">v3.65 ／ 全12ステージ</div>
  <div class="desc">最愛の妻の死をきっかけに組を抜け、今日から食品メーカーの新人営業マンになった男。つい先日までは白狼会の<b>若頭補佐兼本部長</b>──組織の機密を知り過ぎた彼を消すため、白狼会は<b>殺し屋たち</b>とその手下を街に放った。<br>
  殺し屋は人混みにまぎれ、<b>サイレンサー付きの銃</b>で狙ってくる。武器は懐に隠した<b>ドス</b>一本。<br>
  殺し屋は<b>射線に人や物があると撃てない</b>。陰から出て<b>わざと撃たせ、パリィで跳ね返せ</b>。<br>
@@ -237,7 +237,7 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 </script>
 <script>
 'use strict';
-const VER='v3.64';
+const VER='v3.65';
 const $=id=>document.getElementById(id);
 const clamp=(v,a,b)=>v<a?a:v>b?b:v, lerp=(a,b,t)=>a+(b-a)*t, rnd=(a,b)=>a+Math.random()*(b-a);
 
@@ -879,7 +879,7 @@ function buildGrave(){kLight('bon');
  function grave(x,z,i){box(1.3,.25,1.1,baseM,x,.125,z);const st=stM[i%4];box(.6,.22,.5,st,x,.36,z-.22);box(.5,.95,.36,st,x,.94,z-.22);
   const f=mesh(new THREE.PlaneGeometry(.46,.9),new THREE.MeshLambertMaterial({map:nmT[i%NM.length]}),x,.94,z-.03,false);
   for(const s of [-1,1]){box(.1,.3,.1,lam('#777'),x+s*.38,.4,z+.1);mesh(new THREE.IcosahedronGeometry(.11,0),flP[(i+(s>0?1:0))%4],x+s*.38,.62,z+.1)}
-  obs(x-.65,x+.65,z-.55,z+.55);GR.push([x,z+.85])}
+  obs(x-.65,x+.65,z-.55,z+.55);OBS[OBS.length-1].gv=1;GR.push([x,z+.85])}
  let gi=0;
  for(const z of [-10.4,-7,-3.6,3.6,7,10.4])for(let x=-16.4;x<=21.5;x+=1.75){if(Math.abs(x+6)<1.4||Math.abs(x-8)<1.4)continue;if(z===-10.4&&Math.abs(x-2)<2.2)continue;grave(x,z,gi++)}
  // the wife's grave: north row, centre -- new pale granite, fresh flowers, a small 墓誌 beside it
@@ -1537,10 +1537,10 @@ const STAGES=[null,
   tag:'負傷・脱出',ruleTxt:'負傷中：体力3、ダッシュ不可、回復アイテムなし。敵を片づけて出口へ進む',aim:.9,
   scenes:[[2,24,'病棟','夜の病棟。敵を片づけて渡り廊下へ',{goal:[-5,0],glab:'渡り廊下 →'}],[2,26,'渡り廊下','外来ロビーへ抜けろ',{goal:[9,0],glab:'外来ロビー →'}],[3,32,'外来ロビー','正面玄関から脱出しろ',{goal:[22,0],glab:'出口 →'}]]},
  {name:'灰ヶ浜霊園',time:'翌朝 6:10　お盆',rule:'grave',intro:'病院を抜け出して、足が向いたのは妻の眠る霊園だった。お盆の朝、墓参りの人がもう線香を上げている。<br>妻の墓の前に、見覚えのある背中があった。鉄二──俺が拾って育てた、一番の子分だ。',
-  tag:'墓参り',ruleTxt:'墓石の列は弾をさえぎる遮蔽物。お線香の煙が漂う墓の前は射線が通らない。墓参りの人は墓の前で立ち止まって手を合わせる',
+  tag:'墓参り',ruleTxt:'朝の霊園は人がまばら。墓石の列は弾をさえぎる遮蔽物。第2場面は四隅に狙撃手──赤い線が通ると撃ってくる。お線香の煙の中は射線が通らない',
   boss:{name:'子分 鉄二',look:'tet',hp:12,type:'tetsu',tip:'主人公が拾って育てた一番の子分。拳銃は使わずドス一本。離れると一直線の突進突き（かわせば隙だらけ）、近づくと三段突き。兄貴の技を真似て、刺しをドスで受け止める',melee:'三段突き・突進突き',appear:'妻の墓の前で、鉄二がドスを抜いた！'},aim:.9,
   talk:{pre:[['鉄二','……兄貴。来ると思ってました。姐さんの墓参り、毎朝欠かさなかったっスからね'],['俺','鉄。お前が来たのか'],['鉄二','会長の命令っス。……あんたとは、やりたくなかった'],['俺','なら、ドスを下ろせ'],['鉄二','できねえっス！ 俺には、この世界しかねえんスよ！']],post:[['鉄二','……やっぱ、かなわねえや。兄貴のドスは、昔のまんまだ'],['俺','立て、鉄。お前はまだやり直せる'],['鉄二','……会の金は、灰原さんの会社に流れてます。ハイバラ・ダイレクトっス'],['鉄二','それと兄貴……姐さんの墓、これからも俺が掃除しときますから']]},
-  scenes:[[2,40,'霊園の入口','墓参りの人にまぎれて2人'],[3,46,'お盆の墓参り','お線香の煙が漂う墓の前は、射線が通らない',{ev:'incense'}],[1,34,'妻の墓前','手下を倒すと鉄二が来る',{lead:1}]]},
+  scenes:[[2,13,'霊園の入口','墓参りの人にまぎれて2人'],[4,15,'お盆の墓参り','霊園の四隅に狙撃手。墓石とお線香の煙の陰で射線を切れ',{ev:'incense',gsn:1}],[1,11,'妻の墓前','手下を倒すと鉄二が来る',{lead:1}]]},
  {name:'ハイバラ・ダイレクト本社 38F',time:'翌日 昼 11:50',rule:'corp',intro:'鉄二が吐いた。会の金はいま、通販会社「ハイバラ・ダイレクト」で洗われている。社長は灰原──俺が本部長だった頃の部下で、俺の後釜に座った男だ。<br>社長室の金庫に、本当の帳簿がある。ワンフロアにひしめく社員の中に、会の殺し屋がまぎれている。',
   tag:'社員にまぎれた刺客',ruleTxt:'ドーナツ形のワンフロアに社員がひしめく（全ステージで一番広い）。エリアごとに刺客を片づけ、緑の案内表示の方へ進む。灰原は追い詰められると社員を人質にとる──正面から刺すと人質を切る',
   boss:{name:'本部長 灰原（社長）',look:'hbr',hp:12,type:'hbr',tip:'主人公の元部下で、いまの本部長。3連射と二段突き。社員を人質にとって盾にする。体力が半分を切ると本気',melee:'二段突き',appear:'社長室から灰原が出てきた！'},aim:.88,
@@ -1625,6 +1625,7 @@ const HINT={
  r_sniper:'双子の狙撃手は刺せない。撃たせてパリィで跳ね返し、撃ち落とせ（左上のワイプ＝兄、右上のワイプ＝弟の屋上。枠が赤く点滅＝そいつが狙っている）',
  r_spam:'パリィの連打は精度が落ちる（空振りや刺した直後に押したパリィは受けられる時間が短い）。輪が重なる瞬間に1回だけ押せ',
  r_grave:'灰ヶ浜霊園：墓石の列は弾をさえぎる。墓参りの人は墓の前で立ち止まって手を合わせる',
+ r_gsnipe:'霊園の四隅に狙撃手！ 赤い線が通ると撃ってくる。墓石・人・お線香の煙の陰で線を切り、撃たせてパリィで返せ。近づけば刺せる',
  r_incense:'お線香の煙が漂う墓の前は、射線が通らない。煙の陰に入れば撃たれない',
  r_honke:'白狼会の本家：祝いの支度で仕出し屋・花屋・植木屋が出入りしている。業者にまぎれた刺客を探せ',
  r_carry:'花輪や酒樽を運ぶ業者は大きな動く遮蔽物。陰から陰へ移れ',
@@ -1794,7 +1795,7 @@ function blocker(ax,az,bx,bz,self){if(P.umbT>0)return 'umb';const dx=bx-ax,dz=bz
  const pw=RULE.pw||.36;for(const p of PEOPLE)if(on(p.pos.x,p.pos.z,pw))return p;
  for(const h of HITS)if(h!==self&&h.state!=='down'&&on(h.pos.x,h.pos.z,.4))return h;
  for(const s of SMOKE){const px=s.x-ax,pz=s.z-az,al=clamp(px*ux+pz*uz,0,L);if(Math.hypot(px-ux*al,pz-uz*al)<s.r)return s}
- for(const o of OBS)if(segBox(ax,az,bx,bz,o))return o;return null}
+ for(const o of OBS){if(o.gv&&self&&self.gsn&&Math.hypot((o.x0+o.x1)/2-bx,(o.z0+o.z1)/2-bz)>1.6)continue;if(segBox(ax,az,bx,bz,o))return o}return null}
 
 /* ---------- assassins ---------- */
 const laserGeo=new THREE.BoxGeometry(1,.075,.075);
@@ -3179,9 +3180,24 @@ RULES.grave={
  scene(i,W){if(W.ev==='incense'){hint('r_incense');const L=MAPDEF.graves.slice();for(let k=0;k<7&&L.length;k++){const g=L.splice(Math.floor(Math.random()*L.length),1)[0];SMOKE.push({x:g[0],z:g[1]-.25,r:.85,t:1e9,pt:0,thin:1})}}
   if(W.lead){const w=MAPDEF.wife;SMOKE.push({x:w[0],z:w[1]-.75,r:.55,t:1e9,pt:0,thin:1})}},
  // now and then a visitor walks to a grave and stands there, hands together
- upd(dt){if(G.mode!=='play')return;this.pt-=dt;if(this.pt>0)return;this.pt=rnd(.8,1.6);const c=PEOPLE.filter(p=>!p.flee&&!p.hold&&!p.kid&&p.st!=='go');if(!c.length)return;const a=pick(c),g=pick(MAPDEF.graves);a.st='toSpot';a.goal=[g[0],g[1]+.2];a.wt=rnd(4,8)},
- // 鉄二 is already waiting at the wife's grave
- spawned(a){if(a.leader){const w=MAPDEF.wife;a.pos.set(w[0],0,w[1]+.35);a.dir=P.pos.x>=a.pos.x?1:-1;a.dgPause=1e9;setGoal([w[0],w[1]+2.2],'妻の墓')}}};
+ upd(dt){if(G.mode!=='play')return;for(const a of this.gs||[])this.gs1(a,dt);this.pt-=dt;if(this.pt>0)return;this.pt=rnd(.8,1.6);const c=PEOPLE.filter(p=>!p.flee&&!p.hold&&!p.kid&&p.st!=='go');if(!c.length)return;const a=pick(c),g=pick(MAPDEF.graves);a.st='toSpot';a.goal=[g[0],g[1]+.2];a.wt=rnd(4,8)},
+ // v3.65: in 「お盆の墓参り」 the assassins are four snipers kneeling in the four corners of the cemetery (like 双子の鷹, but on the ground:
+ //  a long red sight line to the hero, they fire once it has been clear for a moment; graves / people / incense smoke cut it; parry the shot back or walk up and stab)
+ GC:[[-17.8,-12.2],[21.9,-12.2],[-17.8,12.3],[21.9,12.3]],
+ spawned(a){
+  if(a.leader){const w=MAPDEF.wife;a.pos.set(w[0],0,w[1]+.35);a.dir=P.pos.x>=a.pos.x?1:-1;a.dgPause=1e9;setGoal([w[0],w[1]+2.2],'妻の墓');return}
+  if(!WAVES[G.wave].gsn)return;this.gs=this.gs||[];this.gq=this.gq||[0,1,2,3].sort(()=>Math.random()-.5);const k=this.gs.length;if(k>=4)return;const c=this.GC[this.gq[k]];
+  a.gsn=1;a.gc=[c[0],c[1]];a.pos.set(c[0],0,c[1]);a.sp=0;a.quiet=false;a.gsT=2.6+k*1.3;a.rev=999;
+  const g=new THREE.BufferGeometry().setFromPoints([V3(0,0,0),V3(1,0,0)]);a.gsL=new THREE.Line(g,new THREE.LineBasicMaterial({color:0xff2a1a,transparent:true,opacity:.8}));a.gsL.frustumCulled=false;a.gsL.visible=false;scene.add(a.gsL);
+  this.gs.push(a);if(k===0)hint('r_gsnipe')},
+ gs1(a,dt){const L=a.gsL;if(a.state==='down'){L.visible=false;return}
+  if(a.kbT>0)a.gc=[a.pos.x,a.pos.z];else a.pos.set(a.gc[0],0,a.gc[1]);a.goal=a.gc.slice();a.fleeT=0;a.rev=999;a.dir=P.pos.x>=a.pos.x?1:-1;
+  if(a.state==='lurk'){a.lurkT=1e9;a.gsT-=dt;if(a.gsT<=0&&!G.wclear&&HITS.filter(h=>h.state==='aim').length<2){startAim(a);a.aimT=Math.max(a.aimT,1.3*(HARD?.8:1));a.gsT=rnd(1.6,2.8)}}
+  // kneeling art (the same kneeling sniper sheet as the rooftop twins): aim / recoil / hit
+  if(RULES.cross.knT()){const f=a.hitF>0?2:a.gunT>.2?1:0;a.spr.material.map=RULES.cross.kt[f*2+(a.dir<0?1:0)];a.spr.scale.set(2.04,2.04,1);a.gun.visible=false}
+  if(a.state!=='aim'){L.visible=false;return}
+  const pts=L.geometry.attributes.position;pts.setXYZ(0,a.pos.x+a.dir*.35,.95,a.pos.z);pts.setXYZ(1,P.pos.x,1.1,P.pos.z);pts.needsUpdate=true;
+  L.visible=a.blk?(G.t*10|0)%2===0:true;L.material.color.setHex(a.blk?0x999999:0xff2a1a)}};
 
 /* ---------- v3.63 ST11 白狼会 本家: workers bring things in for tonight's party (wreaths / sake barrels = big moving cover); the 若頭 sends every outsider out ---------- */
 let WRT=null,BRT=null;
