@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>サイレント・ラッシュ v3.74</title>
+<title>サイレント・ラッシュ v3.75</title>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:#111;font-family:"BIZ UDPGothic","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;color:#fff;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -190,7 +190,7 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <div id="title" class="over"><div class="tbox">
  <div class="logo">サイレント・ラッシュ</div>
  <div class="sub">ドス一本で、殺し屋を止めろ</div>
- <div class="ver">v3.74 ／ 全12ステージ</div>
+ <div class="ver">v3.75 ／ 全12ステージ</div>
  <div class="desc">最愛の妻の死をきっかけに組を抜け、今日から食品メーカーの新人営業マンになった男。つい先日までは白狼会の<b>若頭補佐兼本部長</b>──組織の機密を知り過ぎた彼を消すため、白狼会は<b>殺し屋たち</b>とその手下を街に放った。<br>
  殺し屋は人混みにまぎれ、<b>サイレンサー付きの銃</b>で狙ってくる。武器は懐に隠した<b>ドス</b>一本。<br>
  殺し屋は<b>射線に人や物があると撃てない</b>。陰から出て<b>わざと撃たせ、パリィで跳ね返せ</b>。<br>
@@ -240,7 +240,7 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 </script>
 <script>
 'use strict';
-const VER='v3.74';
+const VER='v3.75';
 const $=id=>document.getElementById(id);
 const clamp=(v,a,b)=>v<a?a:v>b?b:v, lerp=(a,b,t)=>a+(b-a)*t, rnd=(a,b)=>a+Math.random()*(b-a);
 
@@ -604,15 +604,14 @@ function buildTrain(){kLight('train');
   const sd=box(CABL,2.95,.02,cabM,cx,1.5,3.47,false);if(s<0){sd.scale.x=-1}
   box(CABL,.6,6.0,under,cx,-.32,0,false);
   obs(Math.min(E,F)-.1,Math.max(E,F)+.1,-30,30);
-  // nose: sloping windscreen from the roof down to the lower front, green stripe, head / tail lights, destination display, skirt, coupler
-  const sl=new THREE.Group();sl.position.set(F,2.97,0);sl.rotation.z=Math.atan2(-1.97,s*1.1);scene.add(sl);const SL=Math.hypot(1.1,1.97);
-  const gl=new THREE.Mesh(new THREE.BoxGeometry(SL,.08,6.5),new THREE.MeshLambertMaterial({color:'#2c4658'}));gl.position.set(SL/2,0,0);sl.add(gl);
-  for(const [px,pw] of [[SL/2,.24]]){const ct=new THREE.Mesh(new THREE.BoxGeometry(SL,.1,pw),cream);ct.position.set(px,.02,0);sl.add(ct)}
-  const rf=new THREE.Mesh(new THREE.BoxGeometry(.3,.12,6.9),cream);rf.position.set(.1,.03,0);sl.add(rf);
-  const ds=new THREE.Mesh(new THREE.BoxGeometry(.34,.13,2.4),basic(s>0?'#ffa030':'#202020'));ds.position.set(.32,.05,0);sl.add(ds);   // destination display (lit on the head car)
-  const nx=F+s*1.3;box(1.3,1.0,6.8,cream,F+s*.65,.5,0);box(1.32,.16,6.84,grn,F+s*.65,.72,0,false);box(.06,.5,6.5,blk,F+s*1.31,.95,0,false);
-  for(const z of [-2.4,2.4]){const lc=s>0?'#fff6c8':'#e02a1e';box(.26,.05,.7,basic(lc),nx-s*.16,1.02,z,false);box(.05,.18,.6,basic(lc),nx+s*.03,.78,z,false);kGlow(nx+s*.2,1.0,z,1.4,s>0?0xfff0b0:0xff3020,.35)}
-  box(.18,.4,6.2,lam('#3a3e44'),nx+s*.12,.22,0,false);box(.6,.2,.36,lam('#222'),nx+s*.35,.45,0,false)}
+  // v3.75 flat box-shaped front (the sloping nose with a lower half sticking out is gone): a vertical end face at F with the windscreen,
+  // destination display, green stripe, head / tail lights; only the skirt and a short coupler sit below the floor
+  const fx=F+s*.05;box(.1,2.95,6.92,cream,fx,1.5,0);
+  box(.04,1.05,6.2,lam('#2c4658'),F+s*.11,2.18,0,false);box(.05,1.05,.24,cream,F+s*.12,2.18,0,false);      // windscreen + centre pillar
+  box(.05,.22,2.4,basic(s>0?'#ffa030':'#202020'),F+s*.12,2.86,0,false);                                       // destination display (lit on the head car)
+  box(.05,.18,6.9,grn,F+s*.12,1.45,0,false);box(.05,.06,6.9,grn,F+s*.12,2.9,0,false);                         // green stripes
+  for(const z of [-2.4,2.4]){const lc=s>0?'#fff6c8':'#e02a1e';box(.05,.16,.62,basic(lc),F+s*.13,1.12,z,false);kGlow(F+s*.3,1.12,z,1.4,s>0?0xfff0b0:0xff3020,.35)}
+  box(.08,.55,6.2,lam('#3a3e44'),F+s*.06,-.3,0,false);box(.34,.18,.34,lam('#222'),F+s*.22,-.3,0,false)}   // skirt, coupler
  BX0=Math.max(BX0,X0+.3);BX1=Math.min(BX1,X1-.3);
  const GWD=[];
  // v3.48 rubber bellows (蛇腹) between the cars: dark folded rubber with ribs, framed by the two white car-end walls
