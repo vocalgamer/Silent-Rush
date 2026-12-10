@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>サイレント・ラッシュ v3.81</title>
+<title>サイレント・ラッシュ v3.84</title>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:#111;font-family:"BIZ UDPGothic","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;color:#fff;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -101,6 +101,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:#111;font-family:"BIZ 
 #zoomT{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%);background:rgba(14,14,18,.75);color:#fff;font-weight:900;font-size:20px;padding:6px 16px;border-radius:10px;pointer-events:none;z-index:30}
 /* overlays */
 html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+/* v3.84 phones: the page itself never moves (a drag that started on the HUD / bubbles / bars pulled the page up and showed black below) */
+html,body{position:fixed;inset:0;width:100%;overscroll-behavior:none;touch-action:none}.over,.over *{touch-action:pan-y}input[type=range]{touch-action:pan-x}
 .over{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at center,rgba(30,8,8,.55),rgba(6,4,4,.92));overflow:auto}
 .tbox{text-align:center;max-width:660px;padding:20px}
 .logo{font-size:clamp(30px,8vw,66px);white-space:nowrap;font-weight:900;letter-spacing:.04em;color:#fff;text-shadow:0 0 18px rgba(255,50,30,.9),0 4px 0 #6a0a0a,0 8px 18px #000}
@@ -129,7 +131,7 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .res td{padding:1px 10px}.res td:last-child{text-align:right;font-weight:bold}
 #pauseO .tbox{font-size:18px;padding:12px}
 #rotO{position:fixed;inset:0;z-index:999;background:#0b0808;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
-#rotO .ph{font-size:72px;animation:rotph 2.2s ease-in-out infinite}#rotO .rt{font-size:22px;font-weight:900;margin-top:18px}#rotO .rs{font-size:13px;color:#bbb;margin-top:8px}
+#rotO .ph{font-size:72px;animation:rotph 2.2s ease-in-out infinite}#rotO .rt{font-size:22px;font-weight:900;margin-top:18px}#rotO .rs{font-size:13px;color:#bbb;margin-top:8px}#rotO .rh{font-size:14px;line-height:1.7;color:#ffd84a;margin-top:18px;padding:10px 14px;border:1px solid rgba(255,216,74,.45);border-radius:8px;max-width:420px}#rotO .rh b{color:#fff}
  /* v3.73 shown from the very first frame (title included) whenever a phone/tablet is held upright, like はなころりん */
  @media (orientation:portrait) and (pointer:coarse){#rotO.hide{display:flex!important}}
 @keyframes rotph{0%,25%{transform:rotate(0)}55%,85%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
@@ -191,17 +193,20 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <div id="pad" class="hide"><div id="stick" class="hide"><div id="knob"></div></div>
  <div id="tPause" class="tb">Ⅱ</div><div id="tZin" class="tb">＋</div><div id="tZout" class="tb">－</div><div id="tAct" class="tb">ドス<br><small>刺す・パリィ</small></div><div id="tDash" class="tb">ダッシュ</div><div id="tThrow" class="tb">防御</div></div>
 <div id="flash"></div>
-<div id="rotO" class="hide"><div class="ph">📱</div><div class="rt">横向きにしてください</div><div class="rs">このゲームは横画面で遊びます（プレイ中は一時停止します）</div></div>
+<script>/* v3.84: block page scrolling/rubber-band during play; only scroll boxes inside open windows (and sliders) may move */(function(){function canScroll(t){for(let e=t;e&&e!==document.body;e=e.parentElement){if(e.tagName==='INPUT')return true;const cs=getComputedStyle(e);if(/(auto|scroll)/.test(cs.overflowY)&&e.scrollHeight>e.clientHeight+1)return true}return false}
+document.addEventListener('touchmove',function(ev){if(ev.touches.length>1||!canScroll(ev.target))ev.preventDefault()},{passive:false});
+addEventListener('scroll',function(){if(scrollX||scrollY)scrollTo(0,0)},{passive:true});document.addEventListener('gesturestart',function(e){e.preventDefault()})})()</script>
+<div id="rotO" class="hide"><div class="ph">📱</div><div class="rt">横向きにしてください</div><div class="rs">このゲームは横画面で遊びます（プレイ中は一時停止します）</div><div class="rh"><b>スマホを横にしても画面が回らないときは</b><br>端末の画面の自動回転がオフになっています。<br>Android：画面上から下にスワイプ →「自動回転」をオン<br>iPhone：コントロールセンター →「画面縦向きのロック」をオフ<br>折りたたみスマホを閉じて遊ぶときも同じです</div></div>
 <div id="title" class="over"><div class="tbox sbox"><div class="scr">
  <div class="logo">サイレント・ラッシュ</div>
  <div class="sub">ドス一本で、殺し屋を止めろ</div>
- <div class="ver">v3.81 ／ 全12ステージ</div>
+ <div class="ver">v3.84 ／ 全12ステージ</div>
  <div class="desc">最愛の妻の死をきっかけに組を抜け、今日から食品メーカーの新人営業マンになった男。つい先日までは白狼会の<b>若頭補佐兼本部長</b>──組織の機密を知り過ぎた彼を消すため、白狼会は<b>殺し屋たち</b>とその手下を街に放った。<br>
  殺し屋は人混みにまぎれ、<b>サイレンサー付きの銃</b>で狙ってくる。武器は懐に隠した<b>ドス</b>一本。<br>
  殺し屋は<b>射線に人や物があると撃てない</b>。陰から出て<b>わざと撃たせ、パリィで跳ね返せ</b>。<br>
  <b>空振りや、間にいる人・相手に密着した人はドスで切ってしまう</b>（同じ人を2回、子どもは1回でゲームオーバー）。<b>トランク</b>を構えれば、足元に出る黄色い盾の向きからの弾と刃を防げる（構え中に移動キーで上下左右・斜めの8方向に向きを変える）。</div>
  <div class="keys" id="keysPC"><span>移動</span><span>WASD／矢印キー</span><span>ドス（刺す・パリィ）</span><span>Space（J）</span><span>トランクで防御</span><span>F（長押し）</span><span>ダッシュ回避</span><span>Shift（Q）</span><span>一時停止</span><span>P／Esc　　音：M</span><span>ズーム</span><span>マウスホイール</span></div>
- <div class="keys hide" id="keysSP"><span>移動</span><span>画面左側をドラッグ</span><span>刺す・パリィ</span><span>画面右側をタップ</span><span>防御</span><span>画面右側を長押し</span><span>ダッシュ回避</span><span>画面右側をスワイプ（その方向へ）</span><span>ズーム</span><span>一時停止画面のスライダー</span></div><div id="rotNote" class="ver hide" style="color:#ffd84a;font-size:13px;margin:-6px 0 10px">📱 スマホ・タブレットは横向きで遊んでください</div><br>
+ <div class="keys hide" id="keysSP"><span>移動</span><span>画面左側をドラッグ</span><span>刺す・パリィ</span><span>画面右側をタップ</span><span>防御</span><span>画面右側を長押し</span><span>ダッシュ回避</span><span>画面右側をスワイプ（その方向へ）</span><span>ズーム</span><span>一時停止画面のスライダー</span></div><div id="rotNote" class="ver hide" style="color:#ffd84a;font-size:13px;margin:-6px 0 10px">📱 スマホ・タブレットは横向きで遊んでください（画面が回らないときは、端末の「自動回転」をオンに）</div><br>
 </div><div class="brow"><button class="btn" id="bStart">はじめる</button>
  <div class="ver" id="bestT"></div></div>
 </div></div>
@@ -245,7 +250,7 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 </script>
 <script>
 'use strict';
-const VER='v3.81';
+const VER='v3.84';
 const $=id=>document.getElementById(id);
 const clamp=(v,a,b)=>v<a?a:v>b?b:v, lerp=(a,b,t)=>a+(b-a)*t, rnd=(a,b)=>a+Math.random()*(b-a);
 
@@ -1528,6 +1533,8 @@ let fitQ=0;function fitLater(){if(!fitQ)fitQ=requestAnimationFrame(()=>{fitQ=0;f
 {const mo=new MutationObserver(fitLater);document.querySelectorAll('.over').forEach(o=>mo.observe(o,{attributes:true,attributeFilter:['class'],childList:true,subtree:true}));
  addEventListener('resize',fitLater);addEventListener('orientationchange',fitLater);if(window.visualViewport)visualViewport.addEventListener('resize',fitLater);
  setInterval(()=>{if(document.querySelector('.over:not(.hide)'))fitOv()},800);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitOv);fitLater()}
+{const _rsV=new THREE.Vector2();function fixSize(){const de=document.documentElement,w=Math.round(innerWidth||de.clientWidth),h=Math.round(innerHeight||de.clientHeight);if(!w||!h)return;R.getSize(_rsV);if(Math.round(_rsV.x)!==w||Math.round(_rsV.y)!==h)resize()}
+ const later=()=>{for(const t of [60,250,600,1200,2500])setTimeout(fixSize,t)};addEventListener('orientationchange',later);addEventListener('resize',later);addEventListener('pageshow',later);document.addEventListener('visibilitychange',later);if(window.visualViewport)visualViewport.addEventListener('resize',later);if(screen.orientation&&screen.orientation.addEventListener)screen.orientation.addEventListener('change',later);setInterval(fixSize,300);window.fixSize=fixSize}
 /* ---------- state ---------- */
 const STAGES=[null,
  {name:'灰ヶ浜駅前',time:'朝 7:45',rule:'rush',intro:'今日から俺は、食品メーカー「潮見フーズ」の新人営業マン。……とはいえ、つい先日までは白狼会の若頭補佐兼本部長だった男だ。<br>初出社の朝、知らない番号からメールが一通──「知り過ぎた男に、明日はない」。改札の人混みのどこかに、もう殺し屋がいる。',
