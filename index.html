@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>サイレント・ラッシュ v3.84</title>
+<title>サイレント・ラッシュ v3.90</title>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:#111;font-family:"BIZ UDPGothic","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;color:#fff;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -200,14 +200,14 @@ addEventListener('scroll',function(){if(scrollX||scrollY)scrollTo(0,0)},{passive
 <div id="title" class="over"><div class="tbox sbox"><div class="scr">
  <div class="logo">サイレント・ラッシュ</div>
  <div class="sub">ドス一本で、殺し屋を止めろ</div>
- <div class="ver">v3.84 ／ 全12ステージ</div>
- <div class="desc">最愛の妻の死をきっかけに組を抜け、今日から食品メーカーの新人営業マンになった男。つい先日までは白狼会の<b>若頭補佐兼本部長</b>──組織の機密を知り過ぎた彼を消すため、白狼会は<b>殺し屋たち</b>とその手下を街に放った。<br>
+ <div class="ver">v3.90 ／ 全12ステージ</div>
+ <div class="desc">妻が死に、俺は組を抜けた。今日から食品メーカーの新人営業マンだ。だが元・白狼会<b>若頭補佐兼本部長</b>の俺は、知り過ぎている──会は<b>殺し屋たち</b>を街に放った。<br>
  殺し屋は人混みにまぎれ、<b>サイレンサー付きの銃</b>で狙ってくる。武器は懐に隠した<b>ドス</b>一本。<br>
  殺し屋は<b>射線に人や物があると撃てない</b>。陰から出て<b>わざと撃たせ、パリィで跳ね返せ</b>。<br>
  <b>空振りや、間にいる人・相手に密着した人はドスで切ってしまう</b>（同じ人を2回、子どもは1回でゲームオーバー）。<b>トランク</b>を構えれば、足元に出る黄色い盾の向きからの弾と刃を防げる（構え中に移動キーで上下左右・斜めの8方向に向きを変える）。</div>
  <div class="keys" id="keysPC"><span>移動</span><span>WASD／矢印キー</span><span>ドス（刺す・パリィ）</span><span>Space（J）</span><span>トランクで防御</span><span>F（長押し）</span><span>ダッシュ回避</span><span>Shift（Q）</span><span>一時停止</span><span>P／Esc　　音：M</span><span>ズーム</span><span>マウスホイール</span></div>
  <div class="keys hide" id="keysSP"><span>移動</span><span>画面左側をドラッグ</span><span>刺す・パリィ</span><span>画面右側をタップ</span><span>防御</span><span>画面右側を長押し</span><span>ダッシュ回避</span><span>画面右側をスワイプ（その方向へ）</span><span>ズーム</span><span>一時停止画面のスライダー</span></div><div id="rotNote" class="ver hide" style="color:#ffd84a;font-size:13px;margin:-6px 0 10px">📱 スマホ・タブレットは横向きで遊んでください（画面が回らないときは、端末の「自動回転」をオンに）</div><br>
-</div><div class="brow"><button class="btn" id="bStart">はじめる</button>
+</div><div class="brow"><button class="btn" id="bStart">はじめる</button> <button class="btn sub2 hide" id="bSel">ステージ選択</button>
  <div class="ver" id="bestT"></div></div>
 </div></div>
 <div id="pauseO" class="over hide"><div class="tbox sbox"><div class="scr"><div class="logo" style="font-size:40px">PAUSE</div>
@@ -220,6 +220,7 @@ addEventListener('scroll',function(){if(scrollX||scrollY)scrollTo(0,0)},{passive
   <li>縮む<b>赤い輪</b>が<b>白い輪</b>に重なった瞬間に<b>ドスでパリィ</b>→弾を跳ね返す（後ろからの弾も振り向きざまに斬り返す）。わざと撃たせると大ダメージ。<b>パリィの連打は精度が落ちる</b>（空振りや刺した直後に押すと受けられる時間が短い）</li>
   <li>撃ってきた殺し屋は少しの間正体が見える（すぐ近くにいる間は見失わない）。近づいて<b>刺す</b>──少し離れていても踏み込んで刺す。刺された殺し屋は後ろへ下がるので、もう一度踏み込む</li>
   <li><b>空振り・間にいる人・相手に密着した人は切ってしまう</b>。同じ人を2回、子どもは1回でゲームオーバー</li>
+  <li><b>ダッシュ中の一瞬は無敵</b>。弾・刃物・殴り蹴り・零距離射撃・出刃の雨もすり抜け、<b>「回避!」</b>でスコアとコンボが入る。ダッシュの後は少し間をおかないと次のダッシュができない（病院では怪我でダッシュ不可）</li>
   <li>トランクは黄色い盾の向き（8方向）を防ぐ。構え中は移動キーで向きを変える（動きは遅い）</li>
   <li>ライフは5。回復：🩹絆創膏 +1　🧃栄養ドリンク +2　<img id="mKit" class="mic" alt="">救急セット +4（満タンでは拾わない）</li>
   <li>近くでは撃たずに通行人のふりをする殺し屋もいる</li>
@@ -1537,52 +1538,52 @@ let fitQ=0;function fitLater(){if(!fitQ)fitQ=requestAnimationFrame(()=>{fitQ=0;f
  const later=()=>{for(const t of [60,250,600,1200,2500])setTimeout(fixSize,t)};addEventListener('orientationchange',later);addEventListener('resize',later);addEventListener('pageshow',later);document.addEventListener('visibilitychange',later);if(window.visualViewport)visualViewport.addEventListener('resize',later);if(screen.orientation&&screen.orientation.addEventListener)screen.orientation.addEventListener('change',later);setInterval(fixSize,300);window.fixSize=fixSize}
 /* ---------- state ---------- */
 const STAGES=[null,
- {name:'灰ヶ浜駅前',time:'朝 7:45',rule:'rush',intro:'今日から俺は、食品メーカー「潮見フーズ」の新人営業マン。……とはいえ、つい先日までは白狼会の若頭補佐兼本部長だった男だ。<br>初出社の朝、知らない番号からメールが一通──「知り過ぎた男に、明日はない」。改札の人混みのどこかに、もう殺し屋がいる。',
+ {name:'灰ヶ浜駅前',time:'朝 7:45',rule:'rush',intro:'初出社の朝、知らない番号からメールが来た。「知り過ぎた男に、明日はない」<br>改札の人混みのどこかに、もう殺し屋がいる。',
   tag:'基本',ruleTxt:'電車が着くたびに改札から人波が押し寄せる',
   boss:{name:'早撃ちの辰',look:'bs1',hp:8,type:'burst',tip:'逃げ回りながら3連射する早撃ち。足がめちゃくちゃ速い──ダッシュで追い詰めろ',melee:'蹴り離し（追い詰められた時だけ）'},aim:1,
   scenes:[[1,66,'通勤ラッシュ','人混みのどこかに、ひとり'],[2,64,'電車到着','改札から人波が押し寄せる。刺客は2人',{ev:'surge'}],[3,76,'乗り換えの波','刺客は3人'],[2,46,'ラッシュの引き際','人が引いて見通しがいい。手下を倒すと早撃ちの辰が来る',{lead:1}]]},
- {name:'通勤快速 灰ヶ浜線',time:'朝 8:05',rule:'train',intro:'妻を亡くした夜、俺は会長に盃を返した。葬式には一人だけ、組と縁のない男が来て、黙って名刺を置いていった。灰ヶ浜日報・真柴──十年前、俺が記事を握り潰した記者だ。<br>追っ手を振り切って飛び乗った満員電車。次の駅でも、その次の駅でも、刺客は乗り込んでくる。',
-  tag:'満員電車',ruleTxt:'逃げ場のない車内。停車のたびに客と刺客が入れ替わる。揺れると体が流される。最後の区間は刺客を全員倒すと、約10秒で終点の灰ヶ浜中央に着く',aim:.98,
+ {name:'通勤快速 灰ヶ浜線',time:'朝 8:05',rule:'train',intro:'妻の葬式に、記者の真柴が名刺を置いていった。十年前、俺が記事を握り潰した男だ。<br>飛び乗った満員電車にも、駅ごとに刺客が乗ってくる。',
+  tag:'満員電車',ruleTxt:'逃げ場のない車内。停車のたびに客と刺客が入れ替わる。刺客は別の車両に乗り込み、人混みをかき分けて近づいてくる。揺れると体が流される。最後の区間は刺客を全員倒すと、約10秒で終点の灰ヶ浜中央に着く',aim:.98,
   scenes:[[2,60,'灰ヶ浜 → 汐見町','満員電車。逃げ場はない',{ev:'stop'}],[2,64,'汐見町 → 港北','停車のたびに客が入れ替わる',{ev:'stop'}],[3,66,'港北 → 臨港公園','快速運転。揺れに気をつけろ',{ev:'stop'}],[4,66,'臨港公園 → 灰ヶ浜中央','終点の手前。刺客を片づけろ',{ev:'stop',term:1}]]},
- {name:'灰ヶ浜銀座商店街',time:'昼 12:10　雨',rule:'rain',intro:'逃げ回っても終わらない。真の堅気になるには、まだ「ひと仕事」いる──白狼会そのものを潰すことだ。<br>組を抜ける前の晩、本部長として預かっていた裏帳簿の写しを取り、ロッカーの鍵を商店街の時計屋の親父に預けておいた。昼どきの商店街に雨が降り出した。傘の下では、誰の顔も見えない──殺し屋の顔も。',
+ {name:'灰ヶ浜銀座商店街',time:'昼 12:10　雨',rule:'rain',intro:'逃げても終わらない。堅気になるには、白狼会を潰すしかない。<br>裏帳簿の写しを入れたロッカーの鍵は、時計屋の親父に預けてある。雨の商店街は、傘で誰の顔も見えない。',
   tag:'雨と傘',ruleTxt:'みんな傘で顔が見えない。傘は弾をさえぎる。撃つ直前、殺し屋は傘を閉じる',
   boss:{name:'煙幕の蛇目',look:'bs2',hp:10,type:'smoke',tip:'攻撃されると煙幕を張って消える',melee:'煙遁・背後斬り'},aim:.97,
   scenes:[[2,66,'小雨','傘の群れ。顔が見えない',{ev:'drizzle'}],[2,70,'土砂降り','雨音で銃声が聞こえない。視界も悪い',{ev:'pour'}],[3,72,'雨宿り','みんな軒下へ。通りの真ん中は丸見えだ',{ev:'shelter'}],[2,70,'雨上がり','傘が閉じた。手下を倒すと煙幕の蛇目が来る',{ev:'sun',lead:1}]]},
- {name:'灰ヶ浜港 夕市',time:'夕方 17:40',rule:'market',intro:'鍵が開けるのは、港の第4倉庫のロッカー。岸壁には「灰ヶ浜港再開発　狼谷建設」の看板が立っていた。<br>セリの鐘が鳴り、ターレが走り回る夕市のどこかに、出刃包丁の男がいる。',
+ {name:'灰ヶ浜港 夕市',time:'夕方 17:40',rule:'market',intro:'ロッカーは港の第4倉庫。岸壁には「狼谷建設」の再開発の看板が立っていた。<br>夕市のどこかに、出刃包丁の男がいる。',
   tag:'セリとターレ',ruleTxt:'ターレ（市場の運搬車）が通路を走る。動く遮蔽物になり、人の前では止まる。セリの鐘が鳴ると客がセリ場に集まり、ほかの場所は人が減って丸見えになる',
   boss:{name:'出刃の源',look:'bs3',hp:13,type:'deba',tip:'離れると出刃包丁を投げる（人混みの頭上を越える）。3回に1回は必殺「出刃の雨」。近づけば素手の格闘の達人──一撃が重い',melee:'徒手格闘（正拳突き→回し蹴り。食らうと吹っ飛ばされて2ダメージ）・出刃の雨'},aim:.95,
   scenes:[[2,58,'岸壁','水揚げの終わった岸壁。ターレに気をつけろ'],[3,68,'セリ','鐘が鳴った。客がセリ場に集まる',{ev:'bell'}],[2,64,'第4倉庫前','手下を倒すと出刃の源が来る',{lead:1}]]},
- {name:'灰ヶ浜スクランブル交差点',time:'夕方 18:30',rule:'cross',intro:'写しを手にしたとたん、昔なじみの刑事から電話が入る。「署には来るな。会の犬が中にいる」<br>帰宅ラッシュの交差点。信号が変わるたび人の波が動き──左右のビルの屋上から、双子の目がこちらを見ている。',
+ {name:'灰ヶ浜スクランブル交差点',time:'夕方 18:30',rule:'cross',intro:'写しを手にしたとき、昔なじみの刑事から電話が来た。「署には来るな。会の犬がいる」<br>交差点の左右のビルの屋上から、双子が俺を狙っている。',
   tag:'信号と狙撃',ruleTxt:'青信号で人が一斉に渡り、赤信号では人は歩道で待ち、車道を車が走る（車は動く遮蔽物）',
   boss:{name:'双子の鷹',look:'snp',hp:2,type:'sniper',tip:'双子の殺し屋。兄は左、弟は右のビルの屋上から狙撃する（左右のワイプに映る）。刺せない──跳ね返して撃ち落とせ。片方を倒すと、残った方は怒って速く撃つ',melee:'なし',appear:'左右のビルの屋上に、双子の狙撃手！'},aim:.93,
   scenes:[[2,72,'青信号','人の波が交差点を渡る'],[2,68,'赤信号','車が走る。車は動く遮蔽物だ'],[3,78,'帰宅ラッシュ','刺客は3人'],[1,74,'双子の狙撃手','手下を倒すと、左右の屋上から双子の狙撃が始まる',{lead:2}]]},
- {name:'駅ビル ハイマール',time:'夜 19:50',rule:'dark',intro:'警察が頼れないなら、あの名刺だ。十年前に俺が潰した記事を、今度は真柴に書かせる。駅ビルのカフェで落ち合う約束をした。<br>閉店間際の館内に「蛍の光」が流れはじめた、そのとき──照明がすべて落ちた。',
+ {name:'駅ビル ハイマール',time:'夜 19:50',rule:'dark',intro:'警察がだめなら、真柴に書かせる。駅ビルのカフェで会う約束をした。<br>閉店間際、館内の照明がすべて落ちた。',
   tag:'停電',ruleTxt:'館内が停電。見えるのは自分のまわりだけ。非常灯がつくと少しだけ見える。赤い光（狙い）と輪は見える',
   boss:{name:'二丁の鴉',look:'bs4',hp:13,type:'dual',tip:'二丁拳銃の速撃ち',melee:'二段斬り'},aim:.9,
   scenes:[[2,70,'閉店間際','買い物客にまぎれて2人'],[3,70,'停電','館内の照明が落ちた。見えるのは自分のまわりだけ',{ev:'off'}],[3,72,'非常灯','非常灯がついた。少しだけ見える',{ev:'emerg'}],[2,74,'復旧','明かりが戻る。手下を倒すと二丁の鴉が来る',{ev:'on',lead:1}]]},
- {name:'灰ヶ浜神社 夏祭り',time:'夜 21:00',rule:'fest',intro:'写しをめくった真柴は首を振った。「これじゃ弱い。あんたが抜けたあと、会の金の流れが変わってる」<br>祭りの人混みにまぎれるのは、千の顔を持つ男──千面。盆踊りの輪の中にも、花火の音の陰にも、刃が潜む。',
+ {name:'灰ヶ浜神社 夏祭り',time:'夜 21:00',rule:'fest',intro:'真柴は首を振った。「これじゃ弱い。会の金の流れが変わってる」<br>祭りの人混みに、千の顔を持つ男・千面がまぎれている。',
   tag:'盆踊りと花火',ruleTxt:'盆踊りの輪は動く遮蔽物。花火の間は銃声も警告音も聞こえない',
   boss:{name:'千面',look:'boss3',hp:15,type:'disg',tip:'近くの客とそっくりに化ける変装の名人',melee:'フェイント斬り'},aim:.88,
   scenes:[[3,80,'屋台通り','祭りの人混みに3人'],[3,74,'盆踊り','やぐらを囲む踊りの輪。輪の中にも刺客がいる',{ev:'dance'}],[3,80,'花火','花火の音で銃声が聞こえない',{ev:'fire'}],[2,84,'千の顔','手下を倒すと千面が来る',{lead:1}]]},
- {name:'灰ヶ浜総合病院',time:'夜 22:40',rule:'hosp',intro:'千面の刃が脇腹をかすめていた。運び込まれた夜の病院にも、追っ手は来る。<br>傷が痛んで走れない。薬もない。夜が明ける前に、ここを抜け出せ。',
+ {name:'灰ヶ浜総合病院',time:'夜 22:40',rule:'hosp',intro:'千面の刃に脇腹をやられた。運ばれた病院にも、追っ手が来る。<br>傷が痛んで走れない。夜明け前に、ここを抜け出す。',
   tag:'負傷・脱出',ruleTxt:'負傷中：体力3、ダッシュ不可、回復アイテムなし。敵を片づけて出口へ進む',aim:.9,
   scenes:[[2,24,'病棟','夜の病棟。敵を片づけて渡り廊下へ',{goal:[-5,0],glab:'渡り廊下 →'}],[2,26,'渡り廊下','外来ロビーへ抜けろ',{goal:[9,0],glab:'外来ロビー →'}],[3,32,'外来ロビー','正面玄関から脱出しろ',{goal:[22,0],glab:'出口 →'}]]},
- {name:'灰ヶ浜霊園',time:'翌朝 6:10　お盆',rule:'grave',intro:'病院を抜け出して、足が向いたのは妻の眠る霊園だった。お盆の朝、墓参りの人がもう線香を上げている。<br>妻の墓の前に、見覚えのある背中があった。鉄二──俺が拾って育てた、一番の子分だ。',
+ {name:'灰ヶ浜霊園',time:'翌朝 6:10　お盆',rule:'grave',intro:'足が向いたのは、妻の眠る霊園だった。<br>墓の前に、見覚えのある背中──鉄二。俺が拾って育てた、一番の子分だ。',
   tag:'墓参り',ruleTxt:'朝の霊園は人がまばら。墓石の列は弾をさえぎる遮蔽物。第2場面は霊園の外、四隅の高い所（鐘楼・納骨堂・民家・アパート）から狙撃手──画面の四隅のワイプに映る。刺せないので撃ち返して倒す。赤い線が通ると撃ってくる。お線香の煙の中は射線が通らない',
   boss:{name:'子分 鉄二',look:'tet',hp:12,type:'tetsu',tip:'主人公が拾って育てた一番の子分。拳銃は使わずドス一本。離れると一直線の突進突き（かわせば隙だらけ）、近づくと三段突き。兄貴の技を真似て、刺しをドスで受け止める',melee:'三段突き・突進突き',appear:'妻の墓の前で、鉄二がドスを抜いた！'},aim:.9,
   talk:{pre:[['鉄二','……兄貴。来ると思ってました。姐さんの墓参り、毎朝欠かさなかったっスからね'],['俺','鉄。お前が来たのか'],['鉄二','会長の命令っス。……あんたとは、やりたくなかった'],['俺','なら、ドスを下ろせ'],['鉄二','できねえっス！ 俺には、この世界しかねえんスよ！']],post:[['鉄二','……やっぱ、かなわねえや。兄貴のドスは、昔のまんまだ'],['俺','立て、鉄。お前はまだやり直せる'],['鉄二','……会の金は、灰原さんの会社に流れてます。ハイバラ・ダイレクトっス'],['鉄二','それと兄貴……姐さんの墓、これからも俺が掃除しときますから']]},
   scenes:[[2,13,'霊園の入口','墓参りの人にまぎれて2人'],[4,15,'お盆の墓参り','霊園の外の四隅から狙撃手（ワイプに映る）。墓石と煙の陰で射線を切り、パリィで撃ち返せ',{ev:'incense',gsn:1}],[1,11,'妻の墓前','手下を倒すと鉄二が来る',{lead:1}]]},
- {name:'ハイバラ・ダイレクト本社 38F',time:'翌日 昼 11:50',rule:'corp',intro:'鉄二が吐いた。会の金はいま、通販会社「ハイバラ・ダイレクト」で洗われている。社長は灰原。表向きは通販会社の社長、裏では白狼会の本部長──俺が本部長だった頃の部下で、俺が組を抜けた後、その座に就いた男だ。<br>社長室の金庫に、本当の帳簿がある。ワンフロアにひしめく社員の中に、会の殺し屋がまぎれている。',
+ {name:'ハイバラ・ダイレクト本社 38F',time:'翌日 昼 11:50',rule:'corp',intro:'鉄二が吐いた。会の金は通販会社「ハイバラ・ダイレクト」で洗われている。社長の灰原は、俺の後に本部長の座に就いた元部下だ。<br>本当の帳簿は社長室の金庫。社員の中に、殺し屋がまぎれている。',
   tag:'社員にまぎれた刺客',ruleTxt:'ドーナツ形のワンフロアに社員がひしめく（全ステージで一番広い）。エリアごとに刺客を片づけ、緑の案内表示の方へ進む。灰原は追い詰められると社員を人質にとる──正面から刺すと人質を切る',
   boss:{name:'本部長 灰原（社長）',look:'hbr',hp:12,type:'hbr',tip:'主人公の元部下で、いまの本部長。3連射と二段突き。社員を人質にとって盾にする。体力が半分を切ると本気',melee:'二段突き',appear:'社長室から灰原が出てきた！'},aim:.88,
   talk:{pre:[['灰原','お久しぶりです、本部長。……いや、もう「元」でしたね'],['俺','灰原。本部長の座り心地はどうだ'],['灰原','最高ですよ。本部長の座に、表の社長の椅子まで付いてきた。あなたに教わった金の洗い方、ちゃんと役に立ってます'],['俺','なら最後に、もう一つ教えてやる。──引き際だ']],post:[['灰原','なぜだ……あんたは何もかも持ってたのに……なぜ捨てた……'],['俺','いちばん守りたいものを、守れなかったからだ']]},
   scenes:[[3,46,'営業部','エレベーターを降りた。社員にまぎれた刺客を探せ',{goal:[24,6.4],glab:'コールセンター →'}],[4,44,'コールセンター','電話の呼び出し音で銃声が聞こえにくい',{ev:'call',goal:[16,-11.8],glab:'物流管理部 →'}],[4,46,'物流管理部','昼休みのチャイム。社員が一斉にエレベーターへ向かう',{ev:'lunch',goal:[-13.5,-11.8],glab:'社長室 →'}],[2,42,'社長室','手下を倒すと本部長・灰原が出てくる',{lead:1}]]},
- {name:'白狼会 本家',time:'午後 15:30',rule:'honke',intro:'金庫の帳簿には、今夜の段取りまで書いてあった。会長の喜寿祝賀会で、市長と「灰ヶ浜港再開発」を発表する。<br>その前に、本家で若頭の氷室が待っている。昔気質で、掟を曲げない人だ──俺を補佐に引き上げてくれた人でもある。祝いの支度で、本家には仕出し屋や花屋が出入りしている──その中に、会の殺し屋がまぎれている。',
+ {name:'白狼会 本家',time:'午後 15:30',rule:'honke',intro:'帳簿に今夜の段取りがあった。会長の喜寿祝賀会で、市長と港の再開発を発表する。<br>その前に、本家で若頭の氷室が待っている。掟を曲げない人だ──俺を補佐に引き上げてくれた人でもある。出入りの仕出し屋や花屋に、殺し屋がまぎれている。',
   tag:'祝いの支度',ruleTxt:'祝いの支度で、業者が花輪・花束・受付セット・芳名録・引き出物・折詰弁当・仕出し料理・ビールケース・酒樽を運び込んでいる。花輪やビールケースなど大きな荷物を運ぶ業者は、大きな動く遮蔽物。刺客も荷物を抱えて化けている──荷物を落とした者が撃ってくる。若頭が出てくると、堅気の業者はみんな門の外へ出される',
   boss:{name:'白狼会 若頭 氷室',look:'him',hp:16,type:'kashira',tip:'白狼会のナンバー2。二連の散弾銃で扇形に5発を2回続けて撃ち、そのあと装填。撃ち返した弾はたいていかわす──装填中なら当たる。近づくと銃床打ちと、パリィの効かない零距離射撃。体力が半分を切ると本気（7発・装填が速い）',melee:'銃床打ち・零距離射撃（パリィ不可。トランクかダッシュ）',appear:'母屋から、若頭・氷室が出てきた！'},aim:.88,
   talk:{now:1,pre:[['氷室','堅気の衆は、外へ出てもらえ。……ここから先は身内の話だ'],['俺','カシラ。……そこを通してください'],['氷室','お前を補佐に引き上げたのは俺だ。お前ほど筋の通った男は、組に二人といなかった'],['氷室','だがな、盃を返した者が本家の門をくぐったら、若頭として見逃すわけにはいかねえ。それが掟だ'],['俺','わかってます。あんたは、そういう人だ'],['氷室','……すまねえな。──行くぞ']],post:[['氷室','……強くなったな。……いや、昔からか'],['氷室','行け。会長は宴会場だ。……俺が通したんじゃねえ。俺が負けたんだ。それでいい'],['俺','……カシラ。お世話になりました']]},
   scenes:[[3,36,'表門','祝いの支度で、仕出し屋や花屋が出入りしている'],[3,40,'中庭','花輪や酒樽を運ぶ業者は、大きな動く遮蔽物になる',{ev:'carry'}],[2,32,'母屋の前','手下を倒すと若頭・氷室が来る',{lead:1}]]},
- {name:'ホテル灰ヶ浜 鳳凰の間',time:'夜 19:00',rule:'party',intro:'帳簿は記者席の真柴に託した。今夜、会長・狼谷の喜寿祝賀会で、市長と「灰ヶ浜港再開発」が発表される。<br>招待客は数百人──その中に、会の殺し屋と、最後の刀がいる。白狼会に、最後の花火を見せてやる。',
+ {name:'ホテル灰ヶ浜 鳳凰の間',time:'夜 19:00',rule:'party',intro:'帳簿は記者席の真柴に託した。今夜は会長・狼谷の喜寿祝賀会。<br>招待客数百人の中に、殺し屋と最後の刀がいる。白狼会に、最後の花火を見せてやる。',
   tag:'祝賀会',ruleTxt:'立食の祝賀会。招待客にまぎれた刺客を探せ。「乾杯！」の間はみんな立ち止まる──動いている者が刺客。余興の舞台に上がれば宴は台無し、会長と一騎打ち',
   boss:{name:'白狼会 会長 狼谷',look:'chf',type:'chief',tip:'日本刀の達人。3方向に散る弾。跳ね返した弾を斬り払う（当たるのは攻撃の直後）。斬られるとすぐ飛びのく。体力が半分を切ると本気（パリィごと斬り捨てる。攻撃の後の隙に刺せ）',melee:'居合の二段斬り・円月斬り・真空斬り・弧月斬り・抜刀突進（三段斬り）',hp:26,appear:'会長・狼谷が舞台から降りてきた！'},aim:.86,
   talk:{now:1,pre:[['狼谷','来たか。盃を返した男が、祝いの席に何の用だ'],['俺','会長。最後の花火を見せに来ました'],['狼谷','……ならば抜け。表へ出るまでもない、ここで斬って送ってやろう']]},
@@ -1620,7 +1621,7 @@ const KN=TOUCH?{act:'右タップ',dash:'右スワイプ',thr:'右側を',grab:'
 const HINT={
  aim:'赤い光＝どこかから狙われている！ 縮む輪が白い輪に重なった瞬間に'+KN.act+'でドスパリィ。撃った殺し屋は正体がばれる',
  cover:'射線に人や物があると、殺し屋は撃てずに待つ。陰から出た瞬間に撃ってくる──そこをパリィで返せ！',
- dash:KN.dash+'のダッシュ中は、弾をすり抜けられる',
+ dash:KN.dash+'でダッシュ。ダッシュ中の一瞬は無敵──弾も刃も拳もすり抜け、「回避!」でコンボが伸びる（連続ではダッシュできない）',
  stab:'近づいて'+KN.act+'でドスを刺す。頭上のゲージが0で撃破',
  item:'回復アイテム！ 触れると体力が回復する（満タンのときは拾わない）',
  guard:KN.thr+'長押しでトランクを構えて防御。足元の黄色い盾の向きだけ防ぐ（構え中に移動キーで8方向に向きを変える）。構え中は遅く、刺せない',
@@ -1643,7 +1644,7 @@ const HINT={
  r_bdefl:'ボスはときどき跳ね返した弾を横や後ろへ弾いてしまう（ボスは無傷）。弾かれても気にせず、次の弾を跳ね返すか、隙に刺せ',
  k_deba:'源は素手の格闘の達人。正拳突き→回し蹴りの2連撃。まともに食らうと吹っ飛ばされて2ダメージ。ダッシュでかわすか、殴りかかる瞬間にパリィ（ドスで腕を斬って崩す）。トランクで受けても押し返される',
  k_dual:'二段斬り！ 鴉は続けて2回斬る。1太刀目を刃返しすれば2太刀目は来ない',
- r_train:'満員電車：停車のたびに客と刺客が乗り込んでくる。逃げ場はない──人の陰を使え',
+ r_train:'満員電車：停車のたびに客と刺客が乗り込んでくる。刺客は別の車両から、人混みをかき分けて近づいてくる──人の陰を使え',
  r_lurch:'「ガタン！」と揺れると、車内の全員が流される。狙いもずれる',
  r_term:'最後の区間。刺客を全員倒せば、約10秒で終点の灰ヶ浜中央に着く',
  r_rain:'雨：みんな傘で顔が見えない。傘は弾をさえぎる。撃つ直前、殺し屋は傘を閉じる──閉じた傘を探せ',
@@ -1837,8 +1838,8 @@ const laserTex=ctex(128,8,x=>{const g=x.createLinearGradient(0,0,128,0);g.addCol
 function gunDraw(x,flip){if(flip){x.translate(128,0);x.scale(-1,1)}x.fillStyle='#1b1b1f';x.strokeStyle='#000';x.lineWidth=2;
  x.fillRect(30,26,52,16);x.fillRect(82,29,38,10);x.beginPath();x.moveTo(36,42);x.lineTo(52,42);x.lineTo(46,74);x.lineTo(30,74);x.closePath();x.fill();x.fillStyle='#555';x.fillRect(84,31,34,3)}
 const gunTexR=ctex(128,96,x=>gunDraw(x,false)),gunTexL=ctex(128,96,x=>gunDraw(x,true)),shgTexR=ctex(256,96,x=>gunDraw(x,false)),shgTexL=ctex(256,96,x=>gunDraw(x,true));artProp(shgTexR,'shotgun',false,0,2.6);artProp(shgTexL,'shotgun',true,0,2.6);artProp(gunTexR,'gun',false,0,1.2);artProp(gunTexL,'gun',true,0,1.2);
-function lurkGoal(a){let best=null,bs=-1e9;const Z=RULE.zones&&zoneNow();for(let i=0;i<12;i++){const p=Z?zonePt(Z):plazaPt();const dh=Math.hypot(p.x-P.pos.x,p.z-P.pos.z);const sc=-Math.abs(dh-8)+rnd(0,2);if(sc>bs){bs=sc;best=p}}return[best.x,best.z]}
-function spawnHit(leader,minion,o){o=o||{};let e=ENTR[0],bd=-1;for(let i=0;i<6;i++){const q=pick(ENTR),d=Math.hypot(q[0]-P.pos.x,q[1]-P.pos.z);if(d>bd){bd=d;e=q}}{const ze=RULE.zones&&zoneEntry();if(ze)e=ze}
+function lurkGoal(a){if(RULE.lurkPt){const q=RULE.lurkPt(a);if(q)return q}let best=null,bs=-1e9;const Z=RULE.zones&&zoneNow();for(let i=0;i<12;i++){const p=Z?zonePt(Z):plazaPt();const dh=Math.hypot(p.x-P.pos.x,p.z-P.pos.z);const sc=-Math.abs(dh-8)+rnd(0,2);if(sc>bs){bs=sc;best=p}}return[best.x,best.z]}
+function spawnHit(leader,minion,o){o=o||{};let e=ENTR[0],bd=-1;for(let i=0;i<6;i++){const q=pick(ENTR),d=Math.hypot(q[0]-P.pos.x,q[1]-P.pos.z);if(d>bd){bd=d;e=q}}{const ze=RULE.zones&&zoneEntry();if(ze)e=ze}if(RULE.entry){const re=RULE.entry();if(re)e=re}
  const a=mkActor('h'+(AID++),o.look||(leader?STG.boss.look:pick(PEDK)),o.x!==undefined?o.x:e[0],o.z!==undefined?o.z:e[1]);
  const hp=o.hp||(leader?Math.round(STG.boss.hp*1.3)+(HARD?2:0):minion?2:o.look?2:3+(HARD?1:0));a.btype=leader?STG.boss.type:null;a.minion=!!minion;a.calls=0;
  a.quiet=!leader&&!minion&&quietPick();a.knifeCD=leader?1.5:0;a.kT=0;a.kSw=0;
@@ -2215,7 +2216,11 @@ const gShield=(()=>{const g=new THREE.Group(),H=1.178;
  const o=new THREE.Mesh(new THREE.RingGeometry(1.18,1.27,24,1,-H,2*H),new THREE.MeshBasicMaterial({color:0x4a2400,transparent:true,opacity:.8,depthWrite:false,side:THREE.DoubleSide}));o.rotation.x=-Math.PI/2;o.position.y=.04;g.add(o);
  const w=new THREE.Mesh(new THREE.CylinderGeometry(1.18,1.18,1.4,24,1,true,Math.PI/2-H,2*H),new THREE.MeshBasicMaterial({color:0xffc040,transparent:true,opacity:.3,depthWrite:false,side:THREE.DoubleSide}));w.position.y=.7;g.add(w);
  g.visible=false;scene.add(g);return g})();
-function dash(dv){ac();if(G.mode!=='play'||G.paused||P.stun>0||P.dashCD>0||G.endT)return;if(RULE.noDash){if(!(P.ntT>0)){P.ntT=1.5;pop('傷が痛む…','#ffb0a0',P.pos,80)}return}const mv=dv||moveVec();P.dd=(mv[0]||mv[1])?mv:[P.dir,0];if(dv&&Math.abs(dv[0])>.2)P.dir=dv[0]>0?1:-1;P.dashT=.24;P.dashCD=.7;S3.dash();hint('dash')}
+function dash(dv){ac();if(G.mode!=='play'||G.paused||P.stun>0||P.dashCD>0||G.endT)return;if(RULE.noDash){if(!(P.ntT>0)){P.ntT=1.5;pop('傷が痛む…','#ffb0a0',P.pos,80);dashWarn()}return}const mv=dv||moveVec();P.dd=(mv[0]||mv[1])?mv:[P.dir,0];if(dv&&Math.abs(dv[0])>.2)P.dir=dv[0]>0?1:-1;P.dashT=.24;P.dashCD=.7;S3.dash();hint('dash')}
+
+// v3.85 hospital: trying to dash shows a clear warning (injured / weakened -> no dash) under the top HUD
+function dashWarn(){let w=$('dashW');if(!w){w=document.createElement('div');w.id='dashW';w.style.cssText='position:fixed;left:50%;top:calc(110px * var(--hs,1) + 8px);transform:translateX(-50%);z-index:7;pointer-events:none;background:rgba(40,8,8,.82);border:2px solid #ff6a4a;border-radius:10px;padding:8px 18px;text-align:center;color:#fff;font-weight:900;font-size:clamp(16px,2.4vw,22px);box-shadow:0 0 12px rgba(255,60,40,.45);transition:opacity .3s;opacity:0;white-space:nowrap';document.body.appendChild(w)}
+ w.innerHTML='⚠ ダッシュできない<div style="font-size:.72em;font-weight:bold;color:#ffd0c0;margin-top:3px">怪我で体が弱っていて、今は走れない</div>';w.style.opacity='1';clearTimeout(w._t);w._t=setTimeout(()=>{w.style.opacity='0'},2200)}
 
 /* ---------- input ---------- */
 const K={};
@@ -2731,8 +2736,19 @@ RULES.train={v:1,stopT:0,lurchT:9,warn:false,lx:0,ld:1,ph:0,shT:2,
    if(this.lurchT<=0){this.lurchT=rnd(9,13);this.warn=false;this.lx=.28;this.ld=Math.random()<.5?-1:1;shake(.4);pop('ガタン！','#ffd84a',P.pos,120);hint('r_lurch');
     for(const h of HITS)if(h.state==='aim')h.aimT+=.35}}
   if(this.lx>0){this.lx-=dt;const s=this.ld*4.2*dt;if(!(P.dashT>0)){P.pos.x+=s;pushOut(P.pos,.32)}for(const a of PEOPLE){a.pos.x+=s*.8;pushOut(a.pos,.28)}for(const h of HITS)if(h.state!=='down'){h.pos.x+=s*.8;pushOut(h.pos,.3)}}
+  for(const h of HITS)if(h.car!=null&&h.state!=='down')h.carT-=dt;
   // the last leg: assassins keep boarding until the terminus
   },
+ // v3.88 assassins board any car (rarely the hero's), stay in that car for a while, then push through the crowd one car at a time toward the hero
+ carOf(x){return clamp(Math.floor((x+39.2)/20.8),0,3)},
+ carPt(c){const x0=-39.2+c*20.8;for(let i=0;i<20;i++){const p=V3(rnd(x0+1.2,x0+18.8),0,rnd(-2,2));pushOut(p,.4);if(p.x>x0+.6&&p.x<x0+19.4&&!(MAPDEF.noSpot&&MAPDEF.noSpot(p.x,p.z)))return p}return V3(x0+10,0,0)},
+ entry(){const hc=this.carOf(P.pos.x);let c=Math.floor(Math.random()*4);for(let i=0;i<4&&c===hc&&Math.random()<.85;i++)c=Math.floor(Math.random()*4);this.nc=c;const x0=-39.2+c*20.8;
+  if(this.stopT>0){const ds=ENTR.filter(e=>e[0]>x0&&e[0]<x0+20);if(ds.length)return pick(ds)}   // at a station: through a door of that car
+  const q=this.carPt(c);return [q.x,q.z]},                                                        // running: already aboard, steps out of the crowd
+ spawned(a){if(this.nc!=null){a.car=this.nc;a.carT=rnd(5,8);this.nc=null}},
+ lurkPt(a){if(a.car==null)return null;const hc=this.carOf(P.pos.x);if(a.car===hc){a.car=null;return null}
+  if(a.carT<=0){a.car+=a.car<hc?1:-1;a.carT=rnd(4,6);if(a.car===hc){a.car=null;return null}}
+  let b=null,bs=-1e9;for(let i=0;i<8;i++){const q=this.carPt(a.car),sc=-Math.abs(Math.hypot(q.x-P.pos.x,q.z-P.pos.z)-8)+rnd(0,2);if(sc>bs){bs=sc;b=q}}return [b.x,b.z]},
  arrive(){this.brk=true;this.stopT=99;this.ph=1;this.px=12*this.v;if(MAPDEF.drawSign)MAPDEF.drawSign(TSTA[4],TSTA[3],null);TSND.brake();ANN.say('はいがはまちゅうおう、終点です。ご乗車、ありがとうございました。',700,{keep:1})},
  gate(){const W=WAVES[G.wave];if(!W.term)return true;if(!(this.arrT>0)&&!this.brk){this.arrT=10;pop('まもなく終点！','#7dffa0',P.pos,100);ANN.say('まもなく、終点、はいがはまちゅうおうです。お忘れ物の無いよう、ご注意ください。',300,{flush:1,keep:1})}return this.brk&&this.arrT<=0},
  left(){const W=WAVES[G.wave];return W.term&&this.arrT>0&&!G.wclear?'まもなく終点 灰ヶ浜中央（'+Math.ceil(this.arrT)+'）':null},
@@ -2909,7 +2925,7 @@ RULES.cross={green:true,t:20,
   const ly=this.ly,room=Math.min(W-14-ly[2],ly[1]-ly[0]),pw=Math.round(Math.max(120,Math.min(300,W*.23,room))*(.6+.4*g0)),ph=Math.round(pw*.66),x=k?W-pw-14:ly[0],y=H-ph-14;
   const pc=Q.pc,q=a.rf,sd=k?1:-1;pc.aspect=pw/ph;pc.updateProjectionMatrix();pc.position.set(q.x+sd*2.2,q.y+2.1,-10.2);pc.lookAt(q.x,q.y+1,-15.2);
   const ai=a.state==='snipe'&&a.snT<=0&&!a.blk,hit=a.hitF>0,bl=(G.t*6|0)%2,col=hit?'#ffffff':ai?(bl?'#ff2a1a':'#ff9a8a'):'#ffd84a';
-  R.setScissorTest(true);R.setViewport(x,y,pw,ph);R.setScissor(x,y,pw,ph);R.render(scene,pc);R.setScissorTest(false);R.setViewport(0,0,W,H);
+  pipDraw(k,pc,x,y,pw,ph);
   const F=Q.pf;F.style.display='';F.style.left=(x-5)+'px';F.style.top='9px';F.style.width=pw+'px';F.style.height=ph+'px';F.style.borderColor=col;F.style.boxShadow='0 0 '+(ai?22:12)+'px '+(ai?6:2)+'px '+col;
   const L=Q.pl;L.style.display='';L.style.fontSize=H<500?'12px':'15px';L.textContent=a.state==='down'?'✕ 鷹・'+a.twn:ai?'⚠ '+a.twn+'が狙っている！':'▲ 鷹・'+a.twn+(k?'（右の屋上）':'（左の屋上）');L.style.background=ai?'rgba(200,20,10,.88)':'rgba(0,0,0,.7)';
   L.style.left=k?'':(x-5)+'px';L.style.right=k?'9px':'';L.style.top=(14+ph+7)+'px'},
@@ -3274,7 +3290,7 @@ RULES.grave={
   const pc=Q.pc,q=a.rf,dx=(q.x<2?1:-1)*.35,dz=q.z<0?1:-1,dl=Math.hypot(dx,dz);pc.aspect=pw/ph;pc.updateProjectionMatrix();   // seen from the cemetery side, mostly along z (clear of the bell-tower posts)
   pc.position.set(q.x+dx/dl*2.7,q.y+1.6,q.z+dz/dl*2.7);pc.lookAt(q.x,q.y+.8,q.z);
   const dn=a.state==='down',ai=!dn&&a.state==='aim'&&!a.blk,hit=a.gHit>0,bl=(G.t*6|0)%2,col=hit?'#ffffff':ai?(bl?'#ff2a1a':'#ff9a8a'):'#ffd84a';
-  if(!dn)a.spr.visible=true;R.setScissorTest(true);R.setViewport(x,y,pw,ph);R.setScissor(x,y,pw,ph);R.render(scene,pc);R.setScissorTest(false);R.setViewport(0,0,W,H);a.spr.visible=false;
+  if(!dn)a.spr.visible=true;pipDraw(k,pc,x,y,pw,ph);a.spr.visible=false;
   const ct=H-y-ph,F=Q.pf;F.style.display='';F.style.left=(x-5)+'px';F.style.top=(ct-5)+'px';F.style.width=pw+'px';F.style.height=ph+'px';F.style.borderColor=col;F.style.boxShadow='0 0 '+(ai?22:12)+'px '+(ai?6:2)+'px '+col;
   const L=Q.pl;L.style.display='';L.style.fontSize=H<500?'11px':'14px';L.textContent=dn?'✕ '+a.gnm:ai?'⚠ '+a.gnm+'から狙っている！':'▲ '+a.gnm+'の狙撃手';L.style.background=ai?'rgba(200,20,10,.88)':'rgba(0,0,0,.7)';
   L.style.left=rt?'':(x-5)+'px';L.style.right=rt?'9px':'';L.style.top=bt?(ct-5-(H<500?22:26))+'px':(ct+ph+7)+'px'}};
@@ -3339,7 +3355,10 @@ function selPrev(s){const b=$('selBg');if(s&&SELSRC['sel'+s]){b.style.background
 function pickStage(s){if(TOUCH&&SELP!==s){SELP=s;selPrev(s);document.querySelectorAll('#selList .scard').forEach(c=>c.classList.toggle('pick',+c.dataset.s===s));return}goStage(s,{hard:$('hardChk').checked})}
 function showIntro(){$('title').classList.add('hide');$('introBox').innerHTML='<div class="scr"><div class="sn">STAGE '+SID+(HARD?'　本気モード':'')+'</div><div class="logo" style="font-size:clamp(26px,6vw,48px)">'+STG.name+'</div><div class="sub">'+STG.time+'</div><div class="desc">'+STG.intro+'</div><div class="desc" style="margin-top:0">このステージ：<b>'+STG.tag+'</b>　'+STG.ruleTxt+(STG.boss?'<br>ボス：<b>'+STG.boss.name+'</b>（'+STG.boss.tip+'）'+(STG.boss.melee!=='なし'?'　接近技：<b>'+STG.boss.melee+'</b>':''):'')+'</div></div><div class="brow"><button class="btn" id="bGo">開始</button></div>';
  $('introO').classList.remove('hide');$('bGo').onclick=beginPlay}
-$('bStart').onclick=e=>{ac();if(LPD.done){LPD.done=0;return}if(e&&e.shiftKey){devSet(devCur());openDev()}else{devSet(null);openSelect()}};
+// v3.87 title: one press starts. First play -> straight into STAGE 1; later -> 「つづきから（STAGE n）」 (newest open stage), separate 「ステージ選択」; all cleared -> select
+const TSV=loadSave(),TNX=Math.min(TSV.open,LASTS);if(TSV.end)$('bStart').textContent='ステージ選択';else if(TSV.open>1){$('bStart').textContent='つづきから（STAGE '+TNX+'）';$('bSel').classList.remove('hide')}
+$('bSel').onclick=()=>{ac();devSet(null);openSelect()};
+$('bStart').onclick=e=>{ac();if(LPD.done){LPD.done=0;return}if(e&&e.shiftKey){devSet(devCur());openDev()}else{devSet(null);if(TSV.end)openSelect();else goStage(TNX,{hard:false})}};
 // v3.42 phones: hold 「はじめる」 for 3 s = developer mode (no Shift key on a phone)
 const LPD={t:null,done:0};{const b=$('bStart');
  b.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;LPD.done=0;clearTimeout(LPD.t);LPD.t=setTimeout(()=>{LPD.done=1;ac();devSet(devCur());openDev()},3000)});
@@ -3381,7 +3400,17 @@ let last=0,LOOP_ERR=0;
 const SHI=new THREE.InstancedMesh(new THREE.PlaneGeometry(1.15,.7),shadowMat,320);SHI.frustumCulled=false;SHI.count=0;scene.add(SHI);
 const SHL=[];
 function rend(){if(RULE.preRend)RULE.preRend();fadeWalls(1/60);bossFx();SHL.length=0;let n=0;for(const o of scene.children)if(o.material===shadowMat&&o!==SHI&&o.visible&&n<320){o.updateMatrix();SHI.setMatrixAt(n++,o.matrix);o.visible=false;SHL.push(o)}
- SHI.count=n;SHI.instanceMatrix.needsUpdate=true;R.render(scene,cam);if(RULE.pip)RULE.pip();for(const o of SHL)o.visible=true}
+ SHI.count=n;SHI.instanceMatrix.needsUpdate=true;R.render(scene,cam);if(RULE.pip){RULE.pip();pipFlush()}for(const o of SHL)o.visible=true}
+// v3.90 sniper wipes: rendered off-screen into their own textures, then pasted over the frame as flat quads.
+// (They used to be drawn straight onto the screen with viewport+scissor -- on Galaxy phones that made the whole picture flicker every other frame.)
+const PIP={rt:[],q:[],sc:new THREE.Scene(),cam:new THREE.OrthographicCamera(0,1,1,0,-1,1),used:false};
+function pipDraw(k,pc,x,y,pw,ph){const pr=R.getPixelRatio(),w=Math.max(1,Math.round(pw*pr)),h=Math.max(1,Math.round(ph*pr));let rt=PIP.rt[k];
+ if(!rt){rt=PIP.rt[k]=new THREE.WebGLRenderTarget(w,h);const m=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:rt.texture,depthTest:false,depthWrite:false,fog:false}));m.frustumCulled=false;PIP.q[k]=m;PIP.sc.add(m)}
+ else if(rt.width!==w||rt.height!==h)rt.setSize(w,h);
+ R.setRenderTarget(rt);R.render(scene,pc);R.setRenderTarget(null);
+ const m=PIP.q[k];m.visible=true;m.position.set(x+pw/2,y+ph/2,0);m.scale.set(pw,ph,1);PIP.used=true}
+function pipFlush(){if(!PIP.used)return;PIP.used=false;const v=R.getSize(new THREE.Vector2());const c=PIP.cam;c.left=0;c.right=v.x;c.top=v.y;c.bottom=0;c.updateProjectionMatrix();
+ const ac=R.autoClear;R.autoClear=false;R.render(PIP.sc,c);R.autoClear=ac;for(const m of PIP.q)if(m)m.visible=false}
 // v2.28: the stage scenery is hundreds of small plain-colour boxes/cylinders that never move.
 // Merge them (per material kind) into a few big meshes with per-vertex colours: hundreds of draw calls -> a handful.
 // Left alone: textured parts, transparent parts and anything that fades (OCC: buildings that go see-through).
