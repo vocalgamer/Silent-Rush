@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>サイレント・ラッシュ v3.98</title>
+<title>サイレント・ラッシュ v3.99</title>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:#111;font-family:"BIZ UDPGothic","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;color:#fff;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -200,7 +200,7 @@ addEventListener('scroll',function(){if(scrollX||scrollY)scrollTo(0,0)},{passive
 <div id="title" class="over"><div class="tbox sbox"><div class="scr">
  <div class="logo">サイレント・ラッシュ</div>
  <div class="sub">ドス一本で、殺し屋を止めろ</div>
- <div class="ver">v3.98 ／ 全12ステージ</div>
+ <div class="ver">v3.99 ／ 全12ステージ</div>
  <div class="desc"><div class="dh">ストーリー</div><p>妻が死に、俺は組を抜けた。<br>今日から食品メーカーの新人営業マンだ。<br>だが二週間前に死んだ白狼会の会長──<br>その<b>殺しの濡れ衣</b>を、俺は着せられている。<br>会は<b>殺し屋たち</b>を街に放った。</p>
  <div class="dh">遊び方</div><p>殺し屋は人混みにまぎれ、<br><b>サイレンサー付きの銃</b>で狙ってくる。<br>武器は懐に隠した<b>ドス</b>一本。</p>
  <p>殺し屋は<b>射線に人や物があると撃てない</b>。<br>陰から出て<b>わざと撃たせ</b>、<br><b>パリィで跳ね返せ</b>。</p>
@@ -3404,7 +3404,7 @@ function bossShown(s){const st=STAGES[s];if(!st||!st.boss)return '';if(st.boss.h
 function jbrk(t,n){n=n||20;if(t.length<=n)return[t];const sg=t.replace(/([、。！？…]+」?|──)/g,'$1\u0001').split('\u0001').filter(Boolean),o=[];let c='';
  for(const g of sg){if(c&&c.length+g.length>n){o.push(c);c=g}else c+=g}if(c){if(o.length&&c.length<=4)o[o.length-1]+=c;else o.push(c)}return o}
 function showIntro(){$('title').classList.add('hide');const b=STG.boss,bn=bossShown(SID),hid=bn==='？？？';
- $('introBox').innerHTML='<div class="scr"><div class="sn">STAGE '+SID+(HARD?'　本気モード':'')+'</div><div class="logo" style="font-size:clamp(26px,6vw,48px)">'+STG.name+'</div><div class="sub">'+STG.time+'</div><div class="desc" id="iLines"></div></div><div class="brow"><button class="btn" id="bGo" style="visibility:hidden">開始</button><span id="iSkip" class="hide" style="font-size:13px;color:#cbb">タップ／Space で全文表示</span></div>';
+ $('introBox').innerHTML='<div class="scr"><div class="sn">STAGE '+SID+(HARD?'　本気モード':'')+'</div><div class="logo" style="font-size:clamp(26px,6vw,48px)">'+STG.name+'</div><div class="sub">'+STG.time+'</div><div class="desc" id="iLines"></div></div><div class="brow"><button class="btn" id="bGo" style="display:none">開始</button><span id="iSkip" class="hide" style="font-size:13px;color:#cbb">タップ／Space で全文表示</span></div>';
  $('introO').classList.remove('hide');$('bGo').onclick=beginPlay;
  const box=$('iLines'),I=INTRO={i:0,seen:introSeen(),done:false,t:0,els:STG.intro.map(x=>{const se=Array.isArray(x),d=document.createElement('div');d.className='il'+(se?' se':x.indexOf('：「')>0?' q':'');if(se)d.textContent=SELBL[x[1]]||'';else jbrk(x).forEach((p,k)=>{if(k)d.appendChild(document.createElement('br'));d.appendChild(document.createTextNode(p))});d._se=se?x[1]:null;box.appendChild(d);return d})};
  if(I.seen)$('iSkip').classList.remove('hide');
@@ -3412,11 +3412,13 @@ function showIntro(){$('title').classList.add('hide');const b=STG.boss,bn=bossSh
  I.t=setTimeout(introNext,700)}
 function introNext(){const I=INTRO;if(!I||I.done)return;if(I.i>=I.els.length){introDone();return}const d=I.els[I.i++];d.classList.add('on');if(d._se)stSE(d._se);
  const s=document.querySelector('#introO .scr');if(s)s.scrollTop=s.scrollHeight;I.t=setTimeout(introNext,d._se?1400:900+d.textContent.length*75)}
-function introDone(){const I=INTRO;if(!I||I.done)return;clearTimeout(I.t);I.done=true;for(const d of I.els)d.classList.add('on');$('bGo').style.visibility='visible';$('iSkip').classList.add('hide');introMark();
+function introDone(){const I=INTRO;if(!I||I.done)return;clearTimeout(I.t);I.done=true;for(const d of I.els)d.classList.add('on');const sk=$('iSkip');sk.textContent='まもなく開始…';sk.classList.remove('hide');introMark();
+ /* v3.99 no start button: the stage begins by itself 2 s after the last line (a tap / Space starts it at once) */
+ I.go=setTimeout(()=>{if(!$('introO').classList.contains('hide'))beginPlay()},2000);
  const s=document.querySelector('#introO .scr');if(s){s.dataset.read='';s.scrollTop=s.scrollHeight}setTimeout(readLock,60)}
 // true = the tap was used by the intro (lines still coming)
 function introTap(){const I=INTRO;if(!I||I.done||$('introO').classList.contains('hide'))return false;ac();if(I.seen)introDone();return true}
-$('introO').addEventListener('pointerdown',e=>{if(INTRO&&!INTRO.done){e.preventDefault();introTap()}});
+$('introO').addEventListener('pointerdown',e=>{if(INTRO&&!INTRO.done){e.preventDefault();introTap()}else if(INTRO&&INTRO.done&&!$('introO').classList.contains('hide')&&G.mode!=='play'){e.preventDefault();clearTimeout(INTRO.go);beginPlay()}});
 // v3.87 title: one press starts. First play -> straight into STAGE 1; later -> 「つづきから（STAGE n）」 (newest open stage), separate 「ステージ選択」; all cleared -> select
 const TSV=loadSave(),TNX=Math.min(TSV.open,LASTS);if(TSV.end)$('bStart').textContent='ステージ選択';else if(TSV.open>1){$('bStart').textContent='つづきから（STAGE '+TNX+'）';$('bSel').classList.remove('hide')}
 $('bSel').onclick=()=>{ac();devSet(null);openSelect()};
