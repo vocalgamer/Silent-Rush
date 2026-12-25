@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>サイレント・ラッシュ v3.97</title>
+<title>サイレント・ラッシュ v3.98</title>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:#111;font-family:"BIZ UDPGothic","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;color:#fff;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -141,7 +141,7 @@ html,body{position:fixed;inset:0;width:100%;overscroll-behavior:none;touch-actio
 #endCap{font-size:clamp(12px,2.6vw,16px);letter-spacing:.35em;color:#ffc8b8;text-shadow:0 1px 4px #000;position:relative;margin-bottom:18px;opacity:0;transition:opacity 1s}#endCap.on{opacity:1}
 #endTxt{max-width:760px;transition:opacity .8s;position:relative}#endTxt.out{opacity:0}
 #endTxt .el{font-size:clamp(16px,3.6vw,24px);line-height:1.8;opacity:0;transform:translateY(8px);transition:opacity 1.1s,transform 1.1s;text-shadow:0 2px 8px #000}#endTxt .el.on{opacity:1;transform:none}
-#endTxt .el.q{color:#ffe9c0;font-style:italic}#iLines .il{opacity:0;transition:opacity .6s;margin:.3em 0}#iLines .il.on{opacity:1}#iLines .il.q{color:#ffe9c0}#iLines .il.se{color:#9fd4ff;font-style:italic;font-size:.92em;letter-spacing:.08em}
+#endTxt .el.q{color:#ffe9c0;font-style:italic}#iLines{max-width:24em;margin-left:auto;margin-right:auto}#iLines .il{opacity:0;transition:opacity .6s;margin:.55em 0}#iLines .il.on{opacity:1}#iLines .il.q{color:#ffe9c0}#iLines .il.se{color:#9fd4ff;font-style:italic;font-size:.92em;letter-spacing:.08em}
 #endTxt.news{background:#ece4d0;color:#1a1a1a;padding:18px 30px;font-family:'Yu Mincho','YuMincho','MS Mincho',serif;box-shadow:0 12px 40px #000;transform:rotate(-1.5deg)}
 #endTxt.news .el{text-shadow:none}#endTxt.news .el:first-child{font-size:clamp(28px,7vw,48px);font-weight:900;border-bottom:4px double #222;margin-bottom:6px;letter-spacing:.1em}#endTxt.news .el:last-child{font-size:13px;text-align:right;color:#555}
 #endTxt.cast .el{font-size:clamp(15px,3.2vw,21px);line-height:1.9;letter-spacing:.12em}
@@ -200,7 +200,7 @@ addEventListener('scroll',function(){if(scrollX||scrollY)scrollTo(0,0)},{passive
 <div id="title" class="over"><div class="tbox sbox"><div class="scr">
  <div class="logo">サイレント・ラッシュ</div>
  <div class="sub">ドス一本で、殺し屋を止めろ</div>
- <div class="ver">v3.97 ／ 全12ステージ</div>
+ <div class="ver">v3.98 ／ 全12ステージ</div>
  <div class="desc"><div class="dh">ストーリー</div><p>妻が死に、俺は組を抜けた。<br>今日から食品メーカーの新人営業マンだ。<br>だが二週間前に死んだ白狼会の会長──<br>その<b>殺しの濡れ衣</b>を、俺は着せられている。<br>会は<b>殺し屋たち</b>を街に放った。</p>
  <div class="dh">遊び方</div><p>殺し屋は人混みにまぎれ、<br><b>サイレンサー付きの銃</b>で狙ってくる。<br>武器は懐に隠した<b>ドス</b>一本。</p>
  <p>殺し屋は<b>射線に人や物があると撃てない</b>。<br>陰から出て<b>わざと撃たせ</b>、<br><b>パリィで跳ね返せ</b>。</p>
@@ -3400,16 +3400,19 @@ function introSeen(){try{return JSON.parse(localStorage.getItem('sr_intro')||'[]
 function introMark(){try{const a=JSON.parse(localStorage.getItem('sr_intro')||'[]');if(a.indexOf(SID)<0){a.push(SID);localStorage.setItem('sr_intro',JSON.stringify(a))}}catch(e){}}
 // a boss marked hide (千面 / the last boss) stays 「？？？」 until his stage is cleared once
 function bossShown(s){const st=STAGES[s];if(!st||!st.boss)return '';if(st.boss.hide){const SV=loadSave();if(!(SV.best[s]||SV.hbest[s]))return '？？？'}return st.boss.name}
+/* v3.98 stage intros: long lines are broken at 、。！？── into pieces of about 20 characters (the rules / boss block under the story is gone) */
+function jbrk(t,n){n=n||20;if(t.length<=n)return[t];const sg=t.replace(/([、。！？…]+」?|──)/g,'$1\u0001').split('\u0001').filter(Boolean),o=[];let c='';
+ for(const g of sg){if(c&&c.length+g.length>n){o.push(c);c=g}else c+=g}if(c){if(o.length&&c.length<=4)o[o.length-1]+=c;else o.push(c)}return o}
 function showIntro(){$('title').classList.add('hide');const b=STG.boss,bn=bossShown(SID),hid=bn==='？？？';
- $('introBox').innerHTML='<div class="scr"><div class="sn">STAGE '+SID+(HARD?'　本気モード':'')+'</div><div class="logo" style="font-size:clamp(26px,6vw,48px)">'+STG.name+'</div><div class="sub">'+STG.time+'</div><div class="desc" id="iLines"></div><div class="desc" id="iRule" style="margin-top:0;opacity:0;transition:opacity .6s">このステージ：<b>'+STG.tag+'</b>　'+STG.ruleTxt+(b?'<br>ボス：<b>'+bn+'</b>'+(hid?'':'（'+b.tip+'）'+(b.melee!=='なし'?'　接近技：<b>'+b.melee+'</b>':'')):'')+'</div></div><div class="brow"><button class="btn" id="bGo" style="visibility:hidden">開始</button><span id="iSkip" class="hide" style="font-size:13px;color:#cbb">タップ／Space で全文表示</span></div>';
+ $('introBox').innerHTML='<div class="scr"><div class="sn">STAGE '+SID+(HARD?'　本気モード':'')+'</div><div class="logo" style="font-size:clamp(26px,6vw,48px)">'+STG.name+'</div><div class="sub">'+STG.time+'</div><div class="desc" id="iLines"></div></div><div class="brow"><button class="btn" id="bGo" style="visibility:hidden">開始</button><span id="iSkip" class="hide" style="font-size:13px;color:#cbb">タップ／Space で全文表示</span></div>';
  $('introO').classList.remove('hide');$('bGo').onclick=beginPlay;
- const box=$('iLines'),I=INTRO={i:0,seen:introSeen(),done:false,t:0,els:STG.intro.map(x=>{const se=Array.isArray(x),d=document.createElement('div');d.className='il'+(se?' se':x.indexOf('：「')>0?' q':'');d.textContent=se?(SELBL[x[1]]||''):x;d._se=se?x[1]:null;box.appendChild(d);return d})};
+ const box=$('iLines'),I=INTRO={i:0,seen:introSeen(),done:false,t:0,els:STG.intro.map(x=>{const se=Array.isArray(x),d=document.createElement('div');d.className='il'+(se?' se':x.indexOf('：「')>0?' q':'');if(se)d.textContent=SELBL[x[1]]||'';else jbrk(x).forEach((p,k)=>{if(k)d.appendChild(document.createElement('br'));d.appendChild(document.createTextNode(p))});d._se=se?x[1]:null;box.appendChild(d);return d})};
  if(I.seen)$('iSkip').classList.remove('hide');
  if(window.TEST_STAGE||window.TALK_AUTO){introDone();return}
  I.t=setTimeout(introNext,700)}
 function introNext(){const I=INTRO;if(!I||I.done)return;if(I.i>=I.els.length){introDone();return}const d=I.els[I.i++];d.classList.add('on');if(d._se)stSE(d._se);
  const s=document.querySelector('#introO .scr');if(s)s.scrollTop=s.scrollHeight;I.t=setTimeout(introNext,d._se?1400:900+d.textContent.length*75)}
-function introDone(){const I=INTRO;if(!I||I.done)return;clearTimeout(I.t);I.done=true;for(const d of I.els)d.classList.add('on');$('iRule').style.opacity=1;$('bGo').style.visibility='visible';$('iSkip').classList.add('hide');introMark();
+function introDone(){const I=INTRO;if(!I||I.done)return;clearTimeout(I.t);I.done=true;for(const d of I.els)d.classList.add('on');$('bGo').style.visibility='visible';$('iSkip').classList.add('hide');introMark();
  const s=document.querySelector('#introO .scr');if(s){s.dataset.read='';s.scrollTop=s.scrollHeight}setTimeout(readLock,60)}
 // true = the tap was used by the intro (lines still coming)
 function introTap(){const I=INTRO;if(!I||I.done||$('introO').classList.contains('hide'))return false;ac();if(I.seen)introDone();return true}
