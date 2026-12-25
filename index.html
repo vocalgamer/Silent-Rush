@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>サイレント・ラッシュ v3.95</title>
+<title>サイレント・ラッシュ v3.97</title>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:#111;font-family:"BIZ UDPGothic","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;color:#fff;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -200,7 +200,7 @@ addEventListener('scroll',function(){if(scrollX||scrollY)scrollTo(0,0)},{passive
 <div id="title" class="over"><div class="tbox sbox"><div class="scr">
  <div class="logo">サイレント・ラッシュ</div>
  <div class="sub">ドス一本で、殺し屋を止めろ</div>
- <div class="ver">v3.95 ／ 全12ステージ</div>
+ <div class="ver">v3.97 ／ 全12ステージ</div>
  <div class="desc"><div class="dh">ストーリー</div><p>妻が死に、俺は組を抜けた。<br>今日から食品メーカーの新人営業マンだ。<br>だが二週間前に死んだ白狼会の会長──<br>その<b>殺しの濡れ衣</b>を、俺は着せられている。<br>会は<b>殺し屋たち</b>を街に放った。</p>
  <div class="dh">遊び方</div><p>殺し屋は人混みにまぎれ、<br><b>サイレンサー付きの銃</b>で狙ってくる。<br>武器は懐に隠した<b>ドス</b>一本。</p>
  <p>殺し屋は<b>射線に人や物があると撃てない</b>。<br>陰から出て<b>わざと撃たせ</b>、<br><b>パリィで跳ね返せ</b>。</p>
@@ -1575,7 +1575,7 @@ const STAGES=[null,
   tag:'満員電車',ruleTxt:'逃げ場のない車内。停車のたびに客と刺客が入れ替わる。刺客は別の車両に乗り込み、人混みをかき分けて近づいてくる。揺れると体が流される。最後の区間は刺客を全員倒すと、約10秒で終点の灰ヶ浜中央に着く',aim:.98,
   scenes:[[2,60,'灰ヶ浜 → 汐見町','満員電車。逃げ場はない',{ev:'stop'}],[2,64,'汐見町 → 港北','停車のたびに客が入れ替わる',{ev:'stop'}],[3,66,'港北 → 臨港公園','快速運転。揺れに気をつけろ',{ev:'stop'}],[4,66,'臨港公園 → 灰ヶ浜中央','終点の手前。刺客を片づけろ',{ev:'stop',term:1}]]},
  {name:'灰ヶ浜銀座商店街',time:'昼 12:10　雨',rule:'rain',intro:[["se", "rain"], "真柴は警察から映像を手に入れていた。", "火事の直前、別邸に入っていく男は、確かに俺の顔だった。", "俺：「俺をはめた奴を見つけたら、そいつを書け。そっちの方が記事になる」", "あの夜、俺は家で妻の位牌の前にいた。証人はいない。", "雨の商店街は、傘で誰の顔も見えない。"],
-  tag:'雨と傘',ruleTxt:'みんな傘で顔が見えない。傘は弾をさえぎる。撃つ直前、殺し屋は傘を閉じる',
+  tag:'雨と傘',ruleTxt:'みんな傘で顔が見えない。傘は弾をさえぎる。殺し屋は傘をさしたまま撃つ──撃った後に立ち止まる者を探せ',
   boss:{name:'煙幕の蛇目',look:'bs2',hp:10,type:'smoke',tip:'攻撃されると煙幕を張って消える',melee:'煙遁・背後斬り'},aim:.97,
   scenes:[[2,66,'小雨','傘の群れ。顔が見えない',{ev:'drizzle'}],[2,70,'土砂降り','雨音で銃声が聞こえない。視界も悪い',{ev:'pour'}],[3,72,'雨宿り','みんな軒下へ。通りの真ん中は丸見えだ',{ev:'shelter'}],[2,70,'雨上がり','傘が閉じた。手下を倒すと煙幕の蛇目が来る',{ev:'sun',lead:1}]]},
  {name:'灰ヶ浜港 夕市',time:'夕方 17:40',rule:'market',intro:[["se", "gull"], "真柴によれば、火事の夜から港の日雇いの男が一人、行方知れずだという。", "会長と同じ年格好の男だ。", "夕市のどこかに、出刃包丁の男がいる。"],
@@ -1668,7 +1668,7 @@ const HINT={
  knife:'ボスは近づくと得意の接近技を使う！ 輪が重なる瞬間にパリィで「刃返し」。ダッシュやトランクでも防げる',
  k_burst:'蹴り離し！ 追い詰められた辰は蹴り飛ばして逃げる。蹴りはパリィ・ダッシュ・トランクで防げる',
  k_smoke:'煙遁・背後斬り！ 蛇目は離れた所から煙に消え、背後に現れて斬る。構え中は煙で刺しても手応えなし。振り向いてトランク／パリィ（刃返し）／ダッシュで。斬った後はまた煙に消える',
- r_rain:'出刃の雨！ 源が出刃包丁を次々と高く放り投げる。地面の赤い円が満ちると落ちてくる──円の外へ逃げろ（ダッシュでもかわせる）。トランクもパリィも効かない',
+ r_drain:'出刃の雨！ 源が出刃包丁を次々と高く放り投げる。地面の赤い円が満ちると落ちてくる──円の外へ逃げろ（ダッシュでもかわせる）。トランクもパリィも効かない',
  r_bguard:'ボスは続けて刺されると、武器で受け止めることがある。連打せず、攻撃の後の隙やパリィで崩してから刺せ',
  r_bdefl:'ボスはときどき跳ね返した弾を横や後ろへ弾いてしまう（ボスは無傷）。弾かれても気にせず、次の弾を跳ね返すか、隙に刺せ',
  k_deba:'源は素手の格闘の達人。正拳突き→回し蹴りの2連撃。まともに食らうと吹っ飛ばされて2ダメージ。ダッシュでかわすか、殴りかかる瞬間にパリィ（ドスで腕を斬って崩す）。トランクで受けても押し返される',
@@ -1676,7 +1676,7 @@ const HINT={
  r_train:'満員電車：停車のたびに客と刺客が乗り込んでくる。刺客は別の車両から、人混みをかき分けて近づいてくる──人の陰を使え',
  r_lurch:'「ガタン！」と揺れると、車内の全員が流される。狙いもずれる',
  r_term:'最後の区間。刺客を全員倒せば、約10秒で終点の灰ヶ浜中央に着く',
- r_rain:'雨：みんな傘で顔が見えない。傘は弾をさえぎる。撃つ直前、殺し屋は傘を閉じる──閉じた傘を探せ',
+ r_rain:'雨：みんな傘で顔が見えない。傘は弾をさえぎる。殺し屋は傘をさしたまま撃ってくる──撃った後に立ち止まる者を探せ',
  r_pour:'土砂降り：雨音で銃声も警告音も聞こえない。視界も悪い',
  r_shelter:'雨宿り：人がみな軒下へ。通りの真ん中は丸見えだ',
  r_market:'港の夕市：ターレ（市場の運搬車）が通路を走る。動く遮蔽物になり、人の前では止まる',
@@ -2798,7 +2798,7 @@ const RSND={lv:0,gl:null,gh:null,
  drop(v){const a=AC;if(!a)return;const t=a.currentTime;const s=a.createBufferSource();s.buffer=noiseBuf();const f=a.createBiquadFilter();f.type='bandpass';f.frequency.value=rnd(2200,6500);f.Q.value=5;const g=a.createGain();g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+.035);s.connect(f).connect(g).connect(OUT());s.start(t,rnd(0,.4));s.stop(t+.06)},
  level(on){const a=AC;if(!a)return;this.build();if(!this.gl)return;const L=this.lv===2?[.05,.22]:this.lv===1.5?[.07,.08]:this.lv===1?[.075,0]:[0,0],t=a.currentTime;this.gl.gain.setTargetAtTime(L[0]*on,t,.6);this.gh.gain.setTargetAtTime(L[1]*on,t,.6)},
  upd(dt){const on=G.mode==='play'?1:0;this.level(on);if(on&&this.lv>0&&Math.random()<dt*(this.lv===2?8:this.lv===1.5?12:16))this.drop(this.lv===2?.025:.06)}};
-/* ---------- ST3 雨の商店街: umbrellas hide faces and block shots; an assassin closes his umbrella to aim ---------- */
+/* ---------- ST3 雨の商店街: umbrellas hide faces and block shots; assassins shoot with the umbrella still up (v3.97) ---------- */
 RULES.rain={pw:.55,open:true,
  init(){hint('r_rain');setInterval(()=>{if(G.mode!=='play')RSND.level(0)},250)},
  scene(i,W){const e=W.ev;
@@ -2807,9 +2807,9 @@ RULES.rain={pw:.55,open:true,
   if(e==='shelter'){RSND.lv=1.5;rainSet(560);this.mute=false;scene.fog.near=22;scene.fog.far=70;HEMI.intensity=LIGHT0.h;this.shel=true;hint('r_shelter');for(const a of PEOPLE)if(a.st!=='go'){a.st='toSpot';const q=this.spot();a.goal=[q.x,q.z]}}
   if(e==='sun'){RSND.lv=0;rainSet(0);this.open=false;this.shel=false;this.pw=.36;scene.fog.near=45;scene.fog.far=100;HEMI.intensity=LIGHT0.h*1.25;sun.intensity=1;scene.background=new THREE.Color(0xcde4f2);scene.fog.color.setHex(0xcde4f2);banner('雨上がり','傘が閉じた。もう傘には隠れられない',true)}},
  spot(){if(!this.shel)return plazaPt();for(let i=0;i<20;i++){const p=V3(rnd(-17,21),0,Math.random()<.6?rnd(-13.3,-11.8):rnd(-12.5,12.5));pushOut(p,.4);if(p.z<-11.5||Math.random()<.15)return p}return plazaPt()},
- aim(a){if(this.open){a.aimT+=.35;a.umT=0}},
+ aim(a){if(this.open)a.aimT+=.35},   // v3.97: aiming with an umbrella in one hand is a little slower (the umbrella stays up)
  upd(dt){rainUpd(dt);RSND.upd(dt);umbBegin();
-  for(const a of PEOPLE.concat(HITS)){const u=umbOf(a);let v=this.open&&!(a.fout>0);if(a.role==='hit'){if(a.state==='aim'||a.state==='knife'||a.state==='charge'||a.state==='down'||a.state==='disg'){a.umT=0;v=false}else{a.umT=(a.umT||0)+dt;if(a.umT<1.6)v=false}v=v&&this.open}
+  for(const a of PEOPLE.concat(HITS)){const u=umbOf(a);let v=this.open&&!(a.fout>0);if(a.role==='hit'){if(a.state==='knife'||a.state==='charge'||a.state==='down'||a.state==='disg'){a.umT=0;v=false}else{a.umT=(a.umT===undefined?9:a.umT)+dt;if(a.umT<1.6)v=false}   /* v3.97 (and a fresh assassin starts with the umbrella up): assassins keep the umbrella up while shooting (user: they stand still after a shot, that is tell enough) */v=v&&this.open}
    u.visible=v&&a.spr.visible&&!(a.lie)&&!(a.spr.material.opacity<.55);if(u.visible)umbPut(a,dt,this.open?(RSND.lv||1)*1.1:0)}umbEnd(dt)}};
 
 /* ---------- ST4 港の夕市 (v3.11): turret trucks (ターレ) run the aisles = moving cover that stops for people; the auction bell pulls the crowd to the セリ場 ---------- */
@@ -2861,7 +2861,7 @@ RULES.market={
  spawned(a){if(!a.leader||a.btype!=='deba')return;a.sc=1.2;a.lsc=1.1;a.spr.scale.set(1.36*a.sc,2.04*a.sc,1);a.sh.scale.setScalar(a.sc)},
  rain:[],
  arcAim(a){if(a.btype!=='deba'||!a.leader||G.mode!=='play')return false;a.gunN=(a.gunN||0)+1;if(a.gunN%3)return false;
-  a.state='rainW';a.rnT=.7*(HARD?.85:1);a.rnN=0;a.moving=false;if(a.laser)a.laser.visible=false;pop('出刃の雨じゃあ！','#ff8a4a',a.pos,125);S3.warn();hint('r_rain');return true},
+  a.state='rainW';a.rnT=.7*(HARD?.85:1);a.rnN=0;a.moving=false;if(a.laser)a.laser.visible=false;pop('出刃の雨じゃあ！','#ff8a4a',a.pos,125);S3.warn();hint('r_drain');return true},
  rainClr(){for(const r of this.rain){scene.remove(r.m);scene.remove(r.ring);scene.remove(r.fill);r.ring.material.dispose();r.fill.material.dispose()}this.rain=[]},
  toss(a){const R0=.8,tx=P.pos.x+rnd(-.35,.35),tz=P.pos.z+rnd(-.35,.35),q=V3(tx,0,tz);pushOut(q,.2);
   const ring=new THREE.Mesh(new THREE.RingGeometry(R0-.13,R0,28),new THREE.MeshBasicMaterial({color:0xff2a1a,transparent:true,opacity:.9,depthWrite:false}));ring.rotation.x=-Math.PI/2;ring.position.set(q.x,.035,q.z);ring.renderOrder=4;scene.add(ring);
