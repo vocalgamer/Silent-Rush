@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>サイレント・ラッシュ v3.92</title>
+<title>サイレント・ラッシュ v3.94</title>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:#111;font-family:"BIZ UDPGothic","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;color:#fff;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -108,9 +108,9 @@ html,body{position:fixed;inset:0;width:100%;overscroll-behavior:none;touch-actio
 .logo{font-size:clamp(30px,8vw,66px);white-space:nowrap;font-weight:900;letter-spacing:.04em;color:#fff;text-shadow:0 0 18px rgba(255,50,30,.9),0 4px 0 #6a0a0a,0 8px 18px #000}
 .sub{font-size:clamp(13px,3vw,19px);color:#ffb0a0;letter-spacing:.3em;margin-top:6px}
 .ver{color:#a99;font-size:13px;margin-top:4px}
-.desc{font-size:14px;line-height:1.85;color:#e6dede;margin:16px 0}
+.desc{font-size:19px;line-height:1.75;color:#e6dede;margin:16px 0}.desc p{margin:0 0 14px}.desc .dh{font-size:15px;font-weight:bold;color:#ff9a8a;letter-spacing:.2em;margin:18px 0 6px}   /* v3.94 short lines, larger text */
 .desc b{color:#ffd84a}
-.keys{display:inline-grid;grid-template-columns:auto auto;gap:2px 14px;text-align:left;font-size:14px;background:rgba(0,0,0,.35);padding:8px 14px;border-radius:10px;margin-bottom:14px}
+.keys{display:inline-grid;grid-template-columns:auto auto;gap:4px 16px;text-align:left;font-size:17px;background:rgba(0,0,0,.35);padding:8px 14px;border-radius:10px;margin-bottom:14px}
 .keys span:nth-child(odd){color:#ffb0a0;font-weight:bold}
 .btn{background:#e2432e;color:#fff;border:0;border-radius:24px;padding:11px 30px;font-size:17px;font-weight:900;cursor:pointer;font-family:inherit;box-shadow:0 4px 0 #7a1a10}
 .btn:active{transform:translateY(2px);box-shadow:0 2px 0 #7a1a10}
@@ -167,7 +167,7 @@ html,body{position:fixed;inset:0;width:100%;overscroll-behavior:none;touch-actio
 .over>*::-webkit-scrollbar,.sbox>.scr::-webkit-scrollbar{width:8px}.sbox>.scr::-webkit-scrollbar-thumb{background:#e2432e;border-radius:4px}.sbox>.scr::-webkit-scrollbar-track{background:rgba(255,255,255,.12);border-radius:4px}.over>*::-webkit-scrollbar-thumb{background:#e2432e;border-radius:4px}.over>*::-webkit-scrollbar-track{background:rgba(255,255,255,.12);border-radius:4px}
 @media (max-height:520px) and (orientation:landscape){
  #pauseO .tbox{max-width:96vw;padding:8px}#pauseO .man{margin:0 auto;max-width:640px}#pauseO .logo{font-size:26px!important}
- .desc{margin:8px 0;line-height:1.6}}
+ .desc{margin:8px 0;line-height:1.6;font-size:17px}.desc p{margin:0 0 10px}.keys{font-size:16px}}
 @media (max-height:520px){.scard{min-height:0;padding:6px 10px}.slist{gap:5px;margin:6px 0;grid-template-columns:repeat(5,minmax(0,1fr))}.scard .st{font-size:15px}.scard .stm,.scard .sb{font-size:12px;margin-top:2px}#selO .logo{font-size:24px!important}
  .res{padding:10px 16px;line-height:1.5}.rank{font-size:40px}#hudC{top:6px}}
 /* v3.79 the buttons stay on screen: only the text part (.scr) scrolls, the button row (.brow) is fixed under it.
@@ -200,13 +200,14 @@ addEventListener('scroll',function(){if(scrollX||scrollY)scrollTo(0,0)},{passive
 <div id="title" class="over"><div class="tbox sbox"><div class="scr">
  <div class="logo">サイレント・ラッシュ</div>
  <div class="sub">ドス一本で、殺し屋を止めろ</div>
- <div class="ver">v3.92 ／ 全12ステージ</div>
- <div class="desc">妻が死に、俺は組を抜けた。今日から食品メーカーの新人営業マンだ。だが二週間前に死んだ白狼会の会長──その<b>殺しの濡れ衣</b>を、俺は着せられている。会は<b>殺し屋たち</b>を街に放った。<br>
- 殺し屋は人混みにまぎれ、<b>サイレンサー付きの銃</b>で狙ってくる。武器は懐に隠した<b>ドス</b>一本。<br>
- 殺し屋は<b>射線に人や物があると撃てない</b>。陰から出て<b>わざと撃たせ、パリィで跳ね返せ</b>。<br>
- <b>空振りや、間にいる人・相手に密着した人はドスで切ってしまう</b>（同じ人を2回、子どもは1回でゲームオーバー）。<b>トランク</b>を構えれば、足元に出る黄色い盾の向きからの弾と刃を防げる（構え中に移動キーで上下左右・斜めの8方向に向きを変える）。</div>
+ <div class="ver">v3.94 ／ 全12ステージ</div>
+ <div class="desc"><div class="dh">ストーリー</div><p>妻が死に、俺は組を抜けた。<br>今日から食品メーカーの新人営業マンだ。<br>だが二週間前に死んだ白狼会の会長──<br>その<b>殺しの濡れ衣</b>を、俺は着せられている。<br>会は<b>殺し屋たち</b>を街に放った。</p>
+ <div class="dh">遊び方</div><p>殺し屋は人混みにまぎれ、<br><b>サイレンサー付きの銃</b>で狙ってくる。<br>武器は懐に隠した<b>ドス</b>一本。</p>
+ <p>殺し屋は<b>射線に人や物があると撃てない</b>。<br>陰から出て<b>わざと撃たせ</b>、<br><b>パリィで跳ね返せ</b>。</p>
+ <p><b>空振りや、間にいる人・密着した人</b>は<br><b>ドスで切ってしまう</b>。<br>（同じ人を2回、子どもは1回でゲームオーバー）</p>
+ <p><b>トランク</b>を構えると、足元に黄色い盾が出る。<br>盾の向きからの弾と刃を防げる。<br>（構え中に移動キーで8方向に向きを変える）</p></div>
  <div class="keys" id="keysPC"><span>移動</span><span>WASD／矢印キー</span><span>ドス（刺す・パリィ）</span><span>Space（J）</span><span>トランクで防御</span><span>F（長押し）</span><span>ダッシュ回避</span><span>Shift（Q）</span><span>一時停止</span><span>P／Esc　　音：M</span><span>ズーム</span><span>マウスホイール</span></div>
- <div class="keys hide" id="keysSP"><span>移動</span><span>画面左側をドラッグ</span><span>刺す・パリィ</span><span>画面右側をタップ</span><span>防御</span><span>画面右側を長押し</span><span>ダッシュ回避</span><span>画面右側をスワイプ（その方向へ）</span><span>ズーム</span><span>一時停止画面のスライダー</span></div><div id="rotNote" class="ver hide" style="color:#ffd84a;font-size:13px;margin:-6px 0 10px">📱 スマホ・タブレットは横向きで遊んでください（画面が回らないときは、端末の「自動回転」をオンに）</div><br>
+ <div class="keys hide" id="keysSP"><span>移動</span><span>画面左側をドラッグ</span><span>刺す・パリィ</span><span>画面右側をタップ</span><span>防御</span><span>画面右側を長押し</span><span>ダッシュ回避</span><span>画面右側をスワイプ（その方向へ）</span><span>ズーム</span><span>一時停止画面のスライダー</span></div><div id="rotNote" class="ver hide" style="color:#ffd84a;font-size:16px;margin:-6px 0 10px">📱 スマホ・タブレットは横向きで遊んでください（画面が回らないときは、端末の「自動回転」をオンに）</div><br>
 </div><div class="brow"><button class="btn" id="bStart">はじめる</button> <button class="btn sub2 hide" id="bSel">ステージ選択</button>
  <div class="ver" id="bestT"></div></div>
 </div></div>
@@ -1588,7 +1589,7 @@ const STAGES=[null,
  {name:'駅ビル ハイマール',time:'夜 19:50',rule:'dark',intro:[["se", "mall"], "真柴と駅ビルのカフェで落ち合った。十年前の取材メモを広げて、妙に嬉しそうだ。", "真柴：「狼谷の経歴は、三十年より前が何もない。俺の取材、まだ終わってなかったらしい」", ["se", "off"], "閉店間際、館内の照明がすべて落ちた。"],
   tag:'停電',ruleTxt:'館内が停電。見えるのは自分のまわりだけ。非常灯がつくと少しだけ見える。赤い光（狙い）と輪は見える',
   boss:{name:'二丁の鴉',look:'bs4',hp:13,type:'dual',tip:'二丁拳銃の速撃ち',melee:'二段斬り'},aim:.9,
-  scenes:[[2,70,'閉店間際','買い物客にまぎれて2人'],[3,70,'停電','館内の照明が落ちた。見えるのは自分のまわりだけ',{ev:'off'}],[3,72,'非常灯','非常灯がついた。少しだけ見える',{ev:'emerg'}],[2,74,'復旧','明かりが戻る。手下を倒すと二丁の鴉が来る',{ev:'on',lead:1}]]},
+  scenes:[[3,74,'停電','館内は真っ暗。見えるのは自分のまわりだけ',{ev:'off'}],[4,78,'非常灯','非常灯がついた。少しだけ見える',{ev:'emerg'}],[2,74,'復旧','明かりが戻る。手下を倒すと二丁の鴉が来る',{ev:'on',lead:1}]]},
  {name:'灰ヶ浜神社 夏祭り',time:'夜 21:00',rule:'fest',intro:[["se", "fest"], "映像の男は、俺の歩き方まで真似ていた。", "……化けたのか。千の顔を持つ殺し屋──千面。組の古い噂だ。", "祭りの人混みのどこかで、誰かが俺を見ている。"],
   tag:'盆踊りと花火',ruleTxt:'盆踊りの輪は動く遮蔽物。花火の間は銃声も警告音も聞こえない',
   boss:{name:'千面',hide:1,hidLook:1,look:'boss3',hp:15,type:'disg',tip:'普通の通行人の姿で近づき、いきなりドスで居合の抜き打ち。斬られると近くの客とそっくりに化ける変装の名人',melee:'居合の抜き打ち・フェイント斬り'},aim:.88,
@@ -2965,7 +2966,7 @@ RULES.cross={green:true,t:20,
  left(){return (this.green?'信号：青 ':'信号：赤 ')+Math.max(0,Math.ceil(this.t))}};
 
 /* ---------- ST6 駅ビル (v3.11): blackout inside a shopping mall. Only the hero's surroundings are visible (no spotlight on shooters) ---------- */
-RULES.dark={
+RULES.dark={   // v3.93: the intro ends with the lights going out, so the stage opens in the dark
  scene(i,W){if(i===0)this.pw=true;if(W.ev==='off'){this.pw=false;setDark('off');hint('r_dark');boom(.35)}if(W.ev==='emerg'){setDark('emerg');hint('r_emerg')}if(W.ev==='on'){this.pw=true;setDark('on');banner('復旧',W.sub,true)}},
  upd(dt){darkUpd(dt);if(MAPDEF&&MAPDEF.esc)MAPDEF.esc(dt,this.pw!==false)}};
 
