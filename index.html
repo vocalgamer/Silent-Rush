@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>サイレント・ラッシュ v3.99</title>
+<title>サイレント・ラッシュ v4.02</title>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:#111;font-family:"BIZ UDPGothic","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;color:#fff;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -200,7 +200,7 @@ addEventListener('scroll',function(){if(scrollX||scrollY)scrollTo(0,0)},{passive
 <div id="title" class="over"><div class="tbox sbox"><div class="scr">
  <div class="logo">サイレント・ラッシュ</div>
  <div class="sub">ドス一本で、殺し屋を止めろ</div>
- <div class="ver">v3.99 ／ 全12ステージ</div>
+ <div class="ver">v4.02 ／ 全12ステージ</div>
  <div class="desc"><div class="dh">ストーリー</div><p>妻が死に、俺は組を抜けた。<br>今日から食品メーカーの新人営業マンだ。<br>だが二週間前に死んだ白狼会の会長──<br>その<b>殺しの濡れ衣</b>を、俺は着せられている。<br>会は<b>殺し屋たち</b>を街に放った。</p>
  <div class="dh">遊び方</div><p>殺し屋は人混みにまぎれ、<br><b>サイレンサー付きの銃</b>で狙ってくる。<br>武器は懐に隠した<b>ドス</b>一本。</p>
  <p>殺し屋は<b>射線に人や物があると撃てない</b>。<br>陰から出て<b>わざと撃たせ</b>、<br><b>パリィで跳ね返せ</b>。</p>
@@ -221,13 +221,13 @@ addEventListener('scroll',function(){if(scrollX||scrollY)scrollTo(0,0)},{passive
   <li>縮む<b>赤い輪</b>が<b>白い輪</b>に重なった瞬間に<b>ドスでパリィ</b>→弾を跳ね返す（後ろからの弾も振り向きざまに斬り返す）。わざと撃たせると大ダメージ。<b>パリィの連打は精度が落ちる</b>（空振りや刺した直後に押すと受けられる時間が短い）</li>
   <li>撃ってきた殺し屋は少しの間正体が見える（すぐ近くにいる間は見失わない）。近づいて<b>刺す</b>──少し離れていても踏み込んで刺す。刺された殺し屋は後ろへ下がるので、もう一度踏み込む</li>
   <li><b>空振り・間にいる人・相手に密着した人は切ってしまう</b>。同じ人を2回、子どもは1回でゲームオーバー</li>
-  <li><b>ダッシュ中の一瞬は無敵</b>。弾・刃物・殴り蹴り・零距離射撃・出刃の雨もすり抜け、<b>「回避!」</b>でスコアとコンボが入る。ダッシュの後は少し間をおかないと次のダッシュができない（病院では怪我でダッシュ不可）</li>
+  <li><b>ダッシュ中の一瞬は無敵</b>。弾・刃物・出刃の雨もすり抜け、<b>「回避!」</b>でスコアとコンボが入る。ダッシュの後は少し間をおかないと次のダッシュができない（病院では怪我でダッシュ不可）</li>
   <li>トランクは黄色い盾の向き（8方向）を防ぐ。構え中は移動キーで向きを変える（動きは遅い）</li>
   <li>ライフは5。回復：🩹絆創膏 +1　🧃栄養ドリンク +2　<img id="mKit" class="mic" alt="">救急セット +4（満タンでは拾わない）</li>
   <li>近くでは撃たずに通行人のふりをする殺し屋もいる</li>
   <li>場面ごとに目標がある（全滅・次の部屋へ・終点に着く など）。最後の場面で手下を倒すとボス登場。ボスは近づくと<b>得意の接近技</b>（斬りかかる瞬間にパリィ＝刃返し）</li>
   <li>ボスを続けて刺すと、ときどき<b>武器で受け止められる</b>。跳ね返した弾も、ボスは<b>ときどき横や後ろへ弾く</b>（ボスは無傷）。ボスは接近戦で押し込まれると<b>飛び退いて間合いを取り</b>、離れた所から反撃してくる（パリィで崩した直後も、2回続けて刺すと逃げられる）。連打より、攻撃の後の隙やパリィで崩した直後に刺せ。出刃の源の必殺<b>「出刃の雨」</b>は、地面の赤い円の外へ逃げる（ダッシュでも可）</li>
-  <li>接近技：辰＝近づくと全力で逃げる（追い詰めると蹴り飛ばして逃げる）／蛇目＝離れた所から煙に消えて背後に現れ斬る（構え中は刺しても効かない）／源＝素手の格闘（正拳突き→回し蹴り。食らうと吹っ飛ばされて2ダメージ）／鴉＝二段斬り／千面＝通行人の姿でいきなり抜き打ち。化けている間は近づいても正体を見せず、背中を見せると斬る（1太刀目はフェイント）／灰原＝二段突き・社員を人質にとる（回り込んで横か背中から刺す）／会長＝居合の二段斬り（間合いが広い）・円月斬り（足元の赤い輪の中を一周斬る）・真空斬り（離れた所へ飛ぶ青白い三日月の斬撃、パリィで返せる）・弧月斬り（回る橙色の斬撃が半円を描いて回り込んでくる。引きつけてダッシュで振り切る）・跳弾を斬り払う・斬られると必ず飛びのく・本気になると抜刀突進（一気に詰めて一・二・三の三段斬り）、<b>パリィごと斬り捨てる</b>（跳ね返した弾も必ず斬り払う。攻撃の後の隙に刺す）</li></ul></div>
+  <li>接近技：辰＝近づくと全力で逃げる（追い詰めるとナイフで切り払って逃げる）／蛇目＝離れた所から煙に消えて背後に現れ斬る（構え中は刺しても効かない）／源＝出刃包丁の二連斬り（袈裟斬り→横薙ぎ。重い刃で2ダメージ）／鴉＝二段斬り／千面＝通行人の姿でいきなり抜き打ち。化けている間は近づいても正体を見せず、背中を見せると斬る（1太刀目はフェイント）／灰原＝二段突き・社員を人質にとる（回り込んで横か背中から刺す）／会長＝居合の二段斬り（間合いが広い）・円月斬り（足元の赤い輪の中を一周斬る）・真空斬り（離れた所へ飛ぶ青白い三日月の斬撃、パリィで返せる）・弧月斬り（回る橙色の斬撃が半円を描いて回り込んでくる。引きつけてダッシュで振り切る）・跳弾を斬り払う・斬られると必ず飛びのく・本気になると抜刀突進（一気に詰めて一・二・三の三段斬り）、<b>パリィごと斬り捨てる</b>（跳ね返した弾も必ず斬り払う。攻撃の後の隙に刺す）</li></ul></div>
 </div><div class="brow"><div class="zrow">ズーム <input type="range" id="zoomR" min="1" max="3" step="0.05"> <span id="zoomV"></span></div>
   <div class="pbtn"><button class="btn" id="bResume">つづける</button>　<button class="btn sub2" id="bQuit">ステージ選択へ</button></div></div></div></div>
 <div id="selBg"></div><div id="selO" class="over hide"><div class="tbox sbox" style="max-width:960px"><div class="scr"><div class="logo" style="font-size:clamp(24px,6vw,44px)">ステージ選択</div>
@@ -1569,7 +1569,7 @@ let fitQ=0;function fitLater(){if(!fitQ)fitQ=requestAnimationFrame(()=>{fitQ=0;f
 const STAGES=[null,
  {name:'灰ヶ浜駅前',time:'朝 7:45',rule:'rush',intro:[["se", "ring"], "初出社の朝、弟分だった灰原から電話が来た。", "灰原：「組を抜けた上に、会長殺しとはやってくれるのぉ……覚悟しとけや！」", "俺：「待て、何のことだ！」", ["se", "busy"], "わけが分からない。だが、組のやり方は分かっている。", "駅前の人混みに、もう殺し屋がいる！"],
   tag:'基本',ruleTxt:'電車が着くたびに改札から人波が押し寄せる',
-  boss:{name:'早撃ちの辰',look:'bs1',hp:8,type:'burst',tip:'逃げ回りながら3連射する早撃ち。足がめちゃくちゃ速い──ダッシュで追い詰めろ',melee:'蹴り離し（追い詰められた時だけ）'},aim:1,
+  boss:{name:'早撃ちの辰',look:'bs1',hp:8,type:'burst',tip:'逃げ回りながら3連射する早撃ち。足がめちゃくちゃ速い──ダッシュで追い詰めろ',melee:'切り払い（追い詰められた時だけ）'},aim:1,
   scenes:[[1,66,'通勤ラッシュ','人混みのどこかに、ひとり'],[2,64,'電車到着','改札から人波が押し寄せる。刺客は2人',{ev:'surge'}],[3,76,'乗り換えの波','刺客は3人'],[2,46,'ラッシュの引き際','人が引いて見通しがいい。手下を倒すと早撃ちの辰が来る',{lead:1}]]},
  {name:'通勤快速 灰ヶ浜線',time:'朝 8:05',rule:'train',intro:[["se", "train"], ["se", "vib"], "電車が動き出したとたん、知らない番号から電話。", "灰ヶ浜日報の真柴──十年前、俺が脅して記事を潰した記者だ。", "真柴：「会長殺しの重要参考人に、警察より先に話を聞きたくてね。十年分の借りを返させてもらうよ」", "やっと事態が飲み込めた。", "この電車にも、間違いなく刺客が潜んでいる！"],
   tag:'満員電車',ruleTxt:'逃げ場のない車内。停車のたびに客と刺客が入れ替わる。刺客は別の車両に乗り込み、人混みをかき分けて近づいてくる。揺れると体が流される。最後の区間は刺客を全員倒すと、約10秒で終点の灰ヶ浜中央に着く',aim:.98,
@@ -1580,7 +1580,7 @@ const STAGES=[null,
   scenes:[[2,66,'小雨','傘の群れ。顔が見えない',{ev:'drizzle'}],[2,70,'土砂降り','雨音で銃声が聞こえない。視界も悪い',{ev:'pour'}],[3,72,'雨宿り','みんな軒下へ。通りの真ん中は丸見えだ',{ev:'shelter'}],[2,70,'雨上がり','傘が閉じた。手下を倒すと煙幕の蛇目が来る',{ev:'sun',lead:1}]]},
  {name:'灰ヶ浜港 夕市',time:'夕方 17:40',rule:'market',intro:[["se", "gull"], "真柴によれば、火事の夜から港の日雇いの男が一人、行方知れずだという。", "会長と同じ年格好の男だ。", "夕市のどこかに、出刃包丁の男がいる。"],
   tag:'セリとターレ',ruleTxt:'ターレ（市場の運搬車）が通路を走る。動く遮蔽物になり、人の前では止まる。セリの鐘が鳴ると客がセリ場に集まり、ほかの場所は人が減って丸見えになる',
-  boss:{name:'出刃の源',look:'bs3',hp:13,type:'deba',tip:'離れると出刃包丁を投げる（人混みの頭上を越える）。3回に1回は必殺「出刃の雨」。近づけば素手の格闘の達人──一撃が重い',melee:'徒手格闘（正拳突き→回し蹴り。食らうと吹っ飛ばされて2ダメージ）・出刃の雨'},aim:.95,
+  boss:{name:'出刃の源',look:'bs3',hp:13,type:'deba',tip:'離れると出刃包丁を投げる（人混みの頭上を越える）。3回に1回は必殺「出刃の雨」。近づけば出刃包丁で斬りかかる──一撃が重い',melee:'出刃の二連斬り（袈裟斬り→横薙ぎ。食らうと2ダメージ）・出刃の雨'},aim:.95,
   scenes:[[2,58,'岸壁','水揚げの終わった岸壁。ターレに気をつけろ'],[3,68,'セリ','鐘が鳴った。客がセリ場に集まる',{ev:'bell'}],[2,64,'倉庫前','手下を倒すと出刃の源が来る',{lead:1}]]},
  {name:'灰ヶ浜スクランブル交差点',time:'夕方 18:30',rule:'cross',intro:[["se", "ring"], "課長から電話が来た。", "課長：「刑事が二人、会社に君を探しに来たぞ。いったい何をやったんだ」", "これで警察にも追われる身だ。", "交差点の左右のビルの屋上から、双子が俺を狙っている。"],
   tag:'信号と狙撃',ruleTxt:'青信号で人が一斉に渡り、赤信号では人は歩道で待ち、車道を車が走る（車は動く遮蔽物）',
@@ -1609,7 +1609,7 @@ const STAGES=[null,
   scenes:[[3,46,'営業部','エレベーターを降りた。社員にまぎれた刺客を探せ',{goal:[24,6.4],glab:'コールセンター →'}],[4,44,'コールセンター','電話の呼び出し音で銃声が聞こえにくい',{ev:'call',goal:[16,-11.8],glab:'物流管理部 →'}],[4,46,'物流管理部','昼休みのチャイム。社員が一斉にエレベーターへ向かう',{ev:'lunch',goal:[-13.5,-11.8],glab:'社長室 →'}],[2,42,'社長室','手下を倒すと本部長・灰原が出てくる',{lead:1}]]},
  {name:'白狼会 本家',time:'午後 15:30',rule:'honke',intro:[["se", "shishi"], "金庫の帳簿では、火事の後も会長の実印で金が動いていた。", "お別れの会の段取り表もあった。読経の僧侶は、会長が生前に自分で指名した、ありもしない寺の住職だ。", "その前に、本家で若頭の氷室が待っている。", "掟を曲げない人だ──俺を補佐に引き上げてくれた人でもある。"],
   tag:'お別れの会の支度',ruleTxt:'今夜のお別れの会の支度で、業者が花輪・供花・受付セット・芳名録・返礼品・折詰弁当・仕出し料理・ビールケース・酒樽を運び込んでいる。花輪やビールケースなど大きな荷物を運ぶ業者は、大きな動く遮蔽物。刺客も荷物を抱えて化けている──荷物を落とした者が撃ってくる。若頭が出てくると、堅気の業者はみんな門の外へ出される',
-  boss:{name:'白狼会 若頭 氷室',look:'him',hp:16,type:'kashira',tip:'白狼会のナンバー2。二連の散弾銃で扇形に5発を2回続けて撃ち、そのあと装填。撃ち返した弾はたいていかわす──装填中なら当たる。近づくと銃床打ちと、パリィの効かない零距離射撃。体力が半分を切ると本気（7発・装填が速い）',melee:'銃床打ち・零距離射撃（パリィ不可。トランクかダッシュ）',appear:'母屋から、若頭・氷室が出てきた！'},aim:.88,
+  boss:{name:'白狼会 若頭 氷室',look:'him',hp:16,type:'kashira',tip:'白狼会のナンバー2。二連の散弾銃で扇形に5発を2回続けて撃ち、そのあと装填。撃ち返した弾はたいていかわす──装填中なら当たる。近づくとドスで突いてくる。体力が半分を切ると本気（7発・装填が速い）',melee:'ドスの突き',appear:'母屋から、若頭・氷室が出てきた！'},aim:.88,
   talk:{now:1,pre:[['氷室','堅気の衆は、外へ出てもらえ。……ここから先は身内の話だ'],['俺','カシラ。会長は生きてます'],['氷室','……棺の中の仏さんは、焼けて顔も分からなかった。それでも警察は、会長だと言った'],['氷室','……だが、お前がそう言うなら、何かあるんだろう'],['氷室','しかしな、会長殺しの疑いがかかった者が本家の門をくぐったら、若頭として見逃すわけにはいかねえ。それが掟だ'],['俺','わかってます。あんたは、そういう人だ'],['氷室','……すまねえな。──行くぞ']],post:[['氷室','……強くなったな。……いや、昔からか'],['氷室','行け。お別れの会はホテルだ。会長が生きてるなら、その目で確かめてこい。……俺が通したんじゃねえ。俺が負けたんだ'],['俺','……カシラ。お世話になりました']]},
   scenes:[[3,36,'表門','お別れの会の支度で、仕出し屋や花屋が出入りしている'],[3,40,'中庭','花輪や酒樽を運ぶ業者は、大きな動く遮蔽物になる',{ev:'carry'}],[2,32,'母屋の前','手下を倒すと若頭・氷室が来る',{lead:1}]]},
  {name:'ホテル灰ヶ浜 鳳凰の間',time:'夜 19:00',rule:'party',intro:[["se", "moku"], "帳簿は真柴に託した。", "真柴：「十年前の続きを、書かせてもらう」", "今夜は「狼谷会長 お別れの会」。", "白い菊に囲まれた祭壇の前で、見知らぬ僧侶が経をあげている。", "招待客にまぎれた殺し屋を片づけて、祭壇へ向かう。"],
@@ -1650,7 +1650,7 @@ const KN=TOUCH?{act:'右タップ',dash:'右スワイプ',thr:'右側を',grab:'
 const HINT={
  aim:'赤い光＝どこかから狙われている！ 縮む輪が白い輪に重なった瞬間に'+KN.act+'でドスパリィ。撃った殺し屋は正体がばれる',
  cover:'射線に人や物があると、殺し屋は撃てずに待つ。陰から出た瞬間に撃ってくる──そこをパリィで返せ！',
- dash:KN.dash+'でダッシュ。ダッシュ中の一瞬は無敵──弾も刃も拳もすり抜け、「回避!」でコンボが伸びる（連続ではダッシュできない）',
+ dash:KN.dash+'でダッシュ。ダッシュ中の一瞬は無敵──弾も刃もすり抜け、「回避!」でコンボが伸びる（連続ではダッシュできない）',
  stab:'近づいて'+KN.act+'でドスを刺す。頭上のゲージが0で撃破',
  item:'回復アイテム！ 触れると体力が回復する（満タンのときは拾わない）',
  guard:KN.thr+'長押しでトランクを構えて防御。足元の黄色い盾の向きだけ防ぐ（構え中に移動キーで8方向に向きを変える）。構え中は遅く、刺せない',
@@ -1666,12 +1666,12 @@ const HINT={
  b_disg:'千面は普通の通行人の姿で近づき、いきなりドスで抜き打ちしてくる。斬られると近くの客に触れて、そっくりに化ける。化けている間は近づいても正体を見せない──背中を見せると斬りかかってくる。間違えて切ると民間人を傷つける',
  quiet:'近づくと撃つのをやめ、通行人のふりをする殺し屋もいる。離れた所で撃たせて正体を見抜け',
  knife:'ボスは近づくと得意の接近技を使う！ 輪が重なる瞬間にパリィで「刃返し」。ダッシュやトランクでも防げる',
- k_burst:'蹴り離し！ 追い詰められた辰は蹴り飛ばして逃げる。蹴りはパリィ・ダッシュ・トランクで防げる',
+ k_burst:'切り払い！ 追い詰められた辰はナイフで切り払って逃げる。パリィ・ダッシュ・トランクで防げる',
  k_smoke:'煙遁・背後斬り！ 蛇目は離れた所から煙に消え、背後に現れて斬る。構え中は煙で刺しても手応えなし。振り向いてトランク／パリィ（刃返し）／ダッシュで。斬った後はまた煙に消える',
  r_drain:'出刃の雨！ 源が出刃包丁を次々と高く放り投げる。地面の赤い円が満ちると落ちてくる──円の外へ逃げろ（ダッシュでもかわせる）。トランクもパリィも効かない',
  r_bguard:'ボスは続けて刺されると、武器で受け止めることがある。連打せず、攻撃の後の隙やパリィで崩してから刺せ',
  r_bdefl:'ボスはときどき跳ね返した弾を横や後ろへ弾いてしまう（ボスは無傷）。弾かれても気にせず、次の弾を跳ね返すか、隙に刺せ',
- k_deba:'源は素手の格闘の達人。正拳突き→回し蹴りの2連撃。まともに食らうと吹っ飛ばされて2ダメージ。ダッシュでかわすか、殴りかかる瞬間にパリィ（ドスで腕を斬って崩す）。トランクで受けても押し返される',
+ k_deba:'源は近づくと出刃包丁の二連斬り（袈裟斬り→横薙ぎ）。重い刃で、まともに食らうと2ダメージ。輪が重なる瞬間にパリィ（刃返しで崩す）か、ダッシュでかわせ。トランクで受けても押し返される',
  k_dual:'二段斬り！ 鴉は続けて2回斬る。1太刀目を刃返しすれば2太刀目は来ない',
  r_train:'満員電車：停車のたびに客と刺客が乗り込んでくる。刺客は別の車両から、人混みをかき分けて近づいてくる──人の陰を使え',
  r_lurch:'「ガタン！」と揺れると、車内の全員が流される。狙いもずれる',
@@ -1684,6 +1684,7 @@ const HINT={
  r_goal:'点滅する緑の矢印の方へ進め！ 緑の案内表示に着けば次へ',
  r_cross:'スクランブル交差点：青信号で人が一斉に渡る。赤信号では人は歩道で待ち、車道を車が走る。車は動く遮蔽物になる',
  r_sniper:'双子の狙撃手は刺せない。撃たせてパリィで跳ね返し、撃ち落とせ（左上のワイプ＝兄、右上のワイプ＝弟の屋上。枠が赤く点滅＝そいつが狙っている）',
+ r_mash:'連打は見切られる！ ボスは刃や腕で受け止め、パリィもほぼ効かなくなる。攻撃の後の隙やパリィの後に、1回ずつ刺せ',
  r_spam:'パリィの連打は精度が落ちる（空振りや刺した直後に押したパリィは受けられる時間が短い）。輪が重なる瞬間に1回だけ押せ',
  r_hdodge:'若頭は撃ち返した弾をかわす。2発撃ったあとの「装填……」の間に返した弾は当たる',
  r_grave:'灰ヶ浜霊園：墓石の列は弾をさえぎる。墓参りの人は墓の前で立ち止まって手を合わせる',
@@ -1693,8 +1694,8 @@ const HINT={
  r_carry:'花輪や酒樽を運ぶ業者は大きな動く遮蔽物。陰から陰へ移れ',
  b_tetsu:'子分・鉄二：ドス一本。離れると一直線に突進してくる（ダッシュでかわせば、よろけて隙だらけ。輪が重なる瞬間にパリィでも返せる）。近づくと三段突き',
  k_tetsu:'鉄二の突き！ 輪が重なる瞬間にパリィ。三段まで続く',
- b_kashira:'若頭・氷室：二連の散弾銃で2発続けて撃ち、そのあと装填する。撃ち返した弾はたいていかわされる──2発目を返して、装填中に当てろ。近づくと銃床打ちと、パリィの効かない零距離射撃',
- k_kashira:'銃床打ち！ 輪が重なる瞬間にパリィ。「零距離……！」はパリィできない──トランクで受けるか、ダッシュで離れろ',
+ b_kashira:'若頭・氷室：二連の散弾銃で2発続けて撃ち、そのあと装填する。撃ち返した弾はたいていかわされる──2発目を返して、装填中に当てろ。近づくとドスで突いてくる（パリィで刃返しできる）',
+ k_kashira:'ドスの突き！ 輪が重なる瞬間にパリィで刃返し。トランクやダッシュでも防げる',
  r_twin:'片割れを倒した。残った方は怒って狙いが速くなる。赤い線に集中しろ',
  r_bstep:'ボスは接近戦で押し込まれると飛び退いて間合いを取り、離れた所から反撃してくる。連打は効かない──パリィで崩してから刺せ',
  r_dark:'停電：見えるのは自分のまわりだけ。赤い光（狙い）と輪は見える',
@@ -1742,12 +1743,28 @@ function rmActor(a,list){scene.remove(a.spr);scene.remove(a.sh);if(a.um)scene.re
 function segPad(ax,az,bx,bz,o,p){let t0=0,t1=1;const x0=o.x0-p,x1=o.x1+p,z0=o.z0-p,z1=o.z1+p,dx=bx-ax,dz=bz-az;
  if(Math.abs(dx)<1e-9){if(ax<=x0||ax>=x1)return false}else{let u=(x0-ax)/dx,v=(x1-ax)/dx;if(u>v){const w=u;u=v;v=w}t0=Math.max(t0,u);t1=Math.min(t1,v);if(t0>=t1)return false}
  if(Math.abs(dz)<1e-9){if(az<=z0||az>=z1)return false}else{let u=(z0-az)/dz,v=(z1-az)/dz;if(u>v){const w=u;u=v;v=w}t0=Math.max(t0,u);t1=Math.min(t1,v);if(t0>=t1)return false}return true}
-function segObs(ax,az,bx,bz,p){for(const o of OBS)if(segPad(ax,az,bx,bz,o,p))return true;return false}
+function segObsAll(ax,az,bx,bz,p){for(const o of OBS)if(segPad(ax,az,bx,bz,o,p))return true;return false}
+// v4.02: uniform 2 m grid over the static obstacles; a segment only tests the boxes in the cells it crosses (DDA)
+let OG=null;
+function ogInit(){const C=2,x0=BX0-2,z0=BZ0-2,nx=Math.ceil((BX1-BX0+4)/C),nz=Math.ceil((BZ1-BZ0+4)/C),c=[],dyn=[];for(let i=0;i<nx*nz;i++)c.push([]);
+ OBS.forEach((o,k)=>{const i0=Math.floor((o.x0-.6-x0)/C),i1=Math.floor((o.x1+.6-x0)/C),j0=Math.floor((o.z0-.6-z0)/C),j1=Math.floor((o.z1+.6-z0)/C);
+  if(o.dyn||i0<0||j0<0||i1>=nx||j1>=nz){dyn.push(o);return}for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++)c[j*nx+i].push(k)});
+ return OG={C,x0,z0,nx,nz,c,dyn,m:new Uint32Array(OBS.length),st:0,n:OBS.length,l:OBS[OBS.length-1]}}
+function segObs(ax,az,bx,bz,p){const g=OG&&OG.n===OBS.length&&OG.l===OBS[OBS.length-1]?OG:ogInit();
+ for(const o of g.dyn)if(segPad(ax,az,bx,bz,o,p))return true;
+ const C=g.C,st=++g.st,fx=(ax-g.x0)/C,fz=(az-g.z0)/C,dx=(bx-ax)/C,dz=(bz-az)/C;let i=Math.floor(fx),j=Math.floor(fz);
+ const si=dx>0?1:-1,sj=dz>0?1:-1,tdx=dx!==0?Math.abs(1/dx):1e9,tdz=dz!==0?Math.abs(1/dz):1e9;
+ let tx=dx!==0?(dx>0?i+1-fx:fx-i)*tdx:1e9,tz=dz!==0?(dz>0?j+1-fz:fz-j)*tdz:1e9;
+ for(let n=0;n<4096;n++){if(i>=0&&i<g.nx&&j>=0&&j<g.nz)for(const k of g.c[j*g.nx+i]){if(g.m[k]===st)continue;g.m[k]=st;if(segPad(ax,az,bx,bz,OBS[k],p))return true}
+  if(Math.min(tx,tz)>1)break;if(tx<tz){tx+=tdx;i+=si}else{tz+=tdz;j+=sj}}
+ return false}
 let RN=null,RV=null,RNk=-1;
 function rnInit(){RN=[];RNk=OBS.length;const q=.5;
  for(const o of OBS)for(const c of [[o.x0-q,o.z0-q],[o.x0-q,o.z1+q],[o.x1+q,o.z0-q],[o.x1+q,o.z1+q]]){const x=c[0],z=c[1];
   if(x<BX0+.2||x>BX1-.2||z<BZ0+.2||z>BZ1-.2)continue;if(OBS.some(b=>x>b.x0-.4&&x<b.x1+.4&&z>b.z0-.4&&z<b.z1+.4))continue;RN.push(c)}
- const n=RN.length;RV=new Uint8Array(n*n);for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)RV[i*n+j]=RV[j*n+i]=segObs(RN[i][0],RN[i][1],RN[j][0],RN[j][1],.3)?0:1}
+ const n=RN.length;RV=[];for(let i=0;i<n;i++)RV.push([]);for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)if(!segObs(RN[i][0],RN[i][1],RN[j][0],RN[j][1],.3)){const d=Math.hypot(RN[i][0]-RN[j][0],RN[i][1]-RN[j][1]);RV[i].push(j,d);RV[j].push(i,d)}}
+function hpush(H,k,v){H.push([k,v]);let i=H.length-1;while(i>0){const p=(i-1)>>1;if(H[p][0]<=H[i][0])break;const t=H[p];H[p]=H[i];H[i]=t;i=p}}
+function hpop(H){const r=H[0],e=H.pop();if(H.length){H[0]=e;let i=0;for(;;){const l=2*i+1,rr=l+1;let m=i;if(l<H.length&&H[l][0]<H[m][0])m=l;if(rr<H.length&&H[rr][0]<H[m][0])m=rr;if(m===i)break;const t=H[m];H[m]=H[i];H[i]=t;i=m}}return r}
 function clearR(x,z){let m=9;for(const o of OBS){const cx=clamp(x,o.x0,o.x1),cz=clamp(z,o.z0,o.z1);m=Math.min(m,Math.hypot(x-cx,z-cz))}return m}
 function routeOut(px,pz,tx,tz){
  const p0=clamp(clearR(px,pz)-.04,0,.3),p1=clamp(clearR(tx,tz)-.04,0,.3);
@@ -1755,10 +1772,10 @@ function routeOut(px,pz,tx,tz){
  if(RNk!==OBS.length)rnInit();const n=RN.length;if(!n)return[tx,tz];
  const D=new Float32Array(n).fill(1e9),prev=new Int16Array(n).fill(-1),done=new Uint8Array(n),toT=new Float32Array(n).fill(-1);
  for(let i=0;i<n;i++){if(!segObs(px,pz,RN[i][0],RN[i][1],p0))D[i]=Math.hypot(RN[i][0]-px,RN[i][1]-pz);if(!segObs(RN[i][0],RN[i][1],tx,tz,p1))toT[i]=Math.hypot(RN[i][0]-tx,RN[i][1]-tz)}
- let best=-1,bd=1e9;
- for(let k=0;k<n;k++){let u=-1;for(let i=0;i<n;i++)if(!done[i]&&D[i]<1e9&&(u<0||D[i]<D[u]))u=i;if(u<0)break;done[u]=1;
+ let best=-1,bd=1e9;const H=[];for(let i=0;i<n;i++)if(D[i]<1e9)hpush(H,D[i],i); // v4.02: adjacency lists + binary heap
+ while(H.length){const top=hpop(H),u=top[1];if(done[u]||top[0]>D[u])continue;done[u]=1;
   if(toT[u]>=0&&D[u]+toT[u]<bd){bd=D[u]+toT[u];best=u}if(D[u]>=bd)break;
-  for(let v=0;v<n;v++){if(done[v]||!RV[u*n+v])continue;const d=D[u]+Math.hypot(RN[u][0]-RN[v][0],RN[u][1]-RN[v][1]);if(d<D[v]){D[v]=d;prev[v]=u}}}
+  const A=RV[u];for(let q=0;q<A.length;q+=2){const v=A[q];if(done[v])continue;const d=D[u]+A[q+1];if(d<D[v]){D[v]=d;prev[v]=u;hpush(H,D[v],v)}}}
  if(best<0)return[tx,tz];let v=best;while(prev[v]>=0)v=prev[v];return RN[v]}
 // the smoking-room door rules apply only on the stage that has the smoking room
 function route(px,pz,tx,tz){if(!SA)return routeOut(px,pz,tx,tz);
@@ -1766,8 +1783,11 @@ function route(px,pz,tx,tz){if(!SA)return routeOut(px,pz,tx,tz);
  const band=Math.abs(pz+8)<.85;if(ti)return band&&px>12.6&&px<14.3?[14.6,-8]:routeOut(px,pz,12.9,-8);
  const door=(x,z)=>Math.abs(z+8)<.85&&x>13.3&&x<14.3;if(door(px,pz))return door(tx,tz)?[tx,tz]:[12.9,-8];return routeOut(px,pz,tx,tz)}
 // cached per walker: re-plan when the target moves, the waypoint is reached, or every .4 s
+let RPF=0,RPFt=-1; // v4.02: path re-plans per frame are capped (a crowd chasing the player re-planned every frame)
 function routeC(a,tx,tz,dt){if(MAPDEF.xroute&&!a.btype){const w=MAPDEF.xroute(a,tx,tz);if(w){a.rt=w;a.rtX=1e9;return w}}a.rtT=(a.rtT||0)-dt;
- if(!a.rt||a.rtT<=0||Math.hypot(tx-a.rtX,tz-a.rtZ)>.5||(a.rt[0]!==tx||a.rt[1]!==tz)&&Math.hypot(a.rt[0]-a.pos.x,a.rt[1]-a.pos.z)<.2){a.rt=route(a.pos.x,a.pos.z,tx,tz);a.rtX=tx;a.rtZ=tz;a.rtT=.4}
+ if(RPFt!==G.t){RPFt=G.t;RPF=0}
+ const reach=a.rt&&(a.rt[0]!==tx||a.rt[1]!==tz)&&Math.hypot(a.rt[0]-a.pos.x,a.rt[1]-a.pos.z)<.2;
+ if(!a.rt||reach||(a.rtT<=0||Math.hypot(tx-a.rtX,tz-a.rtZ)>.5)&&RPF<6){RPF++;a.rt=route(a.pos.x,a.pos.z,tx,tz);a.rtX=tx;a.rtZ=tz;a.rtT=.35+Math.random()*.1}
  return a.rt[0]===a.rtX&&a.rt[1]===a.rtZ?[tx,tz]:a.rt}
 // facing on screen. In play the camera always looks the same way, so world facing (a.dir) is used as is
 // (the hero may face a threat while backing off). On the orbiting title / ending cameras the sprite must face
@@ -1869,7 +1889,7 @@ function gunDraw(x,flip){if(flip){x.translate(128,0);x.scale(-1,1)}x.fillStyle='
  x.fillRect(30,26,52,16);x.fillRect(82,29,38,10);x.beginPath();x.moveTo(36,42);x.lineTo(52,42);x.lineTo(46,74);x.lineTo(30,74);x.closePath();x.fill();x.fillStyle='#555';x.fillRect(84,31,34,3)}
 const gunTexR=ctex(128,96,x=>gunDraw(x,false)),gunTexL=ctex(128,96,x=>gunDraw(x,true)),shgTexR=ctex(256,96,x=>gunDraw(x,false)),shgTexL=ctex(256,96,x=>gunDraw(x,true));artProp(shgTexR,'shotgun',false,0,2.6);artProp(shgTexL,'shotgun',true,0,2.6);artProp(gunTexR,'gun',false,0,1.2);artProp(gunTexL,'gun',true,0,1.2);
 function lurkGoal(a){if(RULE.lurkPt){const q=RULE.lurkPt(a);if(q)return q}let best=null,bs=-1e9;const Z=RULE.zones&&zoneNow();for(let i=0;i<12;i++){const p=Z?zonePt(Z):plazaPt();const dh=Math.hypot(p.x-P.pos.x,p.z-P.pos.z);const sc=-Math.abs(dh-8)+rnd(0,2);if(sc>bs){bs=sc;best=p}}return[best.x,best.z]}
-function spawnHit(leader,minion,o){o=o||{};let e=ENTR[0],bd=-1;for(let i=0;i<6;i++){const q=pick(ENTR),d=Math.hypot(q[0]-P.pos.x,q[1]-P.pos.z);if(d>bd){bd=d;e=q}}{const ze=RULE.zones&&zoneEntry();if(ze)e=ze}if(RULE.entry){const re=RULE.entry();if(re)e=re}
+function spawnHit(leader,minion,o){o=o||{};G.warmQ=1;let e=ENTR[0],bd=-1;for(let i=0;i<6;i++){const q=pick(ENTR),d=Math.hypot(q[0]-P.pos.x,q[1]-P.pos.z);if(d>bd){bd=d;e=q}}{const ze=RULE.zones&&zoneEntry();if(ze)e=ze}if(RULE.entry){const re=RULE.entry();if(re)e=re}
  const a=mkActor('h'+(AID++),o.look||(leader?(STG.boss.hidLook?pick(PEDK):STG.boss.look):pick(PEDK)),o.x!==undefined?o.x:e[0],o.z!==undefined?o.z:e[1]);
  const hp=o.hp||(leader?Math.round(STG.boss.hp*1.3)+(HARD?2:0):minion?2:o.look?2:3+(HARD?1:0));a.btype=leader?STG.boss.type:null;a.minion=!!minion;a.calls=0;
  a.quiet=!leader&&!minion&&quietPick();a.knifeCD=leader?1.5:0;a.kT=0;a.kSw=0;
@@ -1888,7 +1908,7 @@ function quietPick(){if(SID===1&&G.wave===0)return false;return Math.random()<Ma
 // bosses: no gun at close range -> they draw a blade (wind-up -> slash). Parry it at the right moment = 刃返し
 const dSlash=new THREE.Sprite(new THREE.SpriteMaterial({map:slashTex,color:0xffffff,transparent:true,depthTest:false,depthWrite:false,blending:THREE.AdditiveBlending}));dSlash.renderOrder=8;dSlash.visible=false;scene.add(dSlash);let dSlashT=0;
 const eSlash=new THREE.Sprite(new THREE.SpriteMaterial({map:slashTex,color:0xff5040,transparent:true,depthTest:false,depthWrite:false,blending:THREE.AdditiveBlending}));eSlash.renderOrder=7;eSlash.visible=false;scene.add(eSlash);let eSlashT=0;
-function startKnife(a){if(RULE.knife&&RULE.knife(a))return;a.zr=a.btype==='kashira'&&Math.random()<(a.ph2?.55:.4)?1:0;if(a.zr){pop('零距離……！','#ff6a4a',a.pos,115);S3.warn()}a.state='knife';a.k2=0;a.feint=a.btype==='disg'&&!a.hid;a.chD=null;
+function startKnife(a){if(RULE.knife&&RULE.knife(a))return;a.zr=0;   /* v4.01: 氷室's zero-range shot (unparryable) removed */a.state='knife';a.k2=0;a.feint=a.btype==='disg'&&!a.hid;a.chD=null;
  a.kT=a.kMax=(a.btype==='burst'?.55:a.btype==='deba'?.52:a.btype==='chief'?(a.ph2?.42:.5):a.btype==='hbr'||a.btype==='tetsu'?.5:a.btype==='kashira'?.55:.62*(a.btype==='dual'?.85:1))*(HARD?.85:1);a.rev=Math.max(a.rev,4);a.mimT=0;a.laser.visible=false;a.blk=false;
  if(!a.kn){a.kn=new THREE.Sprite(new THREE.SpriteMaterial({map:dosuTex,transparent:true,depthTest:false}));a.kn.center.set(.5,.22);a.kn.renderOrder=6;a.kn.visible=false;scene.add(a.kn)}
  if(a.btype==='smoke')smokeBehind(a);
@@ -1926,8 +1946,7 @@ function knifeStrike(a){if(a.zr){a.zr=0;zeroShot(a);return}
  if(P.guard&&P.guardT>.08&&guardFaces(a.pos.x-P.pos.x,a.pos.z-P.pos.z)){G.guards++;spark(P.pos.x+P.dir*.4,1.1,P.pos.z,14,0xffe0a0,4,.25);S3.hit();shake(.15);pop('ガキン！','#ffe0a0',P.pos,70);P.guardHit=.15;return}
  if(P.dashT>0){G.dodges++;comboUp();gain(120,'回避!',P.pos,'#80e6ff',60);return}
  if(P.inv>0)return;
- if(a.btype==='kashira'){const l=dist(a,P)||1;stepMove(P.pos,(P.pos.x-a.pos.x)/l*1.4,(P.pos.z-a.pos.z)/l*1.4,.3);boom(.9);pop('ドンッ！','#ffe0a0',P.pos,70)}
- hurt(a.btype==='kashira'?'blow':'knife')}
+ hurt('knife')}
 // v3.10 辰: kick (parry = 刃返し, dash = dodge, briefcase from the front = blocked), then he steps back and fires 2 quick shots
 function tatsuSpot(a){const M=MAPDEF;let best=null,bs=-1e9;for(let i=0;i<14;i++){const an=i/14*6.283,q=V3(a.pos.x+Math.cos(an)*6,0,a.pos.z+Math.sin(an)*6);q.x=clamp(q.x,M.px[0],M.px[1]);q.z=clamp(q.z,M.pz[0],M.pz[1]);pushOut(q,.4);
   const s=Math.hypot(q.x-P.pos.x,q.z-P.pos.z)-Math.hypot(q.x-a.pos.x,q.z-a.pos.z)*.15+(((q.x-a.pos.x)*(a.pos.x-P.pos.x)+(q.z-a.pos.z)*(a.pos.z-P.pos.z))>0?2:0);if(s>bs){bs=s;best=q}}return[best.x,best.z]}
@@ -1947,13 +1966,14 @@ function tetsuLurk(a,dh,dt){if(G.mode!=='play'||G.wclear)return false;if(a.tcT>0
  // between attacks he circles at about 3 m (he never fights from cover: he is not a hired gun)
  if(!a.orb||(a.orbT-=dt)<=0){a.orb=Math.random()<.5?1:-1;a.orbT=rnd(1.2,2.4)}const l=dh||1,ux=(a.pos.x-P.pos.x)/l,uz=(a.pos.z-P.pos.z)/l,R0=a.knifeCD>0?3.2:1.2,an=Math.atan2(uz,ux)+a.orb*.6,q=V3(P.pos.x+Math.cos(an)*R0,0,P.pos.z+Math.sin(an)*R0);pushOut(q,.4);
  walker(a,q.x,q.z,a.knifeCD>0?2.4:3.2,dt);a.rev=Math.max(a.rev,2);return true}
-function tatsuKick(a){const l=dist(a,P)||1,kx=(P.pos.x-a.pos.x)/l,kz=(P.pos.z-a.pos.z)/l;a.knifeCD=rnd(3,4)*(HARD?.8:1);a.gunT=0;S3.swish();
+function tatsuKick(a){const l=dist(a,P)||1,kx=(P.pos.x-a.pos.x)/l,kz=(P.pos.z-a.pos.z)/l;a.knifeCD=rnd(3,4)*(HARD?.8:1);a.gunT=0;S3.swish();   // v4.01: a knife slash (was a kick)
+ a.kSw=.18;eSlashT=.18;eSlash.position.set(a.pos.x+kx*.7,1.05,a.pos.z+kz*.7);eSlash.scale.setScalar(1.5);eSlash.material.rotation=a.dir>0?0:Math.PI;eSlash.visible=true;
  if(G.mode!=='play'||G.endT){a.state='cool';a.coolT=.6;return}
  if(l<=1.9){
   if(P.parryT>0){knifeParry(a);if(a.state!=='down')stun(a,1.4,'体勢を崩した');return}
   if(P.dashT>0){G.dodges++;comboUp();gain(120,'回避!',P.pos,'#80e6ff',60)}
-  else if(P.guard&&P.guardT>.08&&guardFaces(a.pos.x-P.pos.x,a.pos.z-P.pos.z)){G.guards++;spark(P.pos.x+P.dir*.4,1.1,P.pos.z,14,0xffe0a0,4,.25);S3.hit();shake(.15);pop('ドンッ！','#ffe0a0',P.pos,70);P.guardHit=.15;for(let i=0;i<2;i++){P.pos.x+=kx*.3;P.pos.z+=kz*.3;pushOut(P.pos,.3)}}
-  else if(!(P.inv>0)){for(let i=0;i<5;i++){P.pos.x+=kx*.44;P.pos.z+=kz*.44;pushOut(P.pos,.3)}P.stun=Math.max(P.stun,.3);shake(.25);S3.hit();pop('蹴り飛ばされた！','#ff8a6a',P.pos,80)}}
+  else if(P.guard&&P.guardT>.08&&guardFaces(a.pos.x-P.pos.x,a.pos.z-P.pos.z)){G.guards++;spark(P.pos.x+P.dir*.4,1.1,P.pos.z,14,0xffe0a0,4,.25);S3.hit();shake(.15);pop('ガキン！','#ffe0a0',P.pos,70);P.guardHit=.15;for(let i=0;i<2;i++){P.pos.x+=kx*.3;P.pos.z+=kz*.3;pushOut(P.pos,.3)}}
+  else if(!(P.inv>0)){for(let i=0;i<2;i++){P.pos.x+=kx*.3;P.pos.z+=kz*.3;pushOut(P.pos,.3)}shake(.25);hurt('knife')}}
  stepMove(a.pos,-kx*.8,-kz*.8,.3)
  a.state='lurk';a.lurkT=.6;a.flG=null;pop('へっ、あばよ！','#ffb070',a.pos,110)}
 function parryCut(a){P.parryT=0;spark((a.pos.x+P.pos.x)/2,1,(a.pos.z+P.pos.z)/2,26,0xffffff,6,.3);S3.parry(false);shake(.35);flash(.2);pop('パリィごと斬り捨てられた！','#ff5a4a',P.pos,95);hint('r_nopar');if(!(P.inv>0))hurt('knife')}
@@ -1992,7 +2012,7 @@ function dmg(a,n,how,stT,txt){if(a.state==='down')return false;
  stun(a,stT,txt);return false}
 // boss: master of disguise. After a hit he rushes to the nearest adult passer-by, touches him,
 // and in a puff of smoke becomes his exact double. Then the two walk off in different directions.
-const BLADE={dual:1,hbr:1,chief:1,smoke:1,disg:1,tetsu:1};
+const BLADE={dual:1,hbr:1,chief:1,smoke:1,disg:1,tetsu:1,burst:1,deba:1,kashira:1};   // v4.01: every boss fights up close with a blade
 const BSTEP={tetsu:['兄貴の教えっスよ！','甘いっス！'],kashira:['遅い','フン'],burst:['おっと！','近えんだよ！','へへっ、甘え'],smoke:['フッ……','遅い'],deba:['甘い！','見えとるわ'],dual:['近寄るな！','チッ'],disg:['ククッ……','おっと'],hbr:['寄るな！','わ、わっ！'],chief:['間合いを知れ、小僧','フン'],target:['おっと']};
 function bStepOK(a){return a.leader&&a.btype!=='sniper'&&G.mode==='play'&&!G.wclear&&!G.endT&&!(a.bsCD>0)&&!(a.mimT>0)&&!(a.btype==='disg'&&a.rev<=0)&&(G.t>=(a.pSt||0)||(a.prC||0)>=2)&&!/^(held|disg|flown|hostage|down|charge|bstep|snipe)$/.test(a.state)}
 function bPress(a){const ch=G.t-(a.prL||-9)<1.8;a.prL=G.t;if(!ch){a.prC=1;return false}a.prC=(a.prC||1)+1;
@@ -2005,11 +2025,11 @@ function bStep(a){const l=dist(a,P)||1,ux=(a.pos.x-P.pos.x)/l,uz=(a.pos.z-P.pos.
  for(let i=0;i<8;i++)emitSmoke(a.pos.x+rnd(-.3,.3),rnd(.05,.4),a.pos.z+rnd(-.3,.3));pop(pick(BSTEP[a.btype]||['フン']),'#c8dcff',a.pos,112);hint('r_bstep')}
 /* v3.95 parry made easier: the rings meet PAROFF s BEFORE the hit (it used to be the hit itself = always a hair late), wider window, milder spam penalty */
 const PAROFF=.15;
-function pWin(){const sp=(G.t-(P.lpT||-9)<.5&&!P.parryHit)||G.t-(P.lsT||-9)<.35;P.lpT=G.t;P.spN=sp?(P.spN||0)+1:0;if(P.spN>=3)hint('r_spam');return sp?.2:.45}
-function bGuard(a){const c=G.t-(a.gL||-9)<1.6?(a.gC||0):0;
- if(c>=2&&G.t>=(a.pSt||0)&&Math.random()<.45){a.gC=0;a.gL=-9;const l=dist(a,P)||1,ux=(a.pos.x-P.pos.x)/l,uz=(a.pos.z-P.pos.z)/l;
+function pWin(){const sp=(G.t-(P.prevPr||-9)<1&&!P.parryHit)||G.t-(P.lsT||-9)<.7;P.lpT=G.t;P.spN=sp?(P.spN||0)+1:0;if(P.spN>=3)hint('r_spam');if(P.mash){hint('r_mash');return .06}return sp?.12:.45}   // v4.00: a parry pressed within 1 s of a missed one or 0.7 s of a stab = short window (steady rhythm pressing no longer auto-parries)
+function bGuard(a){const c=G.t-(a.gL||-9)<1.6?(a.gC||0):0,m=!!P.mash;
+ if((c>=2||m)&&G.t>=(a.pSt||0)&&Math.random()<(m?.9:.45)){if(m)hint('r_mash');a.gC=0;a.gL=-9;const l=dist(a,P)||1,ux=(a.pos.x-P.pos.x)/l,uz=(a.pos.z-P.pos.z)/l;
   spark(a.pos.x-ux*.45,1.15,a.pos.z-uz*.45,16,0xffe0a0,4.5,.28);S3.hit();shake(.12);a.kSw=.18;a.hpShow=1.5;stepMove(P.pos,-ux*.5,-uz*.5,.3);
-  pop(a.btype==='deba'?'腕で受けた！':BLADE[a.btype]?'刃で受けた！':'銃身で受けた！','#c8dcff',a.pos,115);a.knifeCD=Math.min(a.knifeCD||9,.35);hint('r_bguard');return true}
+  pop(a.btype==='deba'?'出刃で受けた！':BLADE[a.btype]?'刃で受けた！':'銃身で受けた！','#c8dcff',a.pos,115);a.knifeCD=Math.min(a.knifeCD||9,.35);hint('r_bguard');return true}
  a.gC=c+1;a.gL=G.t;return false}
 function startDisguise(a){if(G.held===a)G.held=null;if(a.state==='disg')return;
  let tg=null,bd=7;for(const p of PEOPLE){if(p.flee||p.cut||!/^pd/.test(p.key)||p.key===a.key)continue;const d=dist(p,a);if(d<bd){bd=d;tg=p}}
@@ -2116,8 +2136,8 @@ function updHits(dt){
   else a.laser.visible=false;
   if(a.gunT>0&&a.state!=='down'){a.gunT-=dt;{const r=a.state==='knife'&&a.btype==='burst'&&a.kT<a.kMax*.45;a.gun.material.color.setRGB(1,r?.35:1,r?.35:1);if(a.btype==='kashira')a.gun.scale.set(1.0,.375,1);else if(r)a.gun.scale.set(.7,.53,1);else a.gun.scale.set(.62,.47,1)}if(a.btype==='kashira'){a.gun.material.map=a.dir>0?shgTexR:shgTexL;a.gun.center.set(a.dir>0?.3:.7,.42)}else{a.gun.material.map=a.dir>0?gunTexR:gunTexL;a.gun.center.set(a.dir>0?.25:.75,.38)}const h=handW(a,false,HW);if(a.btype==='sniper'){a.gun.position.set(a.rf.x+h.x-a.pos.x,a.rf.y+.2+h.y-a.pos.y,-15.15);a.gun.material.rotation=a.dir>0?-.7:.7}else a.gun.position.set(h.x,h.y,h.z);a.gun.visible=true}else a.gun.visible=false
   // the blade: raised and glinting during the wind-up, swung forward on the strike
-  if(a.kn){if(a.kSw>0)a.kSw-=dt;const kw=a.state==='knife'&&a.btype!=='burst'&&a.btype!=='deba';
-   if((kw||a.kSw>0)&&a.state!=='down'&&a.btype!=='burst'&&a.btype!=='deba'){const dr=a.dir,k=kw?1-a.kT/a.kMax:1,e=kw?0:1-a.kSw/.18;a.kn.material.rotation=kw?dr*(.9+k*.4):dr*(1.3-e*3);
+  if(a.kn){if(a.kSw>0)a.kSw-=dt;const kw=a.state==='knife';
+   if((kw||a.kSw>0)&&a.state!=='down'){const dr=a.dir,k=kw?1-a.kT/a.kMax:1,e=kw?0:1-a.kSw/.18;a.kn.material.rotation=kw?dr*(.9+k*.4):dr*(1.3-e*3);
     const ch=a.btype==='chief'?1.55:1,s=(kw?.8+(k>.7?Math.abs(Math.sin(G.t*40))*.12:0):.85)*ch*(a.sc||1);a.kn.scale.set(s,s,1);const h=handW(a,false,HW);a.kn.material.map=ch>1?(dr>0?katTex:katTexL):(dr>0?dosuTex:dosuTexL);a.kn.position.set(h.x,h.y,h.z);
     const r=kw&&k>.7;a.kn.material.color.setRGB(1,r?.55:1,r?.55:1);a.kn.visible=true}else a.kn.visible=false}}
  if(dSlashT>0){dSlashT-=dt;dSlash.material.opacity=Math.min(1,dSlashT/.2);dSlash.scale.setScalar(2.6+(.35-dSlashT)*2);if(dSlashT<=0)dSlash.visible=false}
@@ -2148,8 +2168,8 @@ function parry(b){const perf=P.parryAge<=.16;b.ref=true;const s=b.from;if(s&&s.p
  S3.parry(perf);spark(P.pos.x,1.1,P.pos.z,perf||b.bait?32:14,b.bait?0xffd84a:0x9feaff,b.bait?7:5);G.hs=b.bait?.16:perf?.12:.09;slowmo(.22,1);shake(b.bait?.3:.18);flash(b.bait?.45:perf?.35:.2);P.parryT=0;
  P.parryHit=true;startSwing(null,.12);
  if(b.grp)for(const o of BUL)if(o!==b&&o.grp===b.grp&&!o.ref&&!o.dead&&Math.hypot(o.x-P.pos.x,o.z-P.pos.z)<3.2){o.dead=1;const an=Math.atan2(o.dz,o.dx)+Math.PI+rnd(-1.3,1.3);o.dx=Math.cos(an);o.dz=Math.sin(an);o.sp=26;o.trav=0;o.max=rnd(2.5,4);o.m.rotation.y=-Math.atan2(o.dz,o.dx);bulRefLook(o.m)}}
-function hurt(kind){if(DEV&&DEV.nd){P.inv=1.4;S3.hit();pop('無敵（開発者）','#80e6ff',P.pos,70);return}P.hp--;P.inv=1.4;G.hitsTaken++;G.waveHits++;S3.hurt();comboBreak();shake(.5);const d=$('dmg');d.style.transition='none';d.style.opacity=1;requestAnimationFrame(()=>{d.style.transition='opacity .8s';d.style.opacity=0});pop(kind==='knife'?'斬られた！':kind==='blow'?'吹っ飛ばされた！':kind==='tackle'?'突き飛ばされた！':kind==='pb'?'撃たれた！':'被弾！','#ff5a4a',P.pos,70);
- if(P.hp<=0&&!G.endT){G.endT=1.8;G.clear=false;banner('ダウン……',kind==='blow'?(STG.boss&&STG.boss.type==='kashira'?'若頭の銃床に倒れた':'源の拳に倒れた'):kind==='knife'?'殺し屋の刃に倒れた':kind==='tackle'?'殺し屋の体当たりに倒れた':'殺し屋の弾に倒れた');S3.lose();slowmo(.25,1.5)}}
+function hurt(kind){if(DEV&&DEV.nd){P.inv=1.4;S3.hit();pop('無敵（開発者）','#80e6ff',P.pos,70);return}P.hp--;P.inv=1.4;G.hitsTaken++;G.waveHits++;S3.hurt();comboBreak();shake(.5);const d=$('dmg');d.style.transition='none';d.style.opacity=1;requestAnimationFrame(()=>{d.style.transition='opacity .8s';d.style.opacity=0});pop(kind==='knife'?'斬られた！':kind==='blow'?'深く斬られた！':kind==='tackle'?'突き飛ばされた！':kind==='pb'?'撃たれた！':'被弾！','#ff5a4a',P.pos,70);
+ if(P.hp<=0&&!G.endT){G.endT=1.8;G.clear=false;banner('ダウン……',kind==='blow'?'源の出刃に倒れた':kind==='knife'?'殺し屋の刃に倒れた':kind==='tackle'?'殺し屋の体当たりに倒れた':'殺し屋の弾に倒れた');S3.lose();slowmo(.25,1.5)}}
 function updBul(dt){for(let i=BUL.length-1;i>=0;i--){const b=BUL[i];let gone=false;const n=Math.ceil(b.sp*dt/.2);
   for(let k=0;k<n&&!gone;k++){const st=b.sp*dt/n;b.x+=b.dx*st;b.z+=b.dz*st;b.trav+=st;
    if(b.dead){}else if(!b.ref){
@@ -2191,7 +2211,7 @@ function updCover(dt){
  for(let i=WALLS.length-1;i>=0;i--){const w=WALLS[i];w.t-=dt;w.s.material.opacity=Math.min(1,w.t/.6);if(w.t<=0){scene.remove(w.s);const j=OBS.indexOf(w.o);if(j>=0)OBS.splice(j,1);WALLS.splice(i,1)}}}
 
 /* ---------- actions ---------- */
-function KLAB(a){if(!a)return'刃物！';const b=a.btype;return b==='burst'?'蹴り！':b==='deba'?'拳！':b==='smoke'?'背後から刃物！':b==='disg'&&a.feint?'フェイント注意':K2T[b]&&a.k2?'二の太刀！':b==='chief'?'居合！':'刃物！'}
+function KLAB(a){if(!a)return'刃物！';const b=a.btype;return b==='deba'?'出刃！':b==='smoke'?'背後から刃物！':b==='disg'&&a.feint?'フェイント注意':K2T[b]&&a.k2?'二の太刀！':b==='chief'?'居合！':'刃物！'}
 function threat(){let best=null;
  for(const b of BUL){if(b.ref)continue;const px=P.pos.x-b.x,pz=P.pos.z-b.z,al=px*b.dx+pz*b.dz;if(al<-.3)continue;if(Math.abs(px*b.dz-pz*b.dx)>.5)continue;const t=Math.max(0,al)/b.sp;if(!best||t<best.t)best={t,blk:false}}
  if(RULE.threat){const t=RULE.threat();if(t)best=t}
@@ -2225,13 +2245,16 @@ function stabHit(t){if(RULE.stab&&RULE.stab(t))return;
  S3.hit();spark(t.pos.x,1.2,t.pos.z,14,0xff5a4a,5);G.hs=.06;shake(.15);comboUp();gain(150,'',t.pos,'#ffd84a',40);pop('-1','#ff8a7a',t.pos,110);
  const wasHeld=t.state==='held';graze(t);
  if(!dmg(t,1,'stab',t.leader?.2:.55)){if(wasHeld&&!t.leader){G.held=t;t.state='held'}   // stabbing the shield keeps hold of him
-  else knock(t,1.6)}}
+  else if(!(t.leader&&t.state==='knife'))knock(t,1.6)}}   // v4.00: a boss in the middle of his attack is not pushed back (stabbing into it = trading blows)
 // pushed back by the stab: a short slide, so mashing at point-blank range stops working (step in again to strike)
 function knock(t,d){const l=dist(t,P)||1;t.kbX=(t.pos.x-P.pos.x)/l;t.kbZ=(t.pos.z-P.pos.z)/l;t.kbT=.24;t.kbD=d}
 function melee(t){P.lsT=G.t;P.dir=t.pos.x>=P.pos.x?1:-1;{const ld=dist(t,P);if(ld>1.05){const k=(ld-.95)/ld/.06;P.lgT=.06;P.lgV=[(t.pos.x-P.pos.x)*k,(t.pos.z-P.pos.z)*k]}}P.mcd=DOSU.cd;startSwing(t,DOSU.sw);hint('stab')}
 function throwHeld(){const h=G.held;G.held=null;let tg=null,bd=1e9;for(const o of HITS)if(o!==h&&o.state!=='down'){const d=dist(o,P);if(d<bd){bd=d;tg=o}}
  let dx=tg?tg.pos.x-h.pos.x:P.dir,dz=tg?tg.pos.z-h.pos.z:0;const L=Math.hypot(dx,dz)||1;h.state='flown';h.fT=Math.min(.6,(tg?bd:4)/11);h.fv=[dx/L*11,dz/L*11];S3.throw();pop('投げ飛ばし!','#ffb37a',h.pos,80)}
+function mashRec(){P.prevPr=P.curPr;P.curPr=G.t;P.prs=(P.prs||[]).filter(x=>G.t-x<.8);P.prs.push(G.t);P.mash=P.prs.length>=3}
 function actDown(){ac();if(TALK){talkTap();return}if(G.paused)return;if(G.mode!=='play'||P.stun>0||G.endT)return;if(P.guard){pop('トランクを構え中','#ccc',P.pos,70);return}
+ /* v4.00 mashing check: 3+ presses within 0.8 s = mashing -> bosses read it (guard 90%) and the parry window shrinks to 0.06 s */
+ mashRec();
  const th=threat(),t=meleeTarget(),imm=th&&!th.blk&&th.t<.3&&(th.k||th.a!==t);
  if(t&&!imm&&P.mcd<=0&&!(P.swT>0)){melee(t);return}
  if(P.pcd>0)return;P.parryT=pWin();P.parryAge=0;P.pcd=.45;P.whiffT=.36;P.parryHit=false;
@@ -2285,7 +2308,7 @@ $('gl').addEventListener('pointerdown',e=>{ac();if(G.mode!=='play')return;if(e.p
 // The parry window opens the moment the finger lands (so waiting for the release costs no time);
 // the ドス only swings (and can whiff into a passer-by) once the tap is confirmed on release.
 const RT={id:null,mode:'',h:0};
-function rtDown(e){if(TALK){RT.id=-99;talkTap();return}RT.id=e.pointerId;RT.x0=e.clientX;RT.y0=e.clientY;RT.t0=performance.now();RT.mode='tap';RT.armed=false;tguideOff();
+function rtDown(e){if(TALK){RT.id=-99;talkTap();return}RT.id=e.pointerId;RT.x0=e.clientX;RT.y0=e.clientY;RT.t0=performance.now();RT.mode='tap';RT.armed=false;tguideOff();if(G.mode==='play'&&!G.paused&&!G.endT)mashRec();
  if(G.mode==='play'&&!G.paused&&!G.endT&&P.stun<=0&&!P.guard&&P.pcd<=0&&!(P.parryT>0)){P.parryT=pWin();P.parryAge=0;P.parryHit=false;RT.armed=true}
  clearTimeout(RT.h);const id=e.pointerId;RT.h=setTimeout(()=>{if(RT.id===id&&RT.mode==='tap'){RT.mode='guard';if(RT.armed&&!P.parryHit){P.parryT=0;P.lpT=-9}guardOn()}},200)}
 function rtCancelArm(){if(RT.armed&&!P.parryHit){P.parryT=0;P.lpT=-9}RT.armed=false}
@@ -2827,7 +2850,7 @@ RULES.market={
    for(let k=0;k<4;k++)add(new THREE.BoxGeometry(.56,.3,.42),k%2?'#f2f4f6':'#e6eef2',-.6+(k>1?.6:0)*.0-(k>1?0:0),.75+(k>1?.31:0),k%2?.23:-.23);
    g.position.set(200,0,0);scene.add(g);
    const dr=new THREE.Sprite(new THREE.SpriteMaterial({map:artTex(DL,dk,0,false),transparent:true,alphaTest:.05}));dr.center.set(.5,0);dr.scale.set(1.36,2.04,1);dr.visible=false;scene.add(dr);
-   const o={x0:300,x1:301,z0:300,z1:301};OBS.push(o);this.T.push({g,dr,o,on:false,x:200,z:0,v:0,dir:1,wt:1+i*3.5,lane:i%2})}},
+   const o={x0:300,x1:301,z0:300,z1:301,dyn:1};OBS.push(o);this.T.push({g,dr,o,on:false,x:200,z:0,v:0,dir:1,wt:1+i*3.5,lane:i%2})}},
  spot(){if(!this.bell||(this.bT%30)>16)return plazaPt();for(let i=0;i<20;i++){const an=Math.random()*6.283,rr=rnd(1.4,4.2),p=V3(2+Math.cos(an)*rr,0,-.6+Math.sin(an)*rr*.7);pushOut(p,.35);if(Math.hypot(p.x-2,p.z+.6)<5)return p}return plazaPt()},
  gather(){bellSnd();pop('カランカラン！ セリが始まる','#ffe08a',P.pos,110);for(const a of PEOPLE)if(!a.flee&&!a.hold&&!(a.fout>0)&&Math.random()<.85){a.st='toSpot';a.wt=0;const q=this.spot();a.goal=[q.x,q.z]}},
  scene(i,W){if(W.ev==='bell'){this.bell=true;this.bT=0;this.gather();hint('r_bell')}else this.bell=false},
@@ -2844,18 +2867,18 @@ RULES.market={
  // v3.53 出刃の雨: every 3rd throw of 出刃の源 is a volley -- 6 (本気 7) cleavers lobbed high one after another at where the hero stands.
  // A red circle marks each landing spot and fills up until the blade comes down (~0.95 s). Step out of it or dash; guard/parry do nothing
  // (it falls from above). Passers-by under a circle notice it and get away.
- // v3.60 出刃の源 = bare-handed fighting expert up close: 正拳突き then 回し蹴り. A clean hit = 2 damage and the hero is sent flying ~3.5 m;
+ // v3.60 出刃の源 up close (v4.01: with his 出刃包丁, 袈裟斬り then 横薙ぎ; was 正拳突き then 回し蹴り). A clean hit = 2 damage and the hero is sent flying ~3.5 m;
  // dash = dodge, parry = the ドス cuts his arm (崩し), briefcase from the front = blocked but shoved back
  debaStrike(a){const k=a.dk||0,l=dist(a,P)||1,ux=(P.pos.x-a.pos.x)/l,uz=(P.pos.z-a.pos.z)/l;if(l>1)stepMove(a.pos,ux*.5,uz*.5,.3);a.dir=ux>=0?1:-1;
   a.kSw=.18;eSlashT=.2;eSlash.position.set(a.pos.x+ux*.8,1.1,a.pos.z+uz*.8);eSlash.scale.setScalar(2.2);eSlash.material.rotation=(a.dir>0?0:Math.PI)+(k?-.6:.4)*a.dir;eSlash.visible=true;S3.swish();shake(.12);
-  pop(k?'回し蹴り！':'正拳突き！','#ff8a6a',a.pos,120);
+  pop(k?'出刃・横薙ぎ！':'出刃・袈裟斬り！','#ff8a6a',a.pos,120);
   if(k===0){a.dk=1;a.state='knife';a.kT=a.kMax=.4*(HARD?.85:1)}else{a.dk=0;a.state='cool';a.coolT=.9;a.knifeCD=rnd(1.6,2.4)*(HARD?.8:1)}
   if(dist(a,P)>2.1||G.mode!=='play'||G.endT)return;
   if(P.parryT>0){a.dk=0;knifeParry(a);return}
   if(P.dashT>0){G.dodges++;comboUp();gain(120,'回避!',P.pos,'#80e6ff',60);return}
-  if(P.guard&&P.guardT>.08&&guardFaces(a.pos.x-P.pos.x,a.pos.z-P.pos.z)){G.guards++;spark(P.pos.x+P.dir*.4,1.1,P.pos.z,16,0xffe0a0,4,.25);S3.hit();pop('ドンッ！ 重い…','#ffe0a0',P.pos,70);boom(.6);P.guardHit=.2;this.fly(ux,uz,.4);return}
+  if(P.guard&&P.guardT>.08&&guardFaces(a.pos.x-P.pos.x,a.pos.z-P.pos.z)){G.guards++;spark(P.pos.x+P.dir*.4,1.1,P.pos.z,16,0xffe0a0,4,.25);S3.hit();pop('ガキン！ 重い…','#ffe0a0',P.pos,70);boom(.6);P.guardHit=.2;this.fly(ux,uz,.4);return}
   if(P.inv>0)return;
-  this.fly(ux,uz,1);boom(1.3);S3.hit();pop('ドンッ！','#ffffff',V3((a.pos.x+P.pos.x)/2,0,(a.pos.z+P.pos.z)/2),135);G.hs=Math.max(G.hs||0,.1);if(P.hp>1&&!(DEV&&DEV.nd))P.hp--;hurt('blow')},   // v3.61: a heavy thud + big ドンッ！ so the flight reads
+  this.fly(ux,uz,.45);boom(.9);S3.hit();pop('ザンッ！','#ffffff',V3((a.pos.x+P.pos.x)/2,0,(a.pos.z+P.pos.z)/2),135);G.hs=Math.max(G.hs||0,.1);if(P.hp>1&&!(DEV&&DEV.nd))P.hp--;hurt('blow')},   // v3.61: a heavy thud + big ドンッ！ so the flight reads
  fly(ux,uz,m){P.flyT=.38;P.flyV=[ux*9.5*m,uz*9.5*m];P.stun=Math.max(P.stun||0,m>.5?.7:.35);spark(P.pos.x,1.1,P.pos.z,m>.5?24:12,0xffffff,6,.3);shake(m>.5?.45:.22)},
  // v3.60 源 is drawn 1.2x (standing), his body on the ground 1.1x
  spawned(a){if(!a.leader||a.btype!=='deba')return;a.sc=1.2;a.lsc=1.1;a.spr.scale.set(1.36*a.sc,2.04*a.sc,1);a.sh.scale.setScalar(a.sc)},
@@ -2889,7 +2912,7 @@ function snPop(txt,col,off,a){const q=a&&a.rf,T=q?V3(q.x,q.y+.2,q.z):V3(2,11.2,-
 RULES.cross={green:true,t:20,
  init(){this.sns=[];hint('r_cross');
   for(let i=0;i<5;i++){const tx=i===2||i===4,g=kCar(tx?'#e0b020':pick(['#e8e8ea','#c03030','#2a4a8a','#2a2a30','#5a7a5a','#9aa0a8']),tx?'taxi':'');const hl=g.userData.hl;g.position.set(200,0,0);scene.add(g);
-   const o={x0:300,x1:301,z0:300,z1:301};OBS.push(o);CARS.push({g,o,on:false,x:200,z:0,v:0,dir:1,hl})}},
+   const o={x0:300,x1:301,z0:300,z1:301,dyn:1};OBS.push(o);CARS.push({g,o,on:false,x:200,z:0,v:0,dir:1,hl})}},
  setSig(g){this.green=g;this.t=g?20:14;for(const m of MAPDEF.sig)m.color.setHex(g?0x30ff70:0xff3030);pop(g?'歩行者信号：青':'歩行者信号：赤','#'+(g?'7dffa0':'ff7a6a'),P.pos,105);
   for(const a of PEOPLE){a.clr=0;if(g){if(a.sp0){a.sp=a.sp0;a.sp0=0}a.hold=0}}if(!g){this.ct=1.6;this.lane=0}},
  spot(){const M=MAPDEF;for(let i=0;i<20;i++){const p=plazaPt();if(!M.road(p.x,p.z))return p}return plazaPt()},
@@ -3379,7 +3402,7 @@ const RULE=RULES[STG.rule]||{};
 if(TOUCH){document.querySelectorAll('.ts').forEach(e=>e.style.display='none');$('keysPC').classList.add('hide');$('keysSP').classList.remove('hide');$('rotNote').classList.remove('hide');document.querySelectorAll('.kPC').forEach(e=>e.classList.add('hide'));document.querySelectorAll('.kSP').forEach(e=>e.classList.remove('hide'))}
 for(let i=0;i<G.crowd;i++)spawnPed(true);
 function tguideOff(){const g=$('tguide');if(!g.classList.contains('hide')){g.classList.add('hide');try{localStorage.setItem('sr_tg','1')}catch(e){}}}
-function beginPlay(){ac();if(TOUCH&&!localStorage.getItem('sr_tg')){$('tguide').classList.remove('hide');setTimeout(tguideOff,3500)}['title','selO','introO'].forEach(i=>$(i).classList.add('hide'));['hudL','hudC','hudR'].forEach(i=>$(i).classList.remove('hide'));if(TOUCH)$('pad').classList.remove('hide');
+function beginPlay(){ac();G.warmQ=1;if(TOUCH&&!localStorage.getItem('sr_tg')){$('tguide').classList.remove('hide');setTimeout(tguideOff,3500)}['title','selO','introO'].forEach(i=>$(i).classList.add('hide'));['hudL','hudC','hudR'].forEach(i=>$(i).classList.remove('hide'));if(TOUCH)$('pad').classList.remove('hide');
  G.mode='play';G.cont=(GO&&GO.cont)||0;G.score=(GO&&GO.score)||0;P.pos.set(MAPDEF.start[0],0,MAPDEF.start[1]);if(RULE.init)RULE.init();for(const a of PEOPLE)if(Math.hypot(a.pos.x-P.pos.x,a.pos.z-P.pos.z)<1.2){a.pos.x+=1.5}
  const sr=$('stRule');if(sr)sr.innerHTML='<b>'+STG.tag+'</b>：'+STG.ruleTxt;
  startWave((GO&&GO.act)||0);if(!RULE.noItems)spawnItem(true);
@@ -3463,15 +3486,25 @@ let last=0,LOOP_ERR=0;
 // all the round floor shadows of people are drawn in ONE instanced draw call instead of one call each (~90 fewer per frame)
 const SHI=new THREE.InstancedMesh(new THREE.PlaneGeometry(1.15,.7),shadowMat,320);SHI.frustumCulled=false;SHI.count=0;scene.add(SHI);
 const SHL=[];
-function rend(){if(RULE.preRend)RULE.preRend();fadeWalls(1/60);bossFx();SHL.length=0;let n=0;for(const o of scene.children)if(o.material===shadowMat&&o!==SHI&&o.visible&&n<320){o.updateMatrix();SHI.setMatrixAt(n++,o.matrix);o.visible=false;SHL.push(o)}
- SHI.count=n;SHI.instanceMatrix.needsUpdate=true;R.render(scene,cam);if(RULE.pip){RULE.pip();pipFlush()}for(const o of SHL)o.visible=true}
+/* v4.02 shader warm-up: compiling a material's shader the first time it is DRAWN froze phones for an instant (e.g. the snipers' sight line on their
+   first aim, a new effect on the first shot). After a stage starts and after every spawn, compile everything in the scene ahead of time
+   (hidden objects too), plus the shared bullet / thrown-knife materials. */
+let WARMG=null;
+function shaderWarm(){try{if(!WARMG){WARMG=new THREE.Group();WARMG.visible=false;for(const m of [BMAT_E,BMAT_R,KMAT,KMAT_R])WARMG.add(new THREE.Mesh(BGEO,m));scene.add(WARMG);if(RULE.pip){const q=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.ShaderMaterial({uniforms:{map:{value:new THREE.Texture()}},vertexShader:PIPQV,fragmentShader:PIPQF,depthTest:false,depthWrite:false}));q.visible=false;PIP.sc.add(q);R.compile(PIP.sc,PIP.cam)}}R.compile(scene,cam)}catch(e){}}
+function rend(){if(G.warmQ){G.warmQ=0;shaderWarm()}if(RULE.preRend)RULE.preRend();fadeWalls(1/60);bossFx();SHL.length=0;let n=0;for(const o of scene.children)if(o.material===shadowMat&&o!==SHI&&o.visible&&n<320){o.updateMatrix();SHI.setMatrixAt(n++,o.matrix);o.visible=false;SHL.push(o)}
+ SHI.count=n;SHI.instanceMatrix.needsUpdate=true;R.render(scene,cam);if(RULE.pip){PIP.fr++;RULE.pip();pipFlush()}for(const o of SHL)o.visible=true}
 // v3.90 sniper wipes: rendered off-screen into their own textures, then pasted over the frame as flat quads.
 // (They used to be drawn straight onto the screen with viewport+scissor -- on Galaxy phones that made the whole picture flicker every other frame.)
-const PIP={rt:[],q:[],sc:new THREE.Scene(),cam:new THREE.OrthographicCamera(0,1,1,0,-1,1),used:false};
-function pipDraw(k,pc,x,y,pw,ph){const pr=R.getPixelRatio(),w=Math.max(1,Math.round(pw*pr)),h=Math.max(1,Math.round(ph*pr));let rt=PIP.rt[k];
- if(!rt){rt=PIP.rt[k]=new THREE.WebGLRenderTarget(w,h);const m=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:rt.texture,depthTest:false,depthWrite:false,fog:false}));m.frustumCulled=false;PIP.q[k]=m;PIP.sc.add(m)}
- else if(rt.width!==w||rt.height!==h)rt.setSize(w,h);
- R.setRenderTarget(rt);R.render(scene,pc);R.setRenderTarget(null);
+const PIP={rt:[],q:[],sc:new THREE.Scene(),cam:new THREE.OrthographicCamera(0,1,1,0,-1,1),used:false,fr:0};
+/* v4.02 perf: (1) the wipe targets pass for sRGB output (isXRRenderTarget + sRGB flag set after allocation), so every material keeps the SAME shader
+   as on screen -- before, the first wipe compiled a second copy of every shader (multi-second freeze when the snipers appeared) and each frame switched
+   programs back and forth; the stored bytes are already sRGB, so the quad is a plain pass-through shader. (2) target size in 64-px steps, at most
+   1 px per CSS px, no resizing every frame while the wipe grows. (3) each wipe is redrawn every other frame (wipes alternate), the picture in between is kept. */
+const PIPQV='varying vec2 vU;void main(){vU=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',PIPQF='uniform sampler2D map;varying vec2 vU;void main(){gl_FragColor=texture2D(map,vU);}';
+function pipDraw(k,pc,x,y,pw,ph){const pr=Math.min(1,R.getPixelRatio()),w=Math.max(64,Math.ceil(pw*pr/64)*64),h=Math.max(16,Math.round(w*ph/pw));let rt=PIP.rt[k],fresh=false;
+ if(!rt){rt=PIP.rt[k]=new THREE.WebGLRenderTarget(w,h);rt.isXRRenderTarget=true;const m=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.ShaderMaterial({uniforms:{map:{value:rt.texture}},vertexShader:PIPQV,fragmentShader:PIPQF,depthTest:false,depthWrite:false}));m.frustumCulled=false;PIP.q[k]=m;PIP.sc.add(m);fresh=true}
+ else if(rt.width!==w||rt.height!==h){rt.setSize(w,h);fresh=true}
+ if(fresh||((PIP.fr+k)&1)===0){rt.texture.encoding=THREE.LinearEncoding;R.setRenderTarget(rt);rt.texture.encoding=THREE.sRGBEncoding;R.render(scene,pc);R.setRenderTarget(null)}
  const m=PIP.q[k];m.visible=true;m.position.set(x+pw/2,y+ph/2,0);m.scale.set(pw,ph,1);PIP.used=true}
 function pipFlush(){if(!PIP.used)return;PIP.used=false;const v=R.getSize(new THREE.Vector2());const c=PIP.cam;c.left=0;c.right=v.x;c.top=v.y;c.bottom=0;c.updateProjectionMatrix();
  const ac=R.autoClear;R.autoClear=false;R.render(PIP.sc,c);R.autoClear=ac;for(const m of PIP.q)if(m)m.visible=false}
