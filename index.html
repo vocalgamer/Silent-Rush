@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>サイレント・ラッシュ v4.02</title>
+<title>サイレント・ラッシュ v4.03</title>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:#111;font-family:"BIZ UDPGothic","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;color:#fff;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -200,7 +200,7 @@ addEventListener('scroll',function(){if(scrollX||scrollY)scrollTo(0,0)},{passive
 <div id="title" class="over"><div class="tbox sbox"><div class="scr">
  <div class="logo">サイレント・ラッシュ</div>
  <div class="sub">ドス一本で、殺し屋を止めろ</div>
- <div class="ver">v4.02 ／ 全12ステージ</div>
+ <div class="ver">v4.03 ／ 全12ステージ</div>
  <div class="desc"><div class="dh">ストーリー</div><p>妻が死に、俺は組を抜けた。<br>今日から食品メーカーの新人営業マンだ。<br>だが二週間前に死んだ白狼会の会長──<br>その<b>殺しの濡れ衣</b>を、俺は着せられている。<br>会は<b>殺し屋たち</b>を街に放った。</p>
  <div class="dh">遊び方</div><p>殺し屋は人混みにまぎれ、<br><b>サイレンサー付きの銃</b>で狙ってくる。<br>武器は懐に隠した<b>ドス</b>一本。</p>
  <p>殺し屋は<b>射線に人や物があると撃てない</b>。<br>陰から出て<b>わざと撃たせ</b>、<br><b>パリィで跳ね返せ</b>。</p>
@@ -226,7 +226,7 @@ addEventListener('scroll',function(){if(scrollX||scrollY)scrollTo(0,0)},{passive
   <li>ライフは5。回復：🩹絆創膏 +1　🧃栄養ドリンク +2　<img id="mKit" class="mic" alt="">救急セット +4（満タンでは拾わない）</li>
   <li>近くでは撃たずに通行人のふりをする殺し屋もいる</li>
   <li>場面ごとに目標がある（全滅・次の部屋へ・終点に着く など）。最後の場面で手下を倒すとボス登場。ボスは近づくと<b>得意の接近技</b>（斬りかかる瞬間にパリィ＝刃返し）</li>
-  <li>ボスを続けて刺すと、ときどき<b>武器で受け止められる</b>。跳ね返した弾も、ボスは<b>ときどき横や後ろへ弾く</b>（ボスは無傷）。ボスは接近戦で押し込まれると<b>飛び退いて間合いを取り</b>、離れた所から反撃してくる（パリィで崩した直後も、2回続けて刺すと逃げられる）。連打より、攻撃の後の隙やパリィで崩した直後に刺せ。出刃の源の必殺<b>「出刃の雨」</b>は、地面の赤い円の外へ逃げる（ダッシュでも可）</li>
+  <li>ボスを続けて刺すと、ときどき<b>武器で受け止められる</b>。跳ね返した弾も、ボスは<b>ときどき横や後ろへ弾く</b>（ボスは無傷）。<b>銃を使うボスは撃つとすぐ横へ動く</b>ので、跳ね返した弾は当たりにくい（壁際に追い詰めるか刺す。双子の狙撃手は屋上から動かない）。ボスは接近戦で押し込まれると<b>飛び退いて間合いを取り</b>、離れた所から反撃してくる（パリィで崩した直後も、2回続けて刺すと逃げられる）。連打より、攻撃の後の隙やパリィで崩した直後に刺せ。出刃の源の必殺<b>「出刃の雨」</b>は、地面の赤い円の外へ逃げる（ダッシュでも可）</li>
   <li>接近技：辰＝近づくと全力で逃げる（追い詰めるとナイフで切り払って逃げる）／蛇目＝離れた所から煙に消えて背後に現れ斬る（構え中は刺しても効かない）／源＝出刃包丁の二連斬り（袈裟斬り→横薙ぎ。重い刃で2ダメージ）／鴉＝二段斬り／千面＝通行人の姿でいきなり抜き打ち。化けている間は近づいても正体を見せず、背中を見せると斬る（1太刀目はフェイント）／灰原＝二段突き・社員を人質にとる（回り込んで横か背中から刺す）／会長＝居合の二段斬り（間合いが広い）・円月斬り（足元の赤い輪の中を一周斬る）・真空斬り（離れた所へ飛ぶ青白い三日月の斬撃、パリィで返せる）・弧月斬り（回る橙色の斬撃が半円を描いて回り込んでくる。引きつけてダッシュで振り切る）・跳弾を斬り払う・斬られると必ず飛びのく・本気になると抜刀突進（一気に詰めて一・二・三の三段斬り）、<b>パリィごと斬り捨てる</b>（跳ね返した弾も必ず斬り払う。攻撃の後の隙に刺す）</li></ul></div>
 </div><div class="brow"><div class="zrow">ズーム <input type="range" id="zoomR" min="1" max="3" step="0.05"> <span id="zoomV"></span></div>
   <div class="pbtn"><button class="btn" id="bResume">つづける</button>　<button class="btn sub2" id="bQuit">ステージ選択へ</button></div></div></div></div>
@@ -1609,7 +1609,7 @@ const STAGES=[null,
   scenes:[[3,46,'営業部','エレベーターを降りた。社員にまぎれた刺客を探せ',{goal:[24,6.4],glab:'コールセンター →'}],[4,44,'コールセンター','電話の呼び出し音で銃声が聞こえにくい',{ev:'call',goal:[16,-11.8],glab:'物流管理部 →'}],[4,46,'物流管理部','昼休みのチャイム。社員が一斉にエレベーターへ向かう',{ev:'lunch',goal:[-13.5,-11.8],glab:'社長室 →'}],[2,42,'社長室','手下を倒すと本部長・灰原が出てくる',{lead:1}]]},
  {name:'白狼会 本家',time:'午後 15:30',rule:'honke',intro:[["se", "shishi"], "金庫の帳簿では、火事の後も会長の実印で金が動いていた。", "お別れの会の段取り表もあった。読経の僧侶は、会長が生前に自分で指名した、ありもしない寺の住職だ。", "その前に、本家で若頭の氷室が待っている。", "掟を曲げない人だ──俺を補佐に引き上げてくれた人でもある。"],
   tag:'お別れの会の支度',ruleTxt:'今夜のお別れの会の支度で、業者が花輪・供花・受付セット・芳名録・返礼品・折詰弁当・仕出し料理・ビールケース・酒樽を運び込んでいる。花輪やビールケースなど大きな荷物を運ぶ業者は、大きな動く遮蔽物。刺客も荷物を抱えて化けている──荷物を落とした者が撃ってくる。若頭が出てくると、堅気の業者はみんな門の外へ出される',
-  boss:{name:'白狼会 若頭 氷室',look:'him',hp:16,type:'kashira',tip:'白狼会のナンバー2。二連の散弾銃で扇形に5発を2回続けて撃ち、そのあと装填。撃ち返した弾はたいていかわす──装填中なら当たる。近づくとドスで突いてくる。体力が半分を切ると本気（7発・装填が速い）',melee:'ドスの突き',appear:'母屋から、若頭・氷室が出てきた！'},aim:.88,
+  boss:{name:'白狼会 若頭 氷室',look:'him',hp:16,type:'kashira',tip:'白狼会のナンバー2。二連の散弾銃で扇形に5発を2回続けて撃ち、そのあと装填。撃つたびに横へ動き、撃ち返した弾はたいていかわす──装填中に近づいて刺せ。近づくとドスで突いてくる。体力が半分を切ると本気（7発・装填が速い）',melee:'ドスの突き',appear:'母屋から、若頭・氷室が出てきた！'},aim:.88,
   talk:{now:1,pre:[['氷室','堅気の衆は、外へ出てもらえ。……ここから先は身内の話だ'],['俺','カシラ。会長は生きてます'],['氷室','……棺の中の仏さんは、焼けて顔も分からなかった。それでも警察は、会長だと言った'],['氷室','……だが、お前がそう言うなら、何かあるんだろう'],['氷室','しかしな、会長殺しの疑いがかかった者が本家の門をくぐったら、若頭として見逃すわけにはいかねえ。それが掟だ'],['俺','わかってます。あんたは、そういう人だ'],['氷室','……すまねえな。──行くぞ']],post:[['氷室','……強くなったな。……いや、昔からか'],['氷室','行け。お別れの会はホテルだ。会長が生きてるなら、その目で確かめてこい。……俺が通したんじゃねえ。俺が負けたんだ'],['俺','……カシラ。お世話になりました']]},
   scenes:[[3,36,'表門','お別れの会の支度で、仕出し屋や花屋が出入りしている'],[3,40,'中庭','花輪や酒樽を運ぶ業者は、大きな動く遮蔽物になる',{ev:'carry'}],[2,32,'母屋の前','手下を倒すと若頭・氷室が来る',{lead:1}]]},
  {name:'ホテル灰ヶ浜 鳳凰の間',time:'夜 19:00',rule:'party',intro:[["se", "moku"], "帳簿は真柴に託した。", "真柴：「十年前の続きを、書かせてもらう」", "今夜は「狼谷会長 お別れの会」。", "白い菊に囲まれた祭壇の前で、見知らぬ僧侶が経をあげている。", "招待客にまぎれた殺し屋を片づけて、祭壇へ向かう。"],
@@ -1659,10 +1659,10 @@ const HINT={
  disguise:'ボスが通行人に触れて、そっくりに化けた！ どちらが本物か分からない。間違えて切ると民間人を傷つける',
  bait:'誘いパリィ！ わざと陰から出て撃たせ、跳ね返すと大ダメージ＆高得点',
  lost:'時間がたつと、殺し屋はまた人混みにまぎれる',
- b_burst:'早撃ちの辰は逃げ回りながら3連射してくる。足がめちゃくちゃ速い──ダッシュで追い詰めて刺せ。撃ってきたら1発ずつ輪が重なる瞬間にパリィ',
+ b_burst:'早撃ちの辰は逃げ回りながら3連射してくる。足がめちゃくちゃ速い──ダッシュで追い詰めて刺せ。撃つたびに横へ跳ぶので、跳ね返した弾はまず当たらない',
  b_smoke:'煙幕の蛇目は、攻撃されると煙幕を張って消える。煙の中は射線が通らない──晴れた瞬間に注意',
  b_deba:'出刃の源は離れると出刃包丁を投げてくる。人の頭上を越えるので、人混みに隠れても防げない！ パリィで投げ返すか、トランクで受けろ。近づけば素手の格闘──一撃が重い',
- b_dual:'二丁の鴉は狙いが速く、2連射してくる。1発目を返しても2発目に気をつけろ',
+ b_dual:'二丁の鴉は狙いが速く、2連射してくる。撃つたびに横へ動くので、跳ね返した弾は当たりにくい──近づいて刺せ',
  b_disg:'千面は普通の通行人の姿で近づき、いきなりドスで抜き打ちしてくる。斬られると近くの客に触れて、そっくりに化ける。化けている間は近づいても正体を見せない──背中を見せると斬りかかってくる。間違えて切ると民間人を傷つける',
  quiet:'近づくと撃つのをやめ、通行人のふりをする殺し屋もいる。離れた所で撃たせて正体を見抜け',
  knife:'ボスは近づくと得意の接近技を使う！ 輪が重なる瞬間にパリィで「刃返し」。ダッシュやトランクでも防げる',
@@ -1684,9 +1684,10 @@ const HINT={
  r_goal:'点滅する緑の矢印の方へ進め！ 緑の案内表示に着けば次へ',
  r_cross:'スクランブル交差点：青信号で人が一斉に渡る。赤信号では人は歩道で待ち、車道を車が走る。車は動く遮蔽物になる',
  r_sniper:'双子の狙撃手は刺せない。撃たせてパリィで跳ね返し、撃ち落とせ（左上のワイプ＝兄、右上のワイプ＝弟の屋上。枠が赤く点滅＝そいつが狙っている）',
+ r_gmove:'銃を使うボスは撃つとすぐ横へ動く。跳ね返した弾は当たりにくい──壁際に追い詰めるか、近づいて刺せ',
  r_mash:'連打は見切られる！ ボスは刃や腕で受け止め、パリィもほぼ効かなくなる。攻撃の後の隙やパリィの後に、1回ずつ刺せ',
  r_spam:'パリィの連打は精度が落ちる（空振りや刺した直後に押したパリィは受けられる時間が短い）。輪が重なる瞬間に1回だけ押せ',
- r_hdodge:'若頭は撃ち返した弾をかわす。2発撃ったあとの「装填……」の間に返した弾は当たる',
+ r_hdodge:'若頭は撃ち返した弾をかわす。撃つたびに横へ動き、2発撃つと「装填……」で立ち止まる──その間に近づいて刺せ',
  r_grave:'灰ヶ浜霊園：墓石の列は弾をさえぎる。墓参りの人は墓の前で立ち止まって手を合わせる',
  r_gsnipe:'霊園の外、四隅の高い所から狙撃手！ 画面の四隅のワイプに映り、赤く点滅したら狙っている。赤い線が通ると撃ってくる。墓石・人・お線香の煙の陰で線を切り、撃たせてパリィで返せ（刺せない）',
  r_incense:'お線香の煙が漂う墓の前は、射線が通らない。煙の陰に入れば撃たれない',
@@ -1694,7 +1695,7 @@ const HINT={
  r_carry:'花輪や酒樽を運ぶ業者は大きな動く遮蔽物。陰から陰へ移れ',
  b_tetsu:'子分・鉄二：ドス一本。離れると一直線に突進してくる（ダッシュでかわせば、よろけて隙だらけ。輪が重なる瞬間にパリィでも返せる）。近づくと三段突き',
  k_tetsu:'鉄二の突き！ 輪が重なる瞬間にパリィ。三段まで続く',
- b_kashira:'若頭・氷室：二連の散弾銃で2発続けて撃ち、そのあと装填する。撃ち返した弾はたいていかわされる──2発目を返して、装填中に当てろ。近づくとドスで突いてくる（パリィで刃返しできる）',
+ b_kashira:'若頭・氷室：二連の散弾銃で2発続けて撃ち、撃つたびに横へ動く。撃ち返した弾はたいていかわされる──そのあとの装填中に近づいて刺せ。近づくとドスで突いてくる（パリィで刃返しできる）',
  k_kashira:'ドスの突き！ 輪が重なる瞬間にパリィで刃返し。トランクやダッシュでも防げる',
  r_twin:'片割れを倒した。残った方は怒って狙いが速くなる。赤い線に集中しろ',
  r_bstep:'ボスは接近戦で押し込まれると飛び退いて間合いを取り、離れた所から反撃してくる。連打は効かない──パリィで崩してから刺せ',
@@ -2017,6 +2018,12 @@ const BSTEP={tetsu:['兄貴の教えっスよ！','甘いっス！'],kashira:['�
 function bStepOK(a){return a.leader&&a.btype!=='sniper'&&G.mode==='play'&&!G.wclear&&!G.endT&&!(a.bsCD>0)&&!(a.mimT>0)&&!(a.btype==='disg'&&a.rev<=0)&&(G.t>=(a.pSt||0)||(a.prC||0)>=2)&&!/^(held|disg|flown|hostage|down|charge|bstep|snipe)$/.test(a.state)}
 function bPress(a){const ch=G.t-(a.prL||-9)<1.8;a.prL=G.t;if(!ch){a.prC=1;return false}a.prC=(a.prC||1)+1;
  if(!bStepOK(a)||Math.random()>(HARD?.9:.8))return false;S3.swish();pop('見切られた！','#c8dcff',P.pos,95);bStep(a);return true}
+// v4.03: a gun boss never stands still after his volley — he sidesteps across the line of fire at once (a bounced shot flies to where he stood)
+const GUNMOVE={burst:1,smoke:1,dual:1,disg:1,hbr:1,kashira:1,chief:1};
+function gunMove(a){if(a.gmT>0){a.gmT=.5;return}const l=dist(a,P)||1,ux=(a.pos.x-P.pos.x)/l,uz=(a.pos.z-P.pos.z)/l;let best=null,bs=-1e9;
+ for(const sd of (Math.random()<.5?[1,-1]:[-1,1]))for(const k of [.15,-.25]){const dx=-uz*sd+ux*k,dz=ux*sd+uz*k,L=Math.hypot(dx,dz),q=a.pos.clone();for(let i=0;i<6;i++)stepMove(q,dx/L*.45,dz/L*.45,.3);const sc=Math.hypot(q.x-a.pos.x,q.z-a.pos.z)+(k>0?.2:0);if(sc>bs){bs=sc;best=[dx/L,dz/L]}}
+ const v=(a.btype==='burst'?6.5:5.5)*(HARD?1.1:1);a.gmV=[best[0]*v,best[1]*v];a.gmT=.5}
+function gunMoveStep(a,dt){if(!(a.gmT>0))return;a.gmT-=dt;a.moving=true;a.anim=(a.anim||0)+dt*12;stepMove(a.pos,a.gmV[0]*dt,a.gmV[1]*dt,.3)}
 function bStep(a){const l=dist(a,P)||1,ux=(a.pos.x-P.pos.x)/l,uz=(a.pos.z-P.pos.z)/l,db=a.btype==='deba';let best=[ux,uz],bs=-1;
  // pick the way back that really opens the distance (walls / tables / cars block some directions)
  for(const rr of [0,.5,-.5,1,-1,1.5,-1.5]){const c=Math.cos(rr),s=Math.sin(rr),dx=ux*c-uz*s,dz=ux*s+uz*c,q=a.pos.clone();for(let i=0;i<8;i++)stepMove(q,dx*.5,dz*.5,.3);const sc=Math.hypot(q.x-P.pos.x,q.z-P.pos.z)-Math.abs(rr)*.3;if(sc>bs){bs=sc;best=[dx,dz]}}
@@ -2097,11 +2104,11 @@ function updHits(dt){
    case 'aim':{
     // hero came close before the shot: the cautious type lowers the gun and blends in, a boss draws his blade
     if((a.burst===0&&((a.quiet&&a.rev<=0&&dh<QUIET_R-1)||(a.leader&&dh<2.4)))||(a.leader&&a.btype==='burst'&&dh<2.6)){a.laser.visible=false;a.blk=false;if(a.leader&&a.btype==='burst'){a.state='lurk';a.lurkT=.6;a.flG=null;break}if(a.leader&&a.knifeCD<=0){startKnife(a);break}a.state='lurk';a.lurkT=rnd(1.2,2.2);a.goal=lurkGoal(a);if(a.quiet)hint('quiet');break}
-    const TP=(a.tgt&&a.tgt.hp>0?a.tgt:P).pos;a.moving=false;a.dir=TP.x>=a.pos.x?1:-1;a.aimT-=dt;
+    const TP=(a.tgt&&a.tgt.hp>0?a.tgt:P).pos;a.moving=false;gunMoveStep(a,dt);a.dir=TP.x>=a.pos.x?1:-1;a.aimT-=dt;
     const b=a.btype==='deba'?null:blocker(a.pos.x,a.pos.z,TP.x,TP.z,a);a.blk=!!b;
     if(a.aimT<=0){
      // aim is complete: hold the gun on the hero and fire the very instant the line opens
-     if(!b){const bait=a.blkT>.12;fire(a,bait);a.blkT=0;if(a.leader&&++a.burst<BURST[a.btype])a.aimT=a.btype==='dual'?.13:a.btype==='kashira'?.32:.2;else{a.state='cool';a.coolT=rnd(1.2,2)*(HARD?.8:1);if(a.btype==='kashira'){a.coolT=(a.ph2?.9:1.3)*(HARD?.85:1);a.rldE=G.t+a.coolT;pop('装填……','#c8dcff',a.pos,100)}}}
+     if(!b){const bait=a.blkT>.12;fire(a,bait);a.blkT=0;if(a.leader&&GUNMOVE[a.btype])gunMove(a);if(a.leader&&++a.burst<BURST[a.btype])a.aimT=a.btype==='dual'?.13:a.btype==='kashira'?.32:.2;else{a.state='cool';a.coolT=rnd(1.2,2)*(HARD?.8:1);if(a.btype==='kashira'){a.coolT=(a.ph2?.9:1.3)*(HARD?.85:1);a.rldE=G.t+a.coolT;pop('装填……','#c8dcff',a.pos,100)}if(a.leader&&GUNMOVE[a.btype])a.coolT=Math.max(a.coolT,.6)}}
      else{a.blkT+=dt;if(b==='hero'&&a.blkT>1.2){a.tgt=P;a.blkT=0}if(a.blkT>.3){hint('cover');if(a.blkT>2)hint('bait')}if(a.blkT>4){a.state='lurk';a.lurkT=rnd(.5,1.1);a.goal=lurkGoal(a)}}}
     break}
    case 'knife':{a.moving=false;if(!a.chD)a.dir=P.pos.x>=a.pos.x?1:-1;a.kT-=dt;
@@ -2113,8 +2120,8 @@ function updHits(dt){
     if(!a.chHit&&G.mode==='play'&&!G.endT&&dist(a,P)<.8){chargeHit(a);break}
     if(Math.hypot(a.pos.x-bx,a.pos.z-bz)>s*.6&&a.chT>0){if(a.btype==='chief'){a.chT=0;a.chD=null;a.state='cool';a.coolT=.35;break}a.chT=0;stun(a,1.2,'ゴンッ！');shake(.2);S3.hit();break}   // ran into a wall / stall
     if(a.chT<=0){a.chD=null;if(!a.chHit&&a.btype==='chief'){a.state='cool';a.coolT=.35}else if(!a.chHit){a.state='stun';a.stT=1.4;a.rev=Math.max(a.rev,6);pop('よろけた！','#ffd84a',a.pos,90)}else if(a.state==='charge'){a.state='cool';a.coolT=.9}}break}
-   case 'cool':a.moving=false;a.coolT-=dt;if(a.coolT<=0&&a.smk){a.smk=0;smokeOut(a);break}if(a.coolT<=0){a.state='lurk';a.lurkT=rnd(1.6,3)*(G.wave>=2?.85:1);a.goal=lurkGoal(a)}break;
-   case 'stun':a.moving=false;a.stT-=dt;if(a.stT<=0){a.state='lurk';a.lurkT=rnd(.6,1.2);a.goal=lurkGoal(a)}break;
+   case 'cool':a.moving=false;gunMoveStep(a,dt);a.coolT-=dt;if(a.coolT<=0&&a.smk){a.smk=0;smokeOut(a);break}if(a.coolT<=0){a.state='lurk';a.lurkT=rnd(1.6,3)*(G.wave>=2?.85:1);a.goal=lurkGoal(a)}break;
+   case 'stun':a.moving=false;a.gmT=0;a.stT-=dt;if(a.stT<=0){a.state='lurk';a.lurkT=rnd(.6,1.2);a.goal=lurkGoal(a)}break;
    case 'held':a.heldT-=dt;if(a.heldT<=0){G.held=null;stun(a,.6,'振りほどかれた！');a.state='lurk';a.lurkT=.4;a.goal=lurkGoal(a)}break;
    case 'flown':{a.fT-=dt;stepMove(a.pos,a.fv[0]*dt,a.fv[1]*dt,.3);a.moving=false;
     let hitO=null;for(const o of HITS)if(o!==a&&o.state!=='down'&&o.state!=='flown'&&dist(o,a)<1.1){hitO=o;break}
@@ -2184,7 +2191,7 @@ function updBul(dt){for(let i=BUL.length-1;i>=0;i--){const b=BUL[i];let gone=fal
    }else{if(G.mode==='play'&&!G.endT&&(G.slowT<.15||G.slow>.3)){G.slow=Math.min(G.slow,.3);G.slowT=Math.max(G.slowT,.15)}   // keep the slow motion until the bounced shot lands
     for(const h of HITS){if(h.state==='down'||h.state==='flown')continue;if(Math.hypot(h.pos.x-b.x,h.pos.z-b.z)<.6){if(bDefl(h,b))break;if(RULE.refHit&&RULE.refHit(h,b)){gone=true;break}spark(b.x,1.1,b.z,18,0x9feaff,5);S3.hit();comboUp();gain(150,'',h.pos,'#9feaff',40);if(!noPar(h))pop('-'+b.pow,'#80e6ff',h.pos,110);dmg(h,b.pow,'parry',2.2,'跳弾!');gone=true;break}}}
    for(const o of OBS)if(b.x>o.x0&&b.x<o.x1&&b.z>o.z0&&b.z<o.z1){if(o.gv&&b.from&&b.from.gsn&&(b.ref||Math.hypot(b.x-P.pos.x,b.z-P.pos.z)>1.6))continue;if(b.arc&&!b.ref&&o.tb){if(RULE.tblCut)RULE.tblCut(o.tb,b);continue}spark(b.x,1.1,b.z,5,0xcccccc,2,.2);gone=true;break}
-   if(b.trav>b.max||b.x<BX0-5||b.x>BX1+5||b.z<BZ0-5||b.z>BZ1+5)gone=true}
+   if(b.trav>b.max||b.x<BX0-5||b.x>BX1+5||b.z<BZ0-5||b.z>BZ1+5){gone=true;if(b.ref&&!b.dead&&b.from&&b.from.leader&&GUNMOVE[b.from.btype])hint('r_gmove')}}
   if(gone){if(!b.ref&&b.near&&!b.dodged&&P.inv<=0&&G.mode==='play'&&P.hp>0&&G.endT===0){G.dodges++;gain(60,'かわした',P.pos,'#cfefff',50)}rmBul(b);continue}
   if(b.kn){b.m.rotation.y+=dt*22;b.m.position.set(b.x,GUNY+(b.ref?0:.9*Math.sin(Math.PI*clamp(b.trav/(b.L0||1),0,1))),b.z)}else b.m.position.set(b.x,b.hy?bulHY(b):GUNY,b.z)}}
 
@@ -3382,7 +3389,7 @@ RULES.honke={
  give(a){const K=crPick();a.cr=new THREE.Sprite(new THREE.SpriteMaterial({map:crTex(K[0]),transparent:true}));a.cr.scale.set(K[1],K[1],1);a.cr.center.set(.5,0);a.cr.renderOrder=3;scene.add(a.cr);a.crY=K[2];if(K[4])a.crW=.62;if(a.sp)a.sp*=.85;this.cr.push(a)},
  upd(dt){
   // v3.66 若頭 本気 at half HP: 7 pellets, faster reload, dodges more
-  for(const a of HITS)if(a.leader&&a.btype==='kashira'&&!a.ph2&&a.state!=='down'&&a.hp<=a.hpMax/2){a.ph2=1;a.sp=2.2;banner('若頭、本気','散弾が7発に、装填が速くなった──撃ち返しは装填中に当てろ');shake(.3);S3.warn()}
+  for(const a of HITS)if(a.leader&&a.btype==='kashira'&&!a.ph2&&a.state!=='down'&&a.hp<=a.hpMax/2){a.ph2=1;a.sp=2.2;banner('若頭、本気','散弾が7発に、装填が速くなった──装填中に近づいて刺せ');shake(.3);S3.warn()}
   if(G.mode!=='play')return;
   for(const a of PEOPLE){if(a.crT!==undefined)continue;a.crT=!a.kid&&!a.flee&&Math.random()<.85?1:0;if(a.crT)this.give(a)}
   // hidden assassins look like workers too -- until they draw
