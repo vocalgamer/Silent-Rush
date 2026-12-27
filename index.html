@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>サイレント・ラッシュ v4.03</title>
+<title>サイレント・ラッシュ v4.05</title>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:#111;font-family:"BIZ UDPGothic","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;color:#fff;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -200,7 +200,7 @@ addEventListener('scroll',function(){if(scrollX||scrollY)scrollTo(0,0)},{passive
 <div id="title" class="over"><div class="tbox sbox"><div class="scr">
  <div class="logo">サイレント・ラッシュ</div>
  <div class="sub">ドス一本で、殺し屋を止めろ</div>
- <div class="ver">v4.03 ／ 全12ステージ</div>
+ <div class="ver">v4.05 ／ 全12ステージ</div>
  <div class="desc"><div class="dh">ストーリー</div><p>妻が死に、俺は組を抜けた。<br>今日から食品メーカーの新人営業マンだ。<br>だが二週間前に死んだ白狼会の会長──<br>その<b>殺しの濡れ衣</b>を、俺は着せられている。<br>会は<b>殺し屋たち</b>を街に放った。</p>
  <div class="dh">遊び方</div><p>殺し屋は人混みにまぎれ、<br><b>サイレンサー付きの銃</b>で狙ってくる。<br>武器は懐に隠した<b>ドス</b>一本。</p>
  <p>殺し屋は<b>射線に人や物があると撃てない</b>。<br>陰から出て<b>わざと撃たせ</b>、<br><b>パリィで跳ね返せ</b>。</p>
@@ -218,7 +218,7 @@ addEventListener('scroll',function(){if(scrollX||scrollY)scrollTo(0,0)},{passive
   <div class="mh">このステージ</div><div id="stRule"></div>
   <div class="mh">ルール</div>
   <ul><li>殺し屋は人混みにまぎれて撃ってくる。<b>間に人や物があると撃てない</b></li>
-  <li>縮む<b>赤い輪</b>が<b>白い輪</b>に重なった瞬間に<b>ドスでパリィ</b>→弾を跳ね返す（後ろからの弾も振り向きざまに斬り返す）。わざと撃たせると大ダメージ。<b>パリィの連打は精度が落ちる</b>（空振りや刺した直後に押すと受けられる時間が短い）</li>
+  <li>縮む<b>赤い輪</b>が<b>白い輪</b>に重なった瞬間に<b>ドスでパリィ</b>→弾を跳ね返す（後ろからの弾も振り向きざまに斬り返す）。わざと撃たせると大ダメージ。<b>PERFECTか誘いのパリィは「必中」</b>：跳ね返した弾が撃った相手に吸い込まれる（会長だけは斬り払う）。<b>パリィの連打は精度が落ちる</b>（輪や弾が来ている時に空振りした直後や、刺した直後に押すと受けられる時間が短い。何も来ていない時の空振りは影響なし）</li>
   <li>撃ってきた殺し屋は少しの間正体が見える（すぐ近くにいる間は見失わない）。近づいて<b>刺す</b>──少し離れていても踏み込んで刺す。刺された殺し屋は後ろへ下がるので、もう一度踏み込む</li>
   <li><b>空振り・間にいる人・相手に密着した人は切ってしまう</b>。同じ人を2回、子どもは1回でゲームオーバー</li>
   <li><b>ダッシュ中の一瞬は無敵</b>。弾・刃物・出刃の雨もすり抜け、<b>「回避!」</b>でスコアとコンボが入る。ダッシュの後は少し間をおかないと次のダッシュができない（病院では怪我でダッシュ不可）</li>
@@ -226,7 +226,7 @@ addEventListener('scroll',function(){if(scrollX||scrollY)scrollTo(0,0)},{passive
   <li>ライフは5。回復：🩹絆創膏 +1　🧃栄養ドリンク +2　<img id="mKit" class="mic" alt="">救急セット +4（満タンでは拾わない）</li>
   <li>近くでは撃たずに通行人のふりをする殺し屋もいる</li>
   <li>場面ごとに目標がある（全滅・次の部屋へ・終点に着く など）。最後の場面で手下を倒すとボス登場。ボスは近づくと<b>得意の接近技</b>（斬りかかる瞬間にパリィ＝刃返し）</li>
-  <li>ボスを続けて刺すと、ときどき<b>武器で受け止められる</b>。跳ね返した弾も、ボスは<b>ときどき横や後ろへ弾く</b>（ボスは無傷）。<b>銃を使うボスは撃つとすぐ横へ動く</b>ので、跳ね返した弾は当たりにくい（壁際に追い詰めるか刺す。双子の狙撃手は屋上から動かない）。ボスは接近戦で押し込まれると<b>飛び退いて間合いを取り</b>、離れた所から反撃してくる（パリィで崩した直後も、2回続けて刺すと逃げられる）。連打より、攻撃の後の隙やパリィで崩した直後に刺せ。出刃の源の必殺<b>「出刃の雨」</b>は、地面の赤い円の外へ逃げる（ダッシュでも可）</li>
+  <li>ボスを続けて刺すと、ときどき<b>武器で受け止められる</b>。跳ね返した弾も、ボスは<b>ときどき横や後ろへ弾く</b>（ボスは無傷）。<b>銃を使うボスは撃つとすぐ横へ動く</b>ので、普通のパリィで返した弾は当たりにくい──<b>PERFECTか誘いで返せば必中</b>（双子の狙撃手は屋上から動かない）。ボスは接近戦で押し込まれると<b>飛び退いて間合いを取り</b>、離れた所から反撃してくる（パリィで崩した直後も、2回続けて刺すと逃げられる）。連打より、攻撃の後の隙やパリィで崩した直後に刺せ。出刃の源の必殺<b>「出刃の雨」</b>は、地面の赤い円の外へ逃げる（ダッシュでも可）</li>
   <li>接近技：辰＝近づくと全力で逃げる（追い詰めるとナイフで切り払って逃げる）／蛇目＝離れた所から煙に消えて背後に現れ斬る（構え中は刺しても効かない）／源＝出刃包丁の二連斬り（袈裟斬り→横薙ぎ。重い刃で2ダメージ）／鴉＝二段斬り／千面＝通行人の姿でいきなり抜き打ち。化けている間は近づいても正体を見せず、背中を見せると斬る（1太刀目はフェイント）／灰原＝二段突き・社員を人質にとる（回り込んで横か背中から刺す）／会長＝居合の二段斬り（間合いが広い）・円月斬り（足元の赤い輪の中を一周斬る）・真空斬り（離れた所へ飛ぶ青白い三日月の斬撃、パリィで返せる）・弧月斬り（回る橙色の斬撃が半円を描いて回り込んでくる。引きつけてダッシュで振り切る）・跳弾を斬り払う・斬られると必ず飛びのく・本気になると抜刀突進（一気に詰めて一・二・三の三段斬り）、<b>パリィごと斬り捨てる</b>（跳ね返した弾も必ず斬り払う。攻撃の後の隙に刺す）</li></ul></div>
 </div><div class="brow"><div class="zrow">ズーム <input type="range" id="zoomR" min="1" max="3" step="0.05"> <span id="zoomV"></span></div>
   <div class="pbtn"><button class="btn" id="bResume">つづける</button>　<button class="btn sub2" id="bQuit">ステージ選択へ</button></div></div></div></div>
@@ -1609,7 +1609,7 @@ const STAGES=[null,
   scenes:[[3,46,'営業部','エレベーターを降りた。社員にまぎれた刺客を探せ',{goal:[24,6.4],glab:'コールセンター →'}],[4,44,'コールセンター','電話の呼び出し音で銃声が聞こえにくい',{ev:'call',goal:[16,-11.8],glab:'物流管理部 →'}],[4,46,'物流管理部','昼休みのチャイム。社員が一斉にエレベーターへ向かう',{ev:'lunch',goal:[-13.5,-11.8],glab:'社長室 →'}],[2,42,'社長室','手下を倒すと本部長・灰原が出てくる',{lead:1}]]},
  {name:'白狼会 本家',time:'午後 15:30',rule:'honke',intro:[["se", "shishi"], "金庫の帳簿では、火事の後も会長の実印で金が動いていた。", "お別れの会の段取り表もあった。読経の僧侶は、会長が生前に自分で指名した、ありもしない寺の住職だ。", "その前に、本家で若頭の氷室が待っている。", "掟を曲げない人だ──俺を補佐に引き上げてくれた人でもある。"],
   tag:'お別れの会の支度',ruleTxt:'今夜のお別れの会の支度で、業者が花輪・供花・受付セット・芳名録・返礼品・折詰弁当・仕出し料理・ビールケース・酒樽を運び込んでいる。花輪やビールケースなど大きな荷物を運ぶ業者は、大きな動く遮蔽物。刺客も荷物を抱えて化けている──荷物を落とした者が撃ってくる。若頭が出てくると、堅気の業者はみんな門の外へ出される',
-  boss:{name:'白狼会 若頭 氷室',look:'him',hp:16,type:'kashira',tip:'白狼会のナンバー2。二連の散弾銃で扇形に5発を2回続けて撃ち、そのあと装填。撃つたびに横へ動き、撃ち返した弾はたいていかわす──装填中に近づいて刺せ。近づくとドスで突いてくる。体力が半分を切ると本気（7発・装填が速い）',melee:'ドスの突き',appear:'母屋から、若頭・氷室が出てきた！'},aim:.88,
+  boss:{name:'白狼会 若頭 氷室',look:'him',hp:16,type:'kashira',tip:'白狼会のナンバー2。二連の散弾銃で扇形に5発を2回続けて撃ち、そのあと装填。撃つたびに横へ動き、撃ち返した弾はたいていかわす（PERFECT・誘いの必中弾はかわせない）──装填中に近づいて刺せ。近づくとドスで突いてくる。体力が半分を切ると本気（7発・装填が速い）',melee:'ドスの突き',appear:'母屋から、若頭・氷室が出てきた！'},aim:.88,
   talk:{now:1,pre:[['氷室','堅気の衆は、外へ出てもらえ。……ここから先は身内の話だ'],['俺','カシラ。会長は生きてます'],['氷室','……棺の中の仏さんは、焼けて顔も分からなかった。それでも警察は、会長だと言った'],['氷室','……だが、お前がそう言うなら、何かあるんだろう'],['氷室','しかしな、会長殺しの疑いがかかった者が本家の門をくぐったら、若頭として見逃すわけにはいかねえ。それが掟だ'],['俺','わかってます。あんたは、そういう人だ'],['氷室','……すまねえな。──行くぞ']],post:[['氷室','……強くなったな。……いや、昔からか'],['氷室','行け。お別れの会はホテルだ。会長が生きてるなら、その目で確かめてこい。……俺が通したんじゃねえ。俺が負けたんだ'],['俺','……カシラ。お世話になりました']]},
   scenes:[[3,36,'表門','お別れの会の支度で、仕出し屋や花屋が出入りしている'],[3,40,'中庭','花輪や酒樽を運ぶ業者は、大きな動く遮蔽物になる',{ev:'carry'}],[2,32,'母屋の前','手下を倒すと若頭・氷室が来る',{lead:1}]]},
  {name:'ホテル灰ヶ浜 鳳凰の間',time:'夜 19:00',rule:'party',intro:[["se", "moku"], "帳簿は真柴に託した。", "真柴：「十年前の続きを、書かせてもらう」", "今夜は「狼谷会長 お別れの会」。", "白い菊に囲まれた祭壇の前で、見知らぬ僧侶が経をあげている。", "招待客にまぎれた殺し屋を片づけて、祭壇へ向かう。"],
@@ -1659,10 +1659,10 @@ const HINT={
  disguise:'ボスが通行人に触れて、そっくりに化けた！ どちらが本物か分からない。間違えて切ると民間人を傷つける',
  bait:'誘いパリィ！ わざと陰から出て撃たせ、跳ね返すと大ダメージ＆高得点',
  lost:'時間がたつと、殺し屋はまた人混みにまぎれる',
- b_burst:'早撃ちの辰は逃げ回りながら3連射してくる。足がめちゃくちゃ速い──ダッシュで追い詰めて刺せ。撃つたびに横へ跳ぶので、跳ね返した弾はまず当たらない',
+ b_burst:'早撃ちの辰は逃げ回りながら3連射してくる。足がめちゃくちゃ速い──ダッシュで追い詰めて刺せ。撃つたびに横へ跳ぶので、普通に返した弾はまず当たらない──PERFECTか誘いで返せば必中',
  b_smoke:'煙幕の蛇目は、攻撃されると煙幕を張って消える。煙の中は射線が通らない──晴れた瞬間に注意',
  b_deba:'出刃の源は離れると出刃包丁を投げてくる。人の頭上を越えるので、人混みに隠れても防げない！ パリィで投げ返すか、トランクで受けろ。近づけば素手の格闘──一撃が重い',
- b_dual:'二丁の鴉は狙いが速く、2連射してくる。撃つたびに横へ動くので、跳ね返した弾は当たりにくい──近づいて刺せ',
+ b_dual:'二丁の鴉は狙いが速く、2連射してくる。撃つたびに横へ動くので、普通に返した弾は当たりにくい──PERFECTか誘いで返せば必中',
  b_disg:'千面は普通の通行人の姿で近づき、いきなりドスで抜き打ちしてくる。斬られると近くの客に触れて、そっくりに化ける。化けている間は近づいても正体を見せない──背中を見せると斬りかかってくる。間違えて切ると民間人を傷つける',
  quiet:'近づくと撃つのをやめ、通行人のふりをする殺し屋もいる。離れた所で撃たせて正体を見抜け',
  knife:'ボスは近づくと得意の接近技を使う！ 輪が重なる瞬間にパリィで「刃返し」。ダッシュやトランクでも防げる',
@@ -1684,10 +1684,10 @@ const HINT={
  r_goal:'点滅する緑の矢印の方へ進め！ 緑の案内表示に着けば次へ',
  r_cross:'スクランブル交差点：青信号で人が一斉に渡る。赤信号では人は歩道で待ち、車道を車が走る。車は動く遮蔽物になる',
  r_sniper:'双子の狙撃手は刺せない。撃たせてパリィで跳ね返し、撃ち落とせ（左上のワイプ＝兄、右上のワイプ＝弟の屋上。枠が赤く点滅＝そいつが狙っている）',
- r_gmove:'銃を使うボスは撃つとすぐ横へ動く。跳ね返した弾は当たりにくい──壁際に追い詰めるか、近づいて刺せ',
+ r_gmove:'銃を使うボスは撃つとすぐ横へ動く。普通に返した弾は外れる──輪がぴったり重なった瞬間のPERFECTか、陰から誘って撃たせた弾なら「必中」',
  r_mash:'連打は見切られる！ ボスは刃や腕で受け止め、パリィもほぼ効かなくなる。攻撃の後の隙やパリィの後に、1回ずつ刺せ',
- r_spam:'パリィの連打は精度が落ちる（空振りや刺した直後に押したパリィは受けられる時間が短い）。輪が重なる瞬間に1回だけ押せ',
- r_hdodge:'若頭は撃ち返した弾をかわす。撃つたびに横へ動き、2発撃つと「装填……」で立ち止まる──その間に近づいて刺せ',
+ r_spam:'パリィの連打は精度が落ちる（輪や弾が来ている時の空振りの直後や、刺した直後に押したパリィは受けられる時間が短い）。輪が重なる瞬間に1回だけ押せ',
+ r_hdodge:'若頭は撃ち返した弾をかわす（PERFECT・誘いの必中弾はかわせない）。撃つたびに横へ動き、2発撃つと「装填……」で立ち止まる──その間に近づいて刺せ',
  r_grave:'灰ヶ浜霊園：墓石の列は弾をさえぎる。墓参りの人は墓の前で立ち止まって手を合わせる',
  r_gsnipe:'霊園の外、四隅の高い所から狙撃手！ 画面の四隅のワイプに映り、赤く点滅したら狙っている。赤い線が通ると撃ってくる。墓石・人・お線香の煙の陰で線を切り、撃たせてパリィで返せ（刺せない）',
  r_incense:'お線香の煙が漂う墓の前は、射線が通らない。煙の陰に入れば撃たれない',
@@ -1695,7 +1695,7 @@ const HINT={
  r_carry:'花輪や酒樽を運ぶ業者は大きな動く遮蔽物。陰から陰へ移れ',
  b_tetsu:'子分・鉄二：ドス一本。離れると一直線に突進してくる（ダッシュでかわせば、よろけて隙だらけ。輪が重なる瞬間にパリィでも返せる）。近づくと三段突き',
  k_tetsu:'鉄二の突き！ 輪が重なる瞬間にパリィ。三段まで続く',
- b_kashira:'若頭・氷室：二連の散弾銃で2発続けて撃ち、撃つたびに横へ動く。撃ち返した弾はたいていかわされる──そのあとの装填中に近づいて刺せ。近づくとドスで突いてくる（パリィで刃返しできる）',
+ b_kashira:'若頭・氷室：二連の散弾銃で2発続けて撃ち、撃つたびに横へ動く。撃ち返した弾はたいていかわされる（PERFECT・誘いの必中弾は当たる）──装填中に近づいて刺すのも手。近づくとドスで突いてくる（パリィで刃返しできる）',
  k_kashira:'ドスの突き！ 輪が重なる瞬間にパリィで刃返し。トランクやダッシュでも防げる',
  r_twin:'片割れを倒した。残った方は怒って狙いが速くなる。赤い線に集中しろ',
  r_bstep:'ボスは接近戦で押し込まれると飛び退いて間合いを取り、離れた所から反撃してくる。連打は効かない──パリィで崩してから刺せ',
@@ -2032,7 +2032,8 @@ function bStep(a){const l=dist(a,P)||1,ux=(a.pos.x-P.pos.x)/l,uz=(a.pos.z-P.pos.
  for(let i=0;i<8;i++)emitSmoke(a.pos.x+rnd(-.3,.3),rnd(.05,.4),a.pos.z+rnd(-.3,.3));pop(pick(BSTEP[a.btype]||['フン']),'#c8dcff',a.pos,112);hint('r_bstep')}
 /* v3.95 parry made easier: the rings meet PAROFF s BEFORE the hit (it used to be the hit itself = always a hair late), wider window, milder spam penalty */
 const PAROFF=.15;
-function pWin(){const sp=(G.t-(P.prevPr||-9)<1&&!P.parryHit)||G.t-(P.lsT||-9)<.7;P.lpT=G.t;P.spN=sp?(P.spN||0)+1:0;if(P.spN>=3)hint('r_spam');if(P.mash){hint('r_mash');return .06}return sp?.12:.45}   // v4.00: a parry pressed within 1 s of a missed one or 0.7 s of a stab = short window (steady rhythm pressing no longer auto-parries)
+function pWin(){const th=threat(),near=!!(th&&th.t<1);const sp=(G.t-(P.prevPr||-9)<1&&!P.parryHit&&P.prevNear)||G.t-(P.lsT||-9)<.7;P.prevNear=near;   // v4.05: a flick at nothing (no ring / no bullet) is not punished
+ P.lpT=G.t;P.spN=sp?(P.spN||0)+1:0;if(P.spN>=3)hint('r_spam');if(P.mash){hint('r_mash');return .06}return sp?.12:.45}   // v4.00: a parry pressed within 1 s of a missed one or 0.7 s of a stab = short window (steady rhythm pressing no longer auto-parries)
 function bGuard(a){const c=G.t-(a.gL||-9)<1.6?(a.gC||0):0,m=!!P.mash;
  if((c>=2||m)&&G.t>=(a.pSt||0)&&Math.random()<(m?.9:.45)){if(m)hint('r_mash');a.gC=0;a.gL=-9;const l=dist(a,P)||1,ux=(a.pos.x-P.pos.x)/l,uz=(a.pos.z-P.pos.z)/l;
   spark(a.pos.x-ux*.45,1.15,a.pos.z-uz*.45,16,0xffe0a0,4.5,.28);S3.hit();shake(.12);a.kSw=.18;a.hpShow=1.5;stepMove(P.pos,-ux*.5,-uz*.5,.3);
@@ -2161,7 +2162,7 @@ function mkKnife(){const m=new THREE.Group(),a=new THREE.Mesh(KGEO,KMAT),b=new T
 function bulRefLook(m){if(m.userData.knife){for(const c of m.children)c.material=KMAT_R;return}m.material=BMAT_R}
 function bulHY(b){const s=b.from,d=Math.hypot(b.x-s.pos.x,b.z-s.pos.z);return b.hy+(GUNY-b.hy)*clamp(d/(b.hL||1),0,1)}
 function bulTilt(b,up){b.m.rotation.order='YZX';b.m.rotation.z=(up?1:-1)*Math.atan2(b.hy-GUNY,b.hL||1)}
-function bDefl(h,b){if(!h.leader||h.btype==='sniper'||h.btype==='chief'||G.mode!=='play'||G.endT||/^(stun|held|disg|flown|hostage)$/.test(h.state))return false;
+function bDefl(h,b){if(b.hom||!h.leader||h.btype==='sniper'||h.btype==='chief'||G.mode!=='play'||G.endT||/^(stun|held|disg|flown|hostage)$/.test(h.state))return false;
  if(h.btype==='kashira'){if(G.t<(h.rldE||0)||h.state==='knife'||G.t<(h.zrE||0)||Math.random()>(h.ph2?.75:.55))return false;const s=Math.random()<.5?1:-1;stepMove(h.pos,-b.dz*s*1.3,b.dx*s*1.3,.3);b.dead=1;b.trav=0;b.max=4;h.hpShow=1.5;S3.swish();pop('かわした！','#c8dcff',h.pos,115);hint('r_hdodge');return true}
  h.rfN=(h.rfN||0)+1;if(h.rfLast||h.rfN<2||Math.random()>.4){h.rfLast=0;return false}h.rfLast=1;
  const an=(Math.random()<.5?-1:1)*rnd(.9,1.9),c=Math.cos(an),s=Math.sin(an),nx=b.dx*c-b.dz*s,nz=b.dx*s+b.dz*c;b.dead=1;b.dx=nx;b.dz=nz;b.sp=26;b.x=h.pos.x+nx*.45;b.z=h.pos.z+nz*.45;b.trav=0;b.max=h.btype==='deba'?0:rnd(3,5);
@@ -2169,7 +2170,7 @@ function bDefl(h,b){if(!h.leader||h.btype==='sniper'||h.btype==='chief'||G.mode!
  spark(b.x,1.1,b.z,20,0xffe0a0,5,.3);S3.hit();shake(.15);pop(h.btype==='deba'?'出刃を掴み取った！':h.btype==='burst'?'銃身で弾いた！':'弾いた！','#ffb070',h.pos,115);hint('r_bdefl');return true}
 function rmBul(b){scene.remove(b.m);BUL.splice(BUL.indexOf(b),1)}
 function parry(b){const perf=P.parryAge<=.16;b.ref=true;const s=b.from;if(s&&s.pos)pTurn(s.pos.x,s.pos.z);let dx=s.pos.x-P.pos.x,dz=s.pos.z-P.pos.z;const L=Math.hypot(dx,dz)||1;b.dx=dx/L;b.dz=dz/L;b.sp=32;b.trav=0;b.max=L+4;if(!b.wave)bulRefLook(b.m);b.m.rotation.y=-Math.atan2(b.dz,b.dx);if(b.hy){b.hL=L;bulTilt(b,1)}
- b.perf=perf;b.pow=(perf?2:1)+(b.bait?1:0);   // reflected bullet damage: 1, PERFECT 2, +1 when the shot was baited out of cover
+ b.perf=perf;b.pow=(perf?2:1)+(b.bait?1:0);b.hom=(perf||b.bait)&&!b.hy&&!b.wave;if(b.hom){b.m.scale.setScalar(1.35);pop('必中！','#ffd84a',P.pos,60)}   // v4.05: PERFECT / 誘い parry never misses (会長 still cuts it)   // reflected bullet damage: 1, PERFECT 2, +1 when the shot was baited out of cover
  G.parries++;if(perf)G.perfects++;if(b.bait)G.baits++;comboUp();
  const lab=(b.bait?'誘い':'')+(perf?'PERFECT パリィ!':'パリィ!');gain((perf?320:200)+(b.bait?400:0),lab,P.pos,b.bait?'#ffd84a':perf?'#80e6ff':'#cfefff',80);
  S3.parry(perf);spark(P.pos.x,1.1,P.pos.z,perf||b.bait?32:14,b.bait?0xffd84a:0x9feaff,b.bait?7:5);G.hs=b.bait?.16:perf?.12:.09;slowmo(.22,1);shake(b.bait?.3:.18);flash(b.bait?.45:perf?.35:.2);P.parryT=0;
@@ -2177,7 +2178,8 @@ function parry(b){const perf=P.parryAge<=.16;b.ref=true;const s=b.from;if(s&&s.p
  if(b.grp)for(const o of BUL)if(o!==b&&o.grp===b.grp&&!o.ref&&!o.dead&&Math.hypot(o.x-P.pos.x,o.z-P.pos.z)<3.2){o.dead=1;const an=Math.atan2(o.dz,o.dx)+Math.PI+rnd(-1.3,1.3);o.dx=Math.cos(an);o.dz=Math.sin(an);o.sp=26;o.trav=0;o.max=rnd(2.5,4);o.m.rotation.y=-Math.atan2(o.dz,o.dx);bulRefLook(o.m)}}
 function hurt(kind){if(DEV&&DEV.nd){P.inv=1.4;S3.hit();pop('無敵（開発者）','#80e6ff',P.pos,70);return}P.hp--;P.inv=1.4;G.hitsTaken++;G.waveHits++;S3.hurt();comboBreak();shake(.5);const d=$('dmg');d.style.transition='none';d.style.opacity=1;requestAnimationFrame(()=>{d.style.transition='opacity .8s';d.style.opacity=0});pop(kind==='knife'?'斬られた！':kind==='blow'?'深く斬られた！':kind==='tackle'?'突き飛ばされた！':kind==='pb'?'撃たれた！':'被弾！','#ff5a4a',P.pos,70);
  if(P.hp<=0&&!G.endT){G.endT=1.8;G.clear=false;banner('ダウン……',kind==='blow'?'源の出刃に倒れた':kind==='knife'?'殺し屋の刃に倒れた':kind==='tackle'?'殺し屋の体当たりに倒れた':'殺し屋の弾に倒れた');S3.lose();slowmo(.25,1.5)}}
-function updBul(dt){for(let i=BUL.length-1;i>=0;i--){const b=BUL[i];let gone=false;const n=Math.ceil(b.sp*dt/.2);
+function updBul(dt){for(let i=BUL.length-1;i>=0;i--){const b=BUL[i];let gone=false;
+  if(b.ref&&b.hom&&!b.dead){const t=b.from;if(t&&t.pos&&HITS.indexOf(t)>=0&&t.state!=='down'&&t.state!=='flown'){const dx=t.pos.x-b.x,dz=t.pos.z-b.z,L=Math.hypot(dx,dz)||1;b.dx=dx/L;b.dz=dz/L;b.max=b.trav+L+2;b.m.rotation.y=-Math.atan2(b.dz,b.dx)}else b.hom=false}const n=Math.ceil(b.sp*dt/.2);
   for(let k=0;k<n&&!gone;k++){const st=b.sp*dt/n;b.x+=b.dx*st;b.z+=b.dz*st;b.trav+=st;
    if(b.dead){}else if(!b.ref){
     if(G.held&&Math.hypot(G.held.pos.x-b.x,G.held.pos.z-b.z)<.48){const h=G.held;spark(b.x,1.1,b.z,10,0xff6a4a,3);dmg(h,1,'shield',1.5,'盾が崩れた');gone=true;break}
@@ -2346,10 +2348,10 @@ function moveVec(){let mx=(K.d||K.arrowright?1:0)-(K.a||K.arrowleft?1:0),mz=(K.s
  const l=Math.hypot(mx,mz);return l>1?[mx/l,mz/l]:[mx,mz]}
 
 /* ---------- hero ---------- */
-function updHero(dt){
+function updHero(dt,rdt){if(rdt==null)rdt=dt;   // v4.04: the hero's own swing and cooldowns run in real time — slow motion slows the world, not his hand
  for(const o of OCC){const inz=P.pos.x>o.x0&&P.pos.x<o.x1&&P.pos.z>o.z0&&P.pos.z<o.z1,to=inz&&G.mode!=='title'?.22:1;for(const m of o.ms){const mt=m.material;if(Math.abs(mt.opacity-to)<.005)continue;mt.opacity+=(to-mt.opacity)*Math.min(1,dt*10);mt.depthWrite=mt.opacity>.95}}
  const mv=moveVec();
- if(P.stun>0)P.stun-=dt;if(P.inv>0)P.inv-=dt;if(P.pcd>0)P.pcd-=dt;if(P.mcd>0)P.mcd-=dt;if(P.lgT>0){const s=Math.min(dt,P.lgT);P.lgT-=s;stepMove(P.pos,P.lgV[0]*s,P.lgV[1]*s,.3)}if(P.dashCD>0)P.dashCD-=dt;
+ if(P.stun>0)P.stun-=dt;if(P.inv>0)P.inv-=dt;if(P.pcd>0)P.pcd-=rdt;if(P.mcd>0)P.mcd-=rdt;if(P.lgT>0){const s=Math.min(dt,P.lgT);P.lgT-=s;stepMove(P.pos,P.lgV[0]*s,P.lgV[1]*s,.3)}if(P.dashCD>0)P.dashCD-=dt;
  if(P.parryT>0){P.parryT-=dt;P.parryAge+=dt}
  if(G.mode!=='play'||G.endT){P.moving=false}
  else if(P.dashT>0){P.dashT-=dt;stepMove(P.pos,P.dd[0]*15*dt,P.dd[1]*15*dt,.32);P.moving=true;if((G.t*40|0)%2===0)ghost()}
@@ -2365,7 +2367,7 @@ function updHero(dt){
  // a parry flick that deflected nothing is a wild slash: it can cut a passer-by
  if(P.whiffT>0){P.whiffT-=dt;if(P.whiffT<=0&&!P.parryHit&&G.mode==='play')whiffSlash(.6)}
  // weapon swing timing
- if(P.swT>0){P.swT-=dt;if(!P.swDone&&P.swD-P.swT>=P.swD*.45){P.swDone=true;landHit(P.swHit)}if(P.swT<=0){P.swT=0;P.swHit=null}}
+ if(P.swT>0){P.swT-=rdt;if(!P.swDone&&P.swD-P.swT>=P.swD*.45){P.swDone=true;landHit(P.swHit)}if(P.swT<=0){P.swT=0;P.swHit=null}}
  syncActor(P,dt);if(P.inv>0&&P.hp>0)P.spr.visible=(G.t*20|0)%2===0;
  // the hidden ドス only shows while it is used: a fast slash from raised to forward
  if(P.swT>0&&P.hp>0&&G.mode!=='title'){const dr=P.dir,k=1-P.swT/P.swD,e=k<.4?(k/.4)*.3:.3+(1-Math.pow(1-(k-.4)/.6,3))*.7;
@@ -2418,7 +2420,7 @@ function update(rdt){if(G.talkAt&&G.t>=G.talkAt&&!TALK&&G.mode==='play'){G.talkA
  const dt=rdt*G.slow;
  if(G.mode==='play'){G.st+=dt;director(dt);if(G.comboT>0){G.comboT-=dt;if(G.comboT<=0)G.combo=0}
   if(G.endT){G.endT-=rdt;if(G.endT<=0)showResult()}}
- updHero(dt);updPeople(dt);updHits(dt);updBul(dt);updItems(dt);updThrown(dt);updCover(dt);
+ updHero(dt,rdt);updPeople(dt);updHits(dt);updBul(dt);updItems(dt);updThrown(dt);updCover(dt);
  updPuffs(dt);updSpk(rdt);updGhost(rdt);
  if(G.mode==='play'&&RULE.upd)RULE.upd(dt);goalUpd(dt);
  updCam(rdt);updHUD();
