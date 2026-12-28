@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>サイレント・ラッシュ v4.08</title>
+<title>サイレント・ラッシュ v4.10</title>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:#111;font-family:"BIZ UDPGothic","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;color:#fff;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -66,6 +66,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#111;font-family:"BIZ 
 #pr.blk .rg{border-color:#888;box-shadow:none}
 #pr.rdy .rg{border-color:#ffa030;border-style:dashed;box-shadow:0 0 10px #ffa030}
 #pr.rdy .lb{color:#ffc070}
+#pr.nop .rg{border-color:#c050ff;box-shadow:0 0 12px #c050ff}#pr.nop .lb{color:#e0b0ff}
 .hpb{position:fixed;transform:translate(-50%,-100%);display:flex;gap:2px;padding:2px;background:rgba(0,0,0,.7);border-radius:4px;pointer-events:none}
 .hpb b{display:block;width:11px;height:7px;background:#ff3a2a;border-radius:1px}
 .hpb b.off{background:#3a1a1a}
@@ -200,7 +201,7 @@ addEventListener('scroll',function(){if(scrollX||scrollY)scrollTo(0,0)},{passive
 <div id="title" class="over"><div class="tbox sbox"><div class="scr">
  <div class="logo">サイレント・ラッシュ</div>
  <div class="sub">ドス一本で、殺し屋を止めろ</div>
- <div class="ver">v4.08 ／ 全12ステージ</div>
+ <div class="ver">v4.10 ／ 全12ステージ</div>
  <div class="desc"><div class="dh">ストーリー</div><p>妻が死に、俺は組を抜けた。<br>今日から食品メーカーの新人営業マンだ。<br>だが二週間前に死んだ白狼会の会長──<br>その<b>殺しの濡れ衣</b>を、俺は着せられている。<br>会は<b>殺し屋たち</b>を街に放った。</p>
  <div class="dh">遊び方</div><p>殺し屋は人混みにまぎれ、<br><b>サイレンサー付きの銃</b>で狙ってくる。<br>武器は懐に隠した<b>ドス</b>一本。</p>
  <p>殺し屋は<b>射線に人や物があると撃てない</b>。<br>陰から出て<b>わざと撃たせ</b>、<br><b>パリィで跳ね返せ</b>。</p>
@@ -227,7 +228,7 @@ addEventListener('scroll',function(){if(scrollX||scrollY)scrollTo(0,0)},{passive
   <li>近くでは撃たずに通行人のふりをする殺し屋もいる</li>
   <li>場面ごとに目標がある（全滅・次の部屋へ・終点に着く など）。最後の場面で手下を倒すとボス登場。ボスは近づくと<b>得意の接近技</b>（斬りかかる瞬間にパリィ＝刃返し）</li>
   <li>ボスを続けて刺すと、ときどき<b>武器で受け止められる</b>。跳ね返した弾も、ボスは<b>ときどき横や後ろへ弾く</b>（ボスは無傷）。<b>銃を使うボスは撃つとすぐ横へ動く</b>ので、普通のパリィで返した弾は当たりにくい──<b>PERFECTか誘いで返せば必中</b>（双子の狙撃手は屋上から動かない）。ボスは接近戦で押し込まれると<b>飛び退いて間合いを取り</b>、離れた所から反撃してくる（パリィで崩した直後も、2回続けて刺すと逃げられる）。連打より、攻撃の後の隙やパリィで崩した直後に刺せ。出刃の源の必殺<b>「出刃の雨」</b>は、地面の赤い円の外へ逃げる（ダッシュでも可）</li>
-  <li>接近技：辰＝近づくと全力で逃げる（追い詰めるとナイフで切り払って逃げる）／蛇目＝離れた所から煙に消えて背後に現れ斬る（構え中は刺しても効かない）／源＝出刃包丁の二連斬り（袈裟斬り→横薙ぎ。重い刃で2ダメージ）／鴉＝二段斬り／千面＝通行人の姿でいきなり抜き打ち。化けている間は近づいても正体を見せず、背中を見せると斬る（1太刀目はフェイント）／灰原＝二段突き・社員を人質にとる（回り込んで横か背中から刺す）／会長＝居合の二段斬り（間合いが広い）・円月斬り（足元の赤い輪の中を一周斬る）・真空斬り（離れた所へ飛ぶ青白い三日月の斬撃、パリィで返せる）・弧月斬り（回る橙色の斬撃が半円を描いて回り込んでくる。引きつけてダッシュで振り切る）・跳弾を斬り払う・斬られると必ず飛びのく・本気になると抜刀突進（一気に詰めて一・二・三の三段斬り）、<b>パリィごと斬り捨てる</b>（跳ね返した弾も必ず斬り払う。攻撃の後の隙に刺す）</li></ul></div>
+  <li>接近技：辰＝近づくと全力で逃げる（追い詰めるとナイフで切り払って逃げる）／蛇目＝離れた所から煙に消えて背後に現れ斬る（構え中は刺しても効かない）／源＝出刃包丁の二連斬り（袈裟斬り→横薙ぎ。重い刃で2ダメージ）／鴉＝二段斬り／千面＝通行人の姿でいきなり抜き打ち。化けている間は近づいても正体を見せず、背中を見せると斬る（1太刀目はフェイント）／灰原＝二段突き・社員を人質にとる（回り込んで横か背中から刺す）／会長＝居合の二段斬り（間合いが広い）・円月斬り（足元の赤い輪の中を一周斬る）・真空斬り（離れた所へ飛ぶ青白い三日月の斬撃、パリィで返せる）・弧月斬り（回る橙色の斬撃が半円を描いて回り込んでくる。引きつけてダッシュで振り切る）・跳弾を斬り払う・斬られると必ず飛びのく・本気になると抜刀突進（一気に詰めて一・二・三の三段斬り）、<b>パリィごと斬り捨てる</b>（跳ね返した弾も必ず斬り払う。この時の輪は<b>紫</b>＝パリィ不可。ダッシュかトランクでしのぎ、攻撃の後の隙に刺す）</li></ul></div>
 </div><div class="brow"><div class="zrow">ズーム <input type="range" id="zoomR" min="1" max="3" step="0.05"> <span id="zoomV"></span></div>
   <div class="pbtn"><button class="btn" id="bResume">つづける</button>　<button class="btn sub2" id="bQuit">ステージ選択へ</button></div></div></div></div>
 <div id="selBg"></div><div id="selO" class="over hide"><div class="tbox sbox" style="max-width:960px"><div class="scr"><div class="logo" style="font-size:clamp(24px,6vw,44px)">ステージ選択</div>
@@ -1662,7 +1663,7 @@ const HINT={
  lost:'時間がたつと、殺し屋はまた人混みにまぎれる',
  b_burst:'早撃ちの辰は逃げ回りながら3連射してくる。足がめちゃくちゃ速い──ダッシュで追い詰めて刺せ。撃つたびに横へ跳ぶので、普通に返した弾はまず当たらない──PERFECTか誘いで返せば必中',
  b_smoke:'煙幕の蛇目は、攻撃されると煙幕を張って消える。煙の中は射線が通らない──晴れた瞬間に注意',
- b_deba:'出刃の源は離れると出刃包丁を投げてくる。人の頭上を越えるので、人混みに隠れても防げない！ パリィで投げ返すか、トランクで受けろ。近づけば素手の格闘──一撃が重い',
+ b_deba:'出刃の源は離れると出刃包丁を投げてくる。人の頭上を越えるので、人混みに隠れても防げない！ パリィで投げ返すか、トランクで受けろ。近づけば出刃包丁の二連斬り──一撃が重い',
  b_dual:'二丁の鴉は狙いが速く、二丁の銃で2発同時に撃ってくる。1回のパリィで2発とも防げる（1発は跳ね返り、もう1発は弾き飛ぶ）。撃つたびに横へ動くので、普通に返した弾は当たりにくい──PERFECTか誘いで返せば必中',
  b_disg:'千面は普通の通行人の姿で近づき、いきなりドスで抜き打ちしてくる。斬られると近くの客に触れて、そっくりに化ける。化けている間は近づいても正体を見せない──背中を見せると斬りかかってくる。間違えて切ると民間人を傷つける',
  quiet:'近づくと撃つのをやめ、通行人のふりをする殺し屋もいる。離れた所で撃たせて正体を見抜け',
@@ -1698,6 +1699,7 @@ const HINT={
  k_tetsu:'鉄二の突き！ 輪が重なる瞬間にパリィ。三段まで続く',
  b_kashira:'若頭・氷室：二連の散弾銃で2発続けて撃ち、撃つたびに横へ動く。撃ち返した弾はたいていかわされる（PERFECT・誘いの必中弾は当たる）──装填中に近づいて刺すのも手。近づくとドスで突いてくる（パリィで刃返しできる）',
  k_kashira:'ドスの突き！ 輪が重なる瞬間にパリィで刃返し。トランクやダッシュでも防げる',
+ r_twinbait:'双子の弾は、物陰にいると飛んでこず、走り回っていると外れる──それでは跳ね返せない。開けた場所で立ち止まって撃たせ、輪が重なった瞬間にパリィ',
  r_twin:'片割れを倒した。残った方は怒って狙いが速くなる。赤い線に集中しろ',
  r_bstep:'ボスは接近戦で押し込まれると飛び退いて間合いを取り、離れた所から反撃してくる。連打は効かない──パリィで崩してから刺せ',
  r_dark:'停電：見えるのは自分のまわりだけ。赤い光（狙い）と輪は見える',
@@ -1911,7 +1913,7 @@ function quietPick(){if(SID===1&&G.wave===0)return false;return Math.random()<Ma
 const dSlash=new THREE.Sprite(new THREE.SpriteMaterial({map:slashTex,color:0xffffff,transparent:true,depthTest:false,depthWrite:false,blending:THREE.AdditiveBlending}));dSlash.renderOrder=8;dSlash.visible=false;scene.add(dSlash);let dSlashT=0;
 const eSlash=new THREE.Sprite(new THREE.SpriteMaterial({map:slashTex,color:0xff5040,transparent:true,depthTest:false,depthWrite:false,blending:THREE.AdditiveBlending}));eSlash.renderOrder=7;eSlash.visible=false;scene.add(eSlash);let eSlashT=0;
 function startKnife(a){if(RULE.knife&&RULE.knife(a))return;a.zr=0;   /* v4.01: 氷室's zero-range shot (unparryable) removed */a.state='knife';a.k2=0;a.feint=a.btype==='disg'&&!a.hid;a.chD=null;
- a.kT=a.kMax=(a.btype==='burst'?.55:a.btype==='deba'?.52:a.btype==='chief'?(a.ph2?.42:.5):a.btype==='hbr'||a.btype==='tetsu'?.5:a.btype==='kashira'?.55:.62*(a.btype==='dual'?.85:1))*(HARD?.85:1);a.rev=Math.max(a.rev,4);a.mimT=0;a.laser.visible=false;a.blk=false;
+ a.kT=a.kMax=(a.btype==='burst'?.68:a.btype==='deba'?.52:a.btype==='chief'?.5:a.btype==='hbr'||a.btype==='tetsu'?.5:a.btype==='kashira'?.55:.62*(a.btype==='dual'?.85:1))*(HARD?.85:1);a.rev=Math.max(a.rev,4);a.mimT=0;a.laser.visible=false;a.blk=false;
  if(!a.kn){a.kn=new THREE.Sprite(new THREE.SpriteMaterial({map:dosuTex,transparent:true,depthTest:false}));a.kn.center.set(.5,.22);a.kn.renderOrder=6;a.kn.visible=false;scene.add(a.kn)}
  if(a.btype==='smoke')smokeBehind(a);
  S3.warn();pop(a.hid?'抜き打ち！':a.tch?'突進！':a.btype==='deba'?'ウオオッ！':'！','#ff5a4a',a.pos,125);noticeAround(a.pos.x,a.pos.z,2.5,.4);hint('knife');hint(a.hid?'k_iai':'k_'+a.btype)}
@@ -2464,7 +2466,7 @@ function updHUD(){if(G.mode==='title')return;
  if(!HUDC.tt){HUDC.tt=1;$('tThrow').classList.remove('hide')}
  // parry ring
  const pr=$('pr'),th=G.mode==='play'&&!G.endT?threat():null;
- if(th&&th.t<1.6){const [sx,sy]=scr(P.pos.clone().add(V3(0,1,0)));pr.style.left=sx+'px';pr.style.top=sy+'px';const r=Math.max(16,32+(th.t-PAROFF)*120);const rg=pr.querySelector('.rg');rg.style.width=rg.style.height=(r*2)+'px';pr.classList.toggle('blk',!!th.blk);pr.querySelector('.lb').style.top=(th.blk?r+8:40)+'px';pr.classList.toggle('rdy',!!(th.blk&&th.a&&th.a.aimT<=0));pr.querySelector('.lb').textContent=th.blk?(th.a&&th.a.aimT<=0?'待ち構え中！ 陰から出たら撃ってくる':'射線ブロック中'):th.t<PAROFF+.12?'今！':th.k?KLAB(th.a):'';pr.classList.remove('hide')}else pr.classList.add('hide');
+ if(th&&th.t<1.6){const [sx,sy]=scr(P.pos.clone().add(V3(0,1,0)));pr.style.left=sx+'px';pr.style.top=sy+'px';const r=Math.max(16,32+(th.t-PAROFF)*120);const rg=pr.querySelector('.rg');rg.style.width=rg.style.height=(r*2)+'px';pr.classList.toggle('blk',!!th.blk);pr.querySelector('.lb').style.top=(th.blk?r+8:40)+'px';pr.classList.toggle('rdy',!!(th.blk&&th.a&&th.a.aimT<=0));const np=!!(th.k&&th.a&&noPar(th.a));pr.classList.toggle('nop',np);pr.querySelector('.lb').textContent=th.blk?(th.a&&th.a.aimT<=0?'待ち構え中！ 陰から出たら撃ってくる':'射線ブロック中'):np?(th.t<PAROFF+.12?'かわせ！':'パリィ不可──ダッシュかトランク'):th.t<PAROFF+.12?'今！':th.k?KLAB(th.a):'';pr.classList.remove('hide')}else pr.classList.add('hide');
  // prompt
  const pe=$('prompt');let a=null,txt='';
  if(G.mode==='play'&&!G.endT){a=meleeTarget();if(a&&civBetween(a))txt='間に人がいる！'}   // v3.16: no 「刺す」 prompt any more; only warn when a passer-by is in the way
@@ -2493,7 +2495,8 @@ function loadSave(){const D={open:1,best:{},hbest:{},hard:false,end:false};try{l
  return Object.assign(D,JSON.parse(s||'{}'))}catch(e){return D}}
 function storeSave(s){try{localStorage.setItem('sr4_save',JSON.stringify(s))}catch(e){}}
 const RANKV={S:4,A:3,B:2,C:1};
-const DEV=(()=>{try{return JSON.parse(sessionStorage.getItem('sr_dev')||'null')}catch(e){return null}})();
+const DEV_OK=true;   // v4.10: developer mode stays available (Shift+click / 3 s long-press); set false to close it
+const DEV=(()=>{if(!DEV_OK)return null;try{return JSON.parse(sessionStorage.getItem('sr_dev')||'null')}catch(e){return null}})();
 function devSet(o){try{if(o)sessionStorage.setItem('sr_dev',JSON.stringify(o));else sessionStorage.removeItem('sr_dev')}catch(e){}}
 function goStage(stage,o){try{sessionStorage.setItem('sr_go',JSON.stringify(Object.assign({stage,hard:HARD},o||{})));localStorage.setItem('sr4_bg',stage)}catch(e){}location.reload()}
 function goMenu(){try{sessionStorage.setItem('sr_menu','1')}catch(e){}location.reload()}
@@ -2961,7 +2964,7 @@ RULES.cross={green:true,t:20,
   a.pos.set(T.x,0,-14.94);a.state='snipe';a.snT=2.5+k*1.3;a.snA=0;a.rev=999;a.sh.visible=false;
   const g=new THREE.BufferGeometry().setFromPoints([V3(0,0,0),V3(1,0,0)]);a.snL=new THREE.Line(g,new THREE.LineBasicMaterial({color:0xff2a1a,transparent:true,opacity:.8}));a.snL.frustumCulled=false;scene.add(a.snL);this.sns.push(a);
   if(k===0){hint('r_sniper');spawnHit(true)}},
- snUpd(dt){for(const a of this.sns||[])this.sn1(a,dt)},
+ snUpd(dt){for(const a of this.sns||[])this.sn1(a,dt);if(G.mode==='play'&&(this.sns||[]).some(a=>a.state!=='down')){this.twT=(this.twT||0)+dt;if(this.twT>20)hint('r_twinbait')}},   // v4.09: no bounce has landed for 20 s -> teach 'stand still and let them shoot'
  sn1(a,dt){const q=a.rf,top=V3(q.x,q.y+1.1,q.z),L=a.snL;   // muzzle 1.1 m above the roof (sprite feet roof + 0.2)
   if(a.state==='down'){a.spr.visible=false;L.visible=false;
    // the survivor loses it: he aims faster from now on
@@ -2979,7 +2982,7 @@ RULES.cross={green:true,t:20,
  knT(){if(this.kt)return true;const I=ARTIMG.bsk;if(!I||!I.complete||!I.naturalWidth)return false;this.kt=[];
   for(let f=0;f<3;f++)for(const m of [0,1]){const c=document.createElement('canvas');c.width=384;c.height=384;const x=c.getContext('2d');if(m){x.translate(384,0);x.scale(-1,1)}x.drawImage(I,f*384,0,384,384,0,0,384,384);const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;this.kt.push(t)}return true},
  // the bounced shot climbs back to that twin's roof -- the hit, numbers and sparks happen up there
- refHit(h,b){if(h.btype!=='sniper')return false;h.snHit=.7;const q=h.rf,T=V3(q.x,q.y+1.1,q.z);spark(T.x,T.y,T.z,24,0x9feaff,6);S3.hit();comboUp();gain(150);shake(.25);snPop(h.twn+'に命中！ -1','#80e6ff',0,h);dmg(h,1,'parry',2.2,'跳弾!');return true},
+ refHit(h,b){if(h.btype!=='sniper')return false;this.twT=0;h.snHit=.7;const q=h.rf,T=V3(q.x,q.y+1.1,q.z);spark(T.x,T.y,T.z,24,0x9feaff,6);S3.hit();comboUp();gain(150);shake(.25);snPop(h.twn+'に命中！ -1','#80e6ff',0,h);dmg(h,1,'parry',2.2,'跳弾!');return true},
  threat(){let best=null;for(const a of this.sns||[]){if(a.state!=='snipe'||a.snT>0||a.blk)continue;const t=Math.max(0,(a.snNeed||1.5)-a.snA)+dist(a,P)/21;if(!best||t<best.t)best={t,blk:false,a}}return best},
  // v3.62: two wipes -- top-left shows 兄's roof, top-right shows 弟's roof. Frame: blinking red while that twin aims with a clear line, white flash when hit, yellow otherwise
  pip(){const s=this.sns||[];const lv=s.map(a=>a.snL.visible);for(const a of s)a.snL.visible=false;   // no laser inside the wipes
@@ -3456,10 +3459,10 @@ $('introO').addEventListener('pointerdown',e=>{if(INTRO&&!INTRO.done){e.preventD
 // v3.87 title: one press starts. First play -> straight into STAGE 1; later -> 「つづきから（STAGE n）」 (newest open stage), separate 「ステージ選択」; all cleared -> select
 const TSV=loadSave(),TNX=Math.min(TSV.open,LASTS);if(TSV.end)$('bStart').textContent='ステージ選択';else if(TSV.open>1){$('bStart').textContent='つづきから（STAGE '+TNX+'）';$('bSel').classList.remove('hide')}
 $('bSel').onclick=()=>{ac();devSet(null);openSelect()};
-$('bStart').onclick=e=>{ac();if(LPD.done){LPD.done=0;return}if(e&&e.shiftKey){devSet(devCur());openDev()}else{devSet(null);if(TSV.end)openSelect();else goStage(TNX,{hard:false})}};
+$('bStart').onclick=e=>{ac();if(LPD.done){LPD.done=0;return}if(DEV_OK&&e&&e.shiftKey){devSet(devCur());openDev()}else{devSet(null);if(TSV.end)openSelect();else goStage(TNX,{hard:false})}};
 // v3.42 phones: hold 「はじめる」 for 3 s = developer mode (no Shift key on a phone)
 const LPD={t:null,done:0};{const b=$('bStart');
- b.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;LPD.done=0;clearTimeout(LPD.t);LPD.t=setTimeout(()=>{LPD.done=1;ac();devSet(devCur());openDev()},3000)});
+ b.addEventListener('pointerdown',e=>{if(!DEV_OK||e.pointerType==='mouse')return;LPD.done=0;clearTimeout(LPD.t);LPD.t=setTimeout(()=>{LPD.done=1;ac();devSet(devCur());openDev()},3000)});
  for(const ev of ['pointerup','pointercancel','pointerleave'])b.addEventListener(ev,()=>clearTimeout(LPD.t));
  b.addEventListener('contextmenu',e=>e.preventDefault())}
 function devCur(){try{return JSON.parse(sessionStorage.getItem('sr_dev'))||{nd:false}}catch(e){return {nd:false}}}
