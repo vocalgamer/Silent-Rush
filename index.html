@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>サイレント・ラッシュ v4.12</title>
+<title>サイレント・ラッシュ v4.13</title>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:#111;font-family:"BIZ UDPGothic","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;color:#fff;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -201,7 +201,7 @@ addEventListener('scroll',function(){if(scrollX||scrollY)scrollTo(0,0)},{passive
 <div id="title" class="over"><div class="tbox sbox"><div class="scr">
  <div class="logo">サイレント・ラッシュ</div>
  <div class="sub">ドス一本で、殺し屋を止めろ</div>
- <div class="ver">v4.12 ／ 全12ステージ</div>
+ <div class="ver">v4.13 ／ 全12ステージ</div>
  <div class="desc"><div class="dh">ストーリー</div><p>妻が死に、俺は組を抜けた。<br>今日から食品メーカーの新人営業マンだ。<br>だが初出社の朝、古巣の白狼会が<br>俺を狙って<b>殺し屋たち</b>を街に放った。<br>──理由は、まだ分からない。</p>
 </div>
  <div class="desc"><div class="dh">遊び方</div></div>
@@ -2449,17 +2449,20 @@ function updCam(dt){let tp,tl;
 const HPB=[];for(let i=0;i<6;i++){const d=document.createElement('div');d.className='hpb hide';$('hpbs').appendChild(d);HPB.push(d)}
 const ARW=[];for(let i=0;i<4;i++){const d=document.createElement('div');d.className='arw hide';d.innerHTML='<i></i>';$('arws').appendChild(d);ARW.push(d)}
 const KC={n:-1};const KSVG='<svg viewBox="0 0 20 28"><circle cx="10" cy="6" r="5"/><path d="M1 28Q1 13 10 13Q19 13 19 28Z"/></svg>';
+// v4.13: 「あと N 人」 counts only the boss's men; when they are all down and the boss is out (or about to come) it reads 「ボス」
+function kcN(){return alive().filter(h=>!h.leader).length+(G.spQ||[]).filter(q=>!q[1]).length}
+function kcBoss(){return HITS.some(h=>h.leader&&h.state!=='down')||(G.spQ||[]).some(q=>q[1])}
 function kcUpd(n){const e=$('kc');if(n<0){if(!e.classList.contains('hide'))e.classList.add('hide');KC.key='';return}
- if(KC.w!==G.wave||KC.sid!==SID){KC.w=G.wave;KC.sid=SID;KC.tot=n;KC.n=n}KC.tot=Math.max(KC.tot,n);const bo=HITS.some(h=>h.leader&&h.state!=='down'&&!h.hid),key=n+'/'+KC.tot+'/'+bo;if(key===KC.key)return;KC.key=key;
- const dec=KC.n>=0&&n<KC.n;let h='';if(KC.tot<=12)for(let i=0;i<KC.tot;i++)h+='<i class="'+(i>=n?'d':bo&&i===n-1?'b':'')+'">'+KSVG+'</i>';
- e.querySelector('.ki').innerHTML=h;e.querySelector('.kn').innerHTML=n>0?'あと<b>'+n+'</b>人':'';e.classList.remove('hide');e.classList.toggle('last',n===1);
+ if(KC.w!==G.wave||KC.sid!==SID){KC.w=G.wave;KC.sid=SID;KC.tot=n;KC.n=n}KC.tot=Math.max(KC.tot,n);const bo=n===0&&kcBoss(),key=n+'/'+KC.tot+'/'+bo;if(key===KC.key)return;KC.key=key;
+ const dec=KC.n>=0&&n<KC.n;let h='';if(KC.tot<=12){if(bo)h='<i class="b">'+KSVG+'</i>';else for(let i=0;i<KC.tot;i++)h+='<i class="'+(i>=n?'d':'')+'">'+KSVG+'</i>'}
+ e.querySelector('.ki').innerHTML=h;e.querySelector('.kn').innerHTML=bo?'<b>ボス</b>':n>0?'あと<b>'+n+'</b>人':'';e.classList.remove('hide');e.classList.toggle('last',n===1);
  if(dec){e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump');const m=$('kcMsg');if(n>0){m.textContent=n===1?'あと1人！':'残り '+n+' 人';m.classList.remove('on');void m.offsetWidth;m.classList.add('on')}}KC.n=n}
 const HUDC={};function setT(id,v){if(HUDC[id]!==v){HUDC[id]=v;$(id).textContent=v}}function setH(id,v){if(HUDC['h'+id]!==v){HUDC['h'+id]=v;$(id).innerHTML=v}}
 function updHUD(){if(G.mode==='title')return;
  setT('sc',G.score.toLocaleString());
  setT('combo',G.combo>=2?G.combo+' COMBO ×'+mult().toFixed(1):'');
  setT('act',(HARD?'本気 ':'')+'ST'+SID+'　'+WAVES[G.wave].name+'　'+(G.wave+1)+'/'+WAVES.length);
- const al=alive().length,rl=RULE.left&&RULE.left();setT('left',G.wclear?'クリア！':(rl?rl+'　':'')+('')+((()=>{const bs=HITS.filter(h=>h.leader&&h.state!=='down'&&!h.hid);return bs.length?'　ボス体力 '+bs.map(b=>(b.twn?b.twn+' ':'')+b.hp+'/'+b.hpMax).join('・'):''})()));kcUpd(G.wclear||WAVES[G.wave].surv||WAVES[G.wave].guards||G.mode!=='play'?-1:al+(G.pending||0));
+ const al=alive().length,rl=RULE.left&&RULE.left();setT('left',G.wclear?'クリア！':(rl?rl+'　':'')+('')+((()=>{const bs=HITS.filter(h=>h.leader&&h.state!=='down'&&!h.hid);return bs.length?'　ボス体力 '+bs.map(b=>(b.twn?b.twn+' ':'')+b.hp+'/'+b.hpMax).join('・'):''})()));kcUpd(G.wclear||WAVES[G.wave].surv||WAVES[G.wave].guards||G.mode!=='play'?-1:kcN());
  let h='';for(let i=0;i<P.maxHp;i++)h+='<span class="'+(i<P.hp?'':'off')+'">❤️</span>';setH('hearts',h);
  setT('itIc','💼');setH('itNm','トランク '+KN.thr+(P.guard?'<small style="color:#ffe0a0">構え中：黄色い盾の向きを防ぐ</small>':'<small>長押しで防御（移動キーで向き）</small>'));
  if(!HUDC.tt){HUDC.tt=1;$('tThrow').classList.remove('hide')}
